@@ -585,6 +585,177 @@ h2{font-size:1.05rem;font-weight:700}
 .bk-req{padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:10px}
 .bk-req b{display:block;font-size:1rem}.bk-req small{display:block;color:var(--muted);margin:2px 0 12px;font-size:.8rem}
 .bk-dec{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ===== Panel Admin (liquid glass) ===== */
+.ad{position:fixed;inset:0;z-index:90;display:none;overflow:auto;color:#fff;
+  background:radial-gradient(60% 50% at 12% 8%,#5f7bff,transparent 60%),radial-gradient(50% 45% at 92% 12%,#9a6bff,transparent 62%),radial-gradient(55% 50% at 80% 100%,#2fb5ff,transparent 60%),linear-gradient(160deg,#2f4296,#1a2466 60%,#121a4d)}
+.ad.on{display:block}
+.ad *{box-sizing:border-box}
+.ad button{color:inherit}
+.ad-shell{display:grid;grid-template-columns:76px 232px minmax(0,1fr);max-width:1560px;width:calc(100% - 40px);min-height:calc(100dvh - 40px);margin:20px auto;border-radius:34px;overflow:hidden;position:relative;
+  border:1px solid rgba(255,255,255,.3);box-shadow:0 30px 90px rgba(5,10,60,.55),inset 0 1px 0 rgba(255,255,255,.5);background:rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%)}
+.gl{position:relative;border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.34);
+  box-shadow:0 12px 40px rgba(8,16,70,.32),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);overflow:hidden}
+.gl::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.26),transparent 55%);pointer-events:none}
+.gl>*{position:relative}
+
+/* rail + sidebar */
+.ad-rail{display:flex;flex-direction:column;align-items:center;gap:8px;padding:150px 0 20px;background:linear-gradient(180deg,rgba(110,138,255,.6),rgba(72,97,222,.5))}
+.ad-rail button{position:relative;width:52px;height:44px;border-radius:14px;display:grid;place-items:center;opacity:.8;transition:opacity .2s,background .2s}
+.ad-rail button:hover{opacity:1;background:rgba(255,255,255,.12)}
+.ad-rail button.on{opacity:1;background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.ad-rail button.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:4px;background:#fff}
+.ad svg.ai{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ad-side{display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(88,116,240,.52),rgba(58,80,190,.42));border-right:1px solid rgba(255,255,255,.14)}
+.ad-brand{height:128px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:-.03em;border-bottom-right-radius:46px;background:rgba(255,255,255,.1);box-shadow:inset 0 -1px 0 rgba(255,255,255,.18)}
+.ad-brand svg{width:26px;height:26px}
+.ad-nav{display:flex;flex-direction:column;gap:2px;margin-top:22px;flex:1}
+.ad-nav button{display:block;width:calc(100% - 14px);padding:14px 22px;border-radius:0 28px 28px 0;font-weight:700;font-size:.95rem;text-align:left;color:rgba(255,255,255,.82);transition:background .2s,color .2s}
+.ad-nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.ad-nav button.on{color:#fff;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.ad-nav .ad-exit{margin-top:auto;display:flex;align-items:center;gap:10px}
+
+/* main + topbar */
+.ad-main{padding:22px 26px 34px;min-width:0}
+.ad-top{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.18)}
+.ad-search{flex:0 1 340px;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px}
+.ad-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:.92rem}
+.ad-search input::placeholder{color:rgba(255,255,255,.6)}
+.ad-top .sp{flex:1}
+.ad-ic{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.ad-ic .dot{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff5c7a;font-size:.68rem;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(40,56,150,.9)}
+.ad-chip{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px 0 5px;border-radius:999px}
+.ad-chip b{font-size:.9rem}.ad-chip small{display:block;font-size:.68rem;color:rgba(255,255,255,.7);margin-top:-2px}
+.ad-av{position:relative;flex:0 0 34px;width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#7f9bff,#4a63e0);font-weight:800;font-size:.85rem}
+.ad-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-tabs{display:none}
+.ad a{color:inherit}
+.ad-req{flex-wrap:wrap}.ad-req .nm{flex:1 1 calc(100% - 60px)}.ad-req .nm small{display:block}
+.ad-req .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ad-stat b{font-size:.95rem;white-space:nowrap}
+
+/* dashboard grid */
+.ad-dash{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px}
+.ad-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.ad-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+.ad-card{padding:22px 24px}
+.ad-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ad-h h3{font-size:1.02rem;font-weight:800;letter-spacing:-.01em}
+.ad-pill{padding:6px 12px;border-radius:999px;font-size:.74rem;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+.ad-link{font-size:.82rem;font-weight:700;text-decoration:underline;opacity:.85}
+.ad-hello{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:26px 30px;min-height:150px}
+.ad-hello h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.ad-hello p{max-width:330px;line-height:1.5;opacity:.9;font-size:.95rem;margin-bottom:8px}
+.ad-ill{width:230px;flex:0 0 auto;filter:drop-shadow(0 12px 24px rgba(5,10,60,.45))}
+
+.ad-big{font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ad-sub{font-size:.78rem;opacity:.75;margin-top:4px}
+.ad-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.ad-stat{padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.ad-stat small{display:block;font-size:.68rem;opacity:.75;margin-bottom:3px}.ad-stat b{font-size:.92rem;word-break:break-word}
+.ad-bars{display:flex;align-items:flex-end;gap:6px;height:150px}
+.ad-bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.ad-bcol{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.ad-bcol i{display:block;width:42%;max-width:14px;border-radius:6px 6px 3px 3px;min-height:0}
+.ad-bcol i.in{background:linear-gradient(180deg,#b9c7ff,#6f8bff);box-shadow:0 0 14px rgba(111,139,255,.55)}
+.ad-bcol i.out{background:linear-gradient(180deg,#ffd9a8,#ff9a62)}
+.ad-bar small{font-size:.62rem;opacity:.75}
+.ad-bar.today small{font-weight:800;opacity:1;color:#fff}
+.ad-leg{display:flex;gap:14px;font-size:.74rem;opacity:.85;margin-top:10px}
+.ad-leg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:#6f8bff}
+.ad-leg span.o::before{background:#ff9a62}
+
+.ad-dons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+.ad-don{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ad-don svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ad-don circle{fill:none;stroke-width:7}
+.ad-don .trk{stroke:rgba(255,255,255,.16)}.ad-don .val{stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
+.ad-don b{position:absolute;top:30px;left:0;right:0;font-size:.95rem}
+.ad-don span{font-size:.78rem;font-weight:700;margin-top:6px}.ad-don small{font-size:.68rem;opacity:.7}
+
+.ad-list{display:flex;flex-direction:column;gap:10px}
+.ad-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.ad-row .nm{flex:1;min-width:0;line-height:1.3}.ad-row .nm b{display:block;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-row .nm small{font-size:.74rem;opacity:.72}
+.ad-row .am{font-weight:800;font-size:.88rem;white-space:nowrap}
+.ad-tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.04em;background:rgba(255,255,255,.18);margin-right:6px;vertical-align:1px}
+.ad-btn{height:38px;padding:0 16px;border-radius:12px;font-weight:800;font-size:.84rem;background:linear-gradient(135deg,#7f9bff,#4a63e0);box-shadow:0 8px 20px rgba(40,60,200,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s}
+.ad-btn:active{transform:scale(.96)}.ad-btn:disabled{opacity:.55}
+.ad-btn.ghost{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.22)}
+.ad-btn.sm{height:32px;padding:0 12px;font-size:.78rem;border-radius:10px}
+.ad-ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.ad-ib svg.ai{width:17px;height:17px}
+
+.ad-tl{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:4px 0}
+.ad-tl time{font-size:.72rem;opacity:.7;padding-top:12px}
+.ad-tli{position:relative;padding:11px 14px 11px 16px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);line-height:1.3}
+.ad-tli::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#7f9bff}
+.ad-tli.out::before{background:#ff9a62}
+.ad-tli b{display:block;font-size:.84rem;padding-right:90px}.ad-tli small{font-size:.7rem;opacity:.72}
+.ad-tli em{position:absolute;right:12px;top:11px;font-style:normal;font-weight:800;font-size:.8rem}
+.ad-tli.in em{color:#b6c6ff}.ad-tli.out em{color:#ffc79c}
+.ad-empty{text-align:center;opacity:.75;padding:22px 0;font-size:.9rem}
+
+/* halaman penuh */
+.ad-page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ad-page-h h2{font-size:1.6rem;font-weight:800;letter-spacing:-.03em}.ad-page-h p{opacity:.75;font-size:.88rem;margin-top:3px}
+.ad-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.ad-grid3 .ad-card .ad-big{font-size:1.9rem}
+.ad-form{display:grid;gap:14px;max-width:520px}
+.ad-fld{display:block}.ad-fld span{display:block;font-size:.78rem;font-weight:700;opacity:.8;margin-bottom:6px}
+.ad-fld input{width:100%;height:50px;padding:0 16px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;outline:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.ad-fld input:focus{border-color:#fff;background:rgba(255,255,255,.16)}
+.ad-fld input::placeholder{color:rgba(255,255,255,.5)}
+.ad-msg{min-height:1.2em;font-size:.84rem;color:#ffb3c0}.ad-msg.ok{color:#9ff0c1}
+.ad-table{display:flex;flex-direction:column;gap:8px}
+.ad-tr{display:grid;grid-template-columns:minmax(150px,1.5fr) 110px 120px 140px 110px 52px;gap:12px;align-items:center;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.86rem}
+.ad-tr.hd{background:none;border:0;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65;padding-top:0}
+.ad-tr .u{display:flex;align-items:center;gap:10px;min-width:0}.ad-tr .u b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-lg{display:grid;grid-template-columns:150px 1fr 140px;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:.84rem}
+.ad-lg time{opacity:.7;font-size:.76rem}.ad-lg .a{text-align:right;font-weight:800}.ad-lg .a.in{color:#b6c6ff}.ad-lg .a.out{color:#ffc79c}
+
+/* modal */
+.ad-modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:rgba(8,12,50,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ad-modal .gl{width:100%;max-width:420px;padding:26px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.1))}
+.ad-modal h3{font-size:1.2rem;font-weight:800;margin-bottom:6px}.ad-modal p{opacity:.8;font-size:.9rem;margin-bottom:16px;line-height:1.45}
+.ad-sum{margin-bottom:14px}.ad-sum div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.9rem}
+.ad-sum div:last-child{border:0}.ad-sum span{opacity:.75}.ad-sum b{text-align:right;word-break:break-word}
+.ad-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.ad-btns .ad-btn{height:46px}
+
+.ad-gate{position:fixed;inset:0;z-index:97;display:grid;place-items:center;padding:20px;background:rgba(8,12,50,.5);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.ad-gate[hidden]{display:none}
+.ad-gate-card{width:100%;max-width:380px;padding:30px 28px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.1))}
+.ad-lockic{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(20,30,120,.4)}
+.ad-lockic svg.ai{width:28px;height:28px}
+.ad-gate-card h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.ad-gate-card>p:not(.ad-msg){opacity:.8;font-size:.9rem;margin-bottom:18px}
+.ad-gate-card input{width:100%;height:58px;padding:0 0 0 .5em;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:1.6rem;text-align:center;letter-spacing:.5em;outline:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.ad-gate-card input:focus{border-color:#fff;background:rgba(255,255,255,.18)}
+.ad-gate-card input::placeholder{color:rgba(255,255,255,.4)}
+.ad-gate-card .ad-msg{margin:12px 0 8px;min-height:2.6em}
+.ad-gate-card.shake{animation:ad-shake .4s}
+@keyframes ad-shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.ad-warn{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:18px;background:linear-gradient(135deg,rgba(255,170,100,.38),rgba(255,255,255,.08))}
+.ad-warn b{display:block;font-size:.92rem}.ad-warn small{display:block;font-size:.76rem;opacity:.85;margin-top:2px}.ad-warn>div{flex:1}
+.ad-warn svg.ai{width:24px;height:24px}
+@media (max-width:1180px){.ad-dash{grid-template-columns:minmax(0,1fr)}.ad-tr{grid-template-columns:minmax(140px,1.4fr) 100px 120px 120px 52px}.ad-tr .hide-md{display:none}}
+@media (max-width:1000px){
+  .ad-shell{grid-template-columns:minmax(0,1fr);width:calc(100% - 20px);margin:10px auto;border-radius:26px;min-height:calc(100dvh - 20px)}
+  .ad-rail,.ad-side{display:none}
+  .ad-main{padding:16px 14px 28px}
+  .ad-tabs{display:flex;gap:8px;overflow-x:auto;margin:-6px -2px 16px;padding:2px;scrollbar-width:none}
+  .ad-tabs::-webkit-scrollbar{display:none}
+  .ad-tabs button{flex:0 0 auto;padding:9px 15px;border-radius:999px;font-size:.82rem;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+  .ad-tabs button.on{background:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+  .ad-search{flex:1}.ad-chip small,.ad-chip b{display:none}.ad-chip{padding:0 5px}
+  .ad-two{grid-template-columns:minmax(0,1fr)}.ad-grid3{grid-template-columns:minmax(0,1fr)}
+  .ad-ill{width:150px}.ad-hello{padding:20px}.ad-hello h2{font-size:1.25rem}
+  .ad-big{font-size:2rem}.ad-stats{grid-template-columns:minmax(0,1fr)}
+  .ad-tr{grid-template-columns:minmax(0,1fr) auto}.ad-tr>:not(.u):not(.last){display:none}.ad-tr.hd{display:none}
+  .ad-lg{grid-template-columns:1fr auto}.ad-lg time{display:none}
+}
 .has-img{color:transparent!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 .au-hint{text-align:center;font-size:.78rem;line-height:1.45;color:#7f89ad;margin-top:-4px}.au-hint b{color:#9fd8ff}
 .au-view{display:none}
@@ -715,6 +886,7 @@ h2{font-size:1.05rem;font-weight:700}
   <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="tax" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 14.5l5-5M9.7 9.6h.01M14.3 14.4h.01"/></symbol>
+  <symbol id="vault" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8V7M12 17v-1.8M8.8 12H7M17 12h-1.8"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 
@@ -1586,6 +1758,28 @@ h2{font-size:1.05rem;font-weight:700}
   </div>
 </div>
 <div class="bk-toast" id="bk-toast" role="status" aria-live="polite"></div>
+
+<div class="ad" id="admin" aria-hidden="true" role="dialog" aria-label="Panel Admin Bank Nusantara">
+  <div class="ad-shell">
+    <aside class="ad-rail" id="ad-rail"></aside>
+    <aside class="ad-side">
+      <div class="ad-brand"><svg class="ai" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Nusantara</div>
+      <nav class="ad-nav" id="ad-nav"></nav>
+    </aside>
+    <main class="ad-main">
+      <header class="ad-top">
+        <label class="ad-search gl"><svg class="ai" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="ad-q" type="search" autocomplete="off" placeholder="Cari pengguna…" aria-label="Cari pengguna"></label>
+        <div class="sp"></div>
+        <span class="ad-pill">ID</span>
+        <button class="ad-ic gl" id="ad-bell" type="button" aria-label="Persetujuan Black Card"><svg class="ai" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0"/></svg><span class="dot" id="ad-dot" hidden>0</span></button>
+        <div class="ad-chip gl"><span class="ad-av" id="ad-me"></span><span><b id="ad-me-n"></b><small>Founder</small></span></div>
+      </header>
+      <div class="ad-tabs" id="ad-tabs"></div>
+      <div id="ad-view"></div>
+    </main>
+  </div>
+  <div class="ad-gate" id="ad-gate" hidden></div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ================= AUTH: Supabase (Roblox username + User ID, Discord) ================= */
@@ -1813,7 +2007,8 @@ h2{font-size:1.05rem;font-weight:700}
   const $q = (s, r) => (r || document).querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtRp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-  const state = {bal: CARDS.map(() => 0), txs: [], on: false, tier: 'silver', req: null, founder: false};
+  const state = {bal: CARDS.map(() => 0), txs: [], on: false, tier: 'silver', req: null, founder: false, fees: {}};
+  let lastTouch = 0;
   const ORDER = ['silver','gold','titanium','platinum','black'];
   let timer = null;
 
@@ -1842,7 +2037,7 @@ h2{font-size:1.05rem;font-weight:700}
   function txRow(t){
     const inc = t.kind === 'transfer_in';
     const pre = t.kind === 'transfer_out' ? L('Transfer ke ', 'Transfer to ') : inc ? L('Transfer dari ', 'Transfer from ') : '';
-    const lbl = t.kind === 'tax' ? L('Pajak', 'Tax') : inc ? L('Uang masuk', 'Money in') : L('Transfer', 'Transfer');
+    const lbl = t.kind === 'card_fee' ? L('Biaya kartu', 'Card fee') : t.kind === 'tax' ? L('Pajak', 'Tax') : inc ? L('Uang masuk', 'Money in') : L('Transfer', 'Transfer');
     return '<div class="tx"><div class="logo" style="color:' + (inc ? 'var(--lime)' : 'var(--c5)') + '">' + esc((t.title || '?')[0].toUpperCase()) + '</div>' +
       '<div><div class="nm">' + esc(pre + t.title) + '</div><div class="mt">' + esc(when(t.created_at)) + ' \u2022 ' + lbl + (t.detail ? ' \u2022 ' + esc(t.detail) : '') + '</div></div>' +
       '<div class="ct"' + (inc ? ' style="color:var(--lime)"' : '') + '>' + (inc ? '+' : '-') + fmtRp(t.amount) + '</div></div>';
@@ -1862,18 +2057,21 @@ h2{font-size:1.05rem;font-weight:700}
     if(!state.on) return;
     if(!sb){ applyTier('silver'); setBalances(CARDS.map(() => 0)); state.txs = []; renderTx(); return; }
     try{
-      const [c, t, p, q, f] = await Promise.all([
+      if(Date.now() - lastTouch > 300000){ lastTouch = Date.now(); try{ await sb.rpc('bank_touch'); }catch(_){} }
+      const [c, t, p, q, f, fp] = await Promise.all([
         sb.from('cards').select('slot,balance').order('slot'),
         sb.from('transactions').select('kind,title,detail,amount,created_at').order('created_at', {ascending:false}).limit(50),
         sb.from('profiles').select('card_tier').maybeSingle(),
         sb.from('card_upgrade_requests').select('id,status,created_at').order('created_at', {ascending:false}).limit(1),
-        sb.rpc('is_founder')
+        sb.rpc('is_founder'),
+        sb.from('card_fee_plans').select('tier,monthly_fee')
       ]);
       if(c.error) throw c.error; if(t.error) throw t.error;
       const bal = CARDS.map(() => 0);
       (c.data || []).forEach(r => { if(r.slot >= 0 && r.slot < bal.length) bal[r.slot] = Number(r.balance) || 0; });
       state.txs = t.data || [];
       state.founder = !!(f && f.data === true);
+      if(fp && fp.data){ state.fees = {}; fp.data.forEach(x => { state.fees[x.tier] = Number(x.monthly_fee); }); }
       state.req = (q && q.data && q.data[0]) || null;
       const tier = (p && p.data && p.data.card_tier) || 'silver', prev = state.tier;
       state.tier = tier;
@@ -1936,7 +2134,7 @@ h2{font-size:1.05rem;font-weight:700}
   /* ---------- Aksi Cepat: More ---------- */
   function openMore(){
     const items = [['db','Kripto','Crypto','soon'],['phone','Isi Ulang','Recharge','soon'],['tv','TV Kabel','TV Cable','soon'],['bolt','Listrik','Electricity','soon'],
-      ['tag','Penawaran','Offers','soon'],['card','Kartu Hadiah','Gift Cards','soon'],['gift','Hadiah','Rewards','soon'],['swap','Transfer','Transfer','transfer'],['tax','Bayar Pajak','Pay Tax','tax']].concat(state.founder ? [['lock','Persetujuan Founder','Founder Approval','founder']] : []);
+      ['tag','Penawaran','Offers','soon'],['card','Kartu Hadiah','Gift Cards','soon'],['gift','Hadiah','Rewards','soon'],['swap','Transfer','Transfer','transfer'],['tax','Bayar Pajak','Pay Tax','tax']].concat(state.founder ? [['vault','Panel Admin','Admin Panel','admin']] : []);
     open(L('Semua Aksi Cepat', 'All Quick Actions'), '<div class="actions">' + items.map(i =>
       '<button class="act" data-bk="' + i[3] + '"><svg class="i"><use href="#' + i[0] + '"/></svg>' + L(i[1], i[2]) + '</button>').join('') + '</div>');
   }
@@ -2087,6 +2285,7 @@ h2{font-size:1.05rem;font-weight:700}
 
   /* ---------- Upgrade Card ---------- */
   const chev = '<svg class="i"><use href="#chev"/></svg>';
+  const feeTxt = k => state.fees[k] != null ? L('Biaya bulanan ', 'Monthly fee ') + fmtRp(state.fees[k]) + L(' \u2022 dipotong tiap awal bulan', ' \u2022 charged at the start of each month') : '';
   const TIER_DESC = {
     gold: () => L('Tampilan emas hangat dengan kilau lembut', 'Warm gold with a soft sheen'),
     titanium: () => L('Biru metalik khas Bank Nusantara', 'Bank Nusantara metallic blue'),
@@ -2102,10 +2301,10 @@ h2{font-size:1.05rem;font-weight:700}
         if(pend){ dis = true; note = L('Menunggu persetujuan Founder', 'Waiting for Founder approval'); }
         else note = rej ? L('Pengajuan sebelumnya ditolak \u2014 bisa diajukan lagi', 'Previous request was declined \u2014 you can apply again') : L('Perlu persetujuan Founder', 'Requires Founder approval');
       }
-      return '<button class="bk-row" data-up="' + k + '"' + (dis ? ' disabled' : '') + '><span class="bk-sw t' + d.t + '"></span><span class="bt"><b>' + d.label + '</b><small>' + TIER_DESC[k]() + '</small>' + (note ? '<small class="bk-note">' + note + '</small>' : '') + '</span>' + (dis ? '' : chev) + '</button>';
+      return '<button class="bk-row" data-up="' + k + '"' + (dis ? ' disabled' : '') + '><span class="bk-sw t' + d.t + '"></span><span class="bt"><b>' + d.label + '</b><small>' + TIER_DESC[k]() + '</small>' + (feeTxt(k) ? '<small>' + feeTxt(k) + '</small>' : '') + (note ? '<small class="bk-note">' + note + '</small>' : '') + '</span>' + (dis ? '' : chev) + '</button>';
     }).join('');
     open(L('Upgrade Kartu', 'Upgrade Card'),
-      '<div class="bk-center"><p style="margin-bottom:14px">' + L('Kartu saat ini: ', 'Current card: ') + '<b>' + TIER_DEFS[cur].label + '</b></p></div>' +
+      '<div class="bk-center"><p style="margin-bottom:14px">' + L('Kartu saat ini: ', 'Current card: ') + '<b>' + TIER_DEFS[cur].label + '</b>' + (state.fees[cur] != null ? '<br><small>' + feeTxt(cur) + '</small>' : '') + '</p></div>' +
       (cur === 'black' ? '<div class="bk-empty">' + L('Kamu sudah memegang kartu tertinggi.', 'You already hold the highest card.') + '</div>' : '<div class="bk-list">' + rows + '</div>'));
     body.querySelectorAll('[data-up]').forEach(b => b.onclick = () => confirmUpgrade(b.dataset.up));
   }
@@ -2113,7 +2312,7 @@ h2{font-size:1.05rem;font-weight:700}
     const d = TIER_DEFS[k], black = k === 'black';
     open(L('Konfirmasi Upgrade', 'Confirm Upgrade'),
       (black ? '<div class="bk-center"><p>' + L('Black Card harus disetujui Founder. Pengajuanmu akan disimpan dan kamu bisa memantau statusnya di sini.', 'The Black Card must be approved by the Founder. Your request will be saved and you can track its status here.') + '</p></div>' : '') +
-      sum([[L('Dari', 'From'), TIER_DEFS[state.tier].label], [L('Ke', 'To'), d.label], [L('Status', 'Status'), black ? L('Perlu persetujuan Founder', 'Needs Founder approval') : L('Langsung aktif', 'Active immediately')]]) +
+      sum([[L('Dari', 'From'), TIER_DEFS[state.tier].label], [L('Ke', 'To'), d.label], [L('Status', 'Status'), black ? L('Perlu persetujuan Founder', 'Needs Founder approval') : L('Langsung aktif', 'Active immediately')], [L('Biaya bulanan', 'Monthly fee'), state.fees[k] != null ? fmtRp(state.fees[k]) : '-']]) +
       '<p class="bk-msg" id="bk-msg" role="alert"></p><div class="bk-btns"><button class="bk-btn" id="bk-go">' + (black ? L('Ajukan Black Card', 'Request Black Card') : L('Upgrade Sekarang', 'Upgrade Now')) + '</button><button class="bk-btn ghost" id="bk-back">' + L('Kembali', 'Back') + '</button></div>');
     f('bk-back').onclick = openUpgrade;
     f('bk-go').onclick = async () => {
@@ -2160,6 +2359,7 @@ h2{font-size:1.05rem;font-weight:700}
     else if(k === 'txall') openTxAll();
     else if(k === 'upgrade') openUpgrade();
     else if(k === 'founder') openFounder();
+    else if(k === 'admin' && window.bnOpenAdmin){ close(); window.bnOpenAdmin(); }
   });
 
   /* ---------- Siklus login / logout ---------- */
@@ -2167,13 +2367,318 @@ h2{font-size:1.05rem;font-weight:700}
     state.on = true; refresh();
     clearInterval(timer); timer = setInterval(refresh, 30000);
   };
+  window.bnToast = toast;
   window.bnOnExit = function(){
+    if(window.bnCloseAdmin) window.bnCloseAdmin();
     state.on = false; clearInterval(timer); close();
     state.tier = 'silver'; state.req = null; state.founder = false; body.onclick = null;
     state.txs = []; applyTier('silver'); setBalances(CARDS.map(() => 0)); renderTx();
   };
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
   renderTx();
+})();
+</script>
+<script>
+/* ================= PANEL ADMIN (khusus Founder) ================= */
+(function(){
+  const sb = window.bnSb || null;
+  const root = document.getElementById('admin'), view = document.getElementById('ad-view');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+  const short = n => { n = Number(n || 0); const a = Math.abs(n); return a >= 1e9 ? (n/1e9).toFixed(1).replace('.0','') + ' M' : a >= 1e6 ? (n/1e6).toFixed(1).replace('.0','') + ' jt' : a >= 1e3 ? Math.round(n/1e3) + ' rb' : String(n); };
+  const TIERS = {silver:['Silver','#C3CCDC'], gold:['Gold','#F2C94C'], titanium:['Titanium','#5B8CFF'], platinum:['Platinum','#E8EEFF'], black:['Black','#D9B873']};
+  const ORDER = ['silver','gold','titanium','platinum','black'];
+  const IC = {
+    dash:'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/>',
+    flow:'<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>',
+    users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.9.8 3 2.6 3 5.6"/>',
+    ok:'<path d="M12 3l2.4 1.8 3 .1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .1L12 21l-2.4-1.8-3-.1-.9-2.9L3.3 14.4l.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.1z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/>',
+    vault:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8V7M12 17v-1.8M8.8 12H7M17 12h-1.8"/>',
+    send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+    fee:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 14.5l5-5M9.7 9.6h.01M14.3 14.4h.01"/>',
+    out:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>',
+    lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'
+  };
+  const ic = n => '<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>';
+  const TABS = [['dash','Dashboard','Dashboard'],['flow','Arus Kas','Cash Flow'],['users','Pengguna','Users'],['ok','Persetujuan','Approvals'],['vault','Kas Bank','Bank Funds'],['send','Transfer','Transfer'],['fee','Biaya Bulanan','Monthly Fees'],['set','Pengaturan','Settings']];
+  const S = {temp:false, tab:'dash', ov:null, users:[], reqs:[], fees:[], ledger:[], q:'', to:'', timer:null, err:null};
+
+  const rpc = async (n, a) => {
+    let r; try{ r = await sb.rpc(n, a || {}); }catch(e){ r = {error:e}; }
+    if(r.error && /admin_locked/.test(String(r.error.message || r.error)) && root.classList.contains('on')) showGate(0);
+    return r;
+  };
+  const errText = e => { const m = String((e && e.message) || e || '');
+    if(/admin_locked/.test(m)) return L('Panel terkunci. Masukkan PIN lagi.', 'Panel locked. Enter the PIN again.');
+    if(/not_founder/.test(m)) return L('Hanya Founder yang bisa membuka panel ini.', 'Only the Founder can open this panel.');
+    if(/treasury_insufficient/.test(m)) return L('Kas Bank tidak cukup.', 'Bank funds are not enough.');
+    if(/recipient_not_found/.test(m)) return L('Username penerima tidak ditemukan.', 'Recipient username not found.');
+    if(/recipient_no_card/.test(m)) return L('Kartu penerima belum siap.', 'Recipient card is not ready.');
+    if(/invalid_amount/.test(m)) return L('Jumlah tidak valid.', 'Invalid amount.');
+    if(/already_decided/.test(m)) return L('Pengajuan ini sudah diputuskan.', 'This request was already decided.');
+    if(/schema cache|does not exist|PGRST20/.test(m)) return L('Database belum siap. Jalankan migrasi Supabase.', 'Database not ready. Run the Supabase migration.');
+    return m || L('Terjadi kesalahan.', 'Something went wrong.'); };
+  const toast = t => window.bnToast && window.bnToast(t);
+  const av = (name, rid) => '<span class="ad-av">' + (rid ? '<img src="' + robloxHead(rid) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + esc((name || '?')[0].toUpperCase()) + '</span>';
+  const tag = t => '<span class="ad-tag" style="color:' + (TIERS[t] ? TIERS[t][1] : '#fff') + '">' + (TIERS[t] ? TIERS[t][0].toUpperCase() : esc(t)) + '</span>';
+  const hhmm = iso => { try{ return new Date(iso).toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta'}).replace('.', ':'); }catch(_){ return ''; } };
+  const dmy = iso => { try{ return new Date(iso).toLocaleString('id-ID', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta'}); }catch(_){ return ''; } };
+  const KIND = {daily_income:['Pemasukan harian','Daily income'], card_fee:['Biaya bulanan kartu','Monthly card fee'], admin_transfer:['Transfer ke player','Transfer to player'], adjustment:['Penyesuaian','Adjustment']};
+  const kindL = k => KIND[k] ? L(KIND[k][0], KIND[k][1]) : k;
+
+  /* ---------- Muat data ---------- */
+  async function loadAll(){
+    const [ov, us, rq, fe] = await Promise.all([rpc('admin_overview'), rpc('admin_list_users', {p_search:'', p_limit:300}), rpc('list_black_requests'), sb.from('card_fee_plans').select('tier,monthly_fee,bca_reference')]);
+    if(ov.error){ if(/admin_locked/.test(String(ov.error.message || ov.error))) return; S.err = errText(ov.error); S.ov = null; return render(); }
+    S.err = null; S.ov = ov.data; S.users = us.data || []; S.reqs = rq.data || [];
+    S.fees = (fe.data || []).sort((a, b) => ORDER.indexOf(a.tier) - ORDER.indexOf(b.tier));
+    render();
+  }
+  async function loadLedger(){
+    const r = await rpc('admin_ledger', {p_limit:150}); S.ledger = r.data || []; if(S.tab === 'flow') render();
+  }
+
+  /* ---------- Potongan tampilan ---------- */
+  const cashChart = (cf, h) => { const max = Math.max(1, ...cf.flatMap(x => [x.in, x.out]));
+    const today = cf.length ? cf[cf.length - 1].d : '';
+    return '<div class="ad-bars" style="height:' + (h || 150) + 'px">' + cf.map(x =>
+      '<div class="ad-bar' + (x.d === today ? ' today' : '') + '" title="' + esc(x.d) + ': +' + fmt(x.in) + ' / -' + fmt(x.out) + '"><div class="ad-bcol">' +
+      '<i class="in" style="height:' + (x.in ? Math.max(3, x.in / max * 100) : 0) + '%"></i><i class="out" style="height:' + (x.out ? Math.max(3, x.out / max * 100) : 0) + '%"></i></div><small>' + esc(x.d.slice(8)) + '</small></div>').join('') + '</div>' +
+      '<div class="ad-leg"><span>' + L('Uang masuk', 'Money in') + '</span><span class="o">' + L('Uang keluar', 'Money out') + '</span></div>'; };
+  const donut = (pct, color, label, sub) => { const C = 2 * Math.PI * 26;
+    return '<div class="ad-don"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="trk"/><circle cx="32" cy="32" r="26" class="val" style="stroke:' + color + ';stroke-dasharray:' + (C * Math.min(pct, 100) / 100).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg><b>' + Math.round(pct) + '%</b><span>' + label + '</span><small>' + sub + '</small></div>'; };
+  const tlRow = e => '<div class="ad-tl"><time>' + hhmm(e.created_at) + '</time><div class="ad-tli ' + (e.amount > 0 ? 'in' : 'out') + '"><b>' + esc(e.note || kindL(e.kind)) + '</b><small>' + (e.username ? esc(e.username) + ' \u2022 ' : '') + kindL(e.kind) + '</small><em>' + (e.amount > 0 ? '+' : '-') + fmt(Math.abs(e.amount)) + '</em></div></div>';
+  const reqRow = q => '<div class="ad-row ad-req">' + av(q.username, q.roblox_user_id) + '<div class="nm"><b>' + esc(q.username) + '</b><small>Black Card \u2022 ' + L('dari ', 'from ') + (TIERS[q.from_tier] ? TIERS[q.from_tier][0] : esc(q.from_tier)) + ' \u2022 ' + dmy(q.created_at) + '</small></div>' +
+    '<div class="acts"><button class="ad-btn sm" data-act="ok" data-id="' + q.id + '">' + L('Setujui', 'Approve') + '</button><button class="ad-btn sm ghost" data-act="no" data-id="' + q.id + '">' + L('Tolak', 'Decline') + '</button></div></div>';
+  const userRowCompact = u => '<div class="ad-row">' + av(u.username, u.roblox_user_id) + '<div class="nm"><b>' + esc(u.username) + '</b><small>' + tag(u.card_tier) + (u.roblox_user_id ? 'ID ' + esc(u.roblox_user_id) : 'Discord') + '</small></div><span class="am">' + fmt(u.balance) + '</span><button class="ad-ib" data-act="send" data-u="' + esc(u.username) + '" aria-label="Transfer">' + ic('send') + '</button></div>';
+  const ILL = '<svg class="ad-ill" viewBox="0 0 240 160" aria-hidden="true"><defs><linearGradient id="adg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#9db6ff" stop-opacity=".35"/></linearGradient><linearGradient id="adg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#E0A93B"/></linearGradient></defs>' +
+    '<ellipse cx="120" cy="148" rx="100" ry="8" fill="#0a1245" opacity=".35"/><path d="M48 72L120 28l72 44z" fill="url(#adg1)" stroke="#fff" stroke-opacity=".7"/>' +
+    [62,92,122,152].map(x => '<rect x="' + x + '" y="78" width="18" height="48" rx="5" fill="url(#adg1)" stroke="#fff" stroke-opacity=".55"/>').join('') +
+    '<rect x="44" y="128" width="152" height="13" rx="6.5" fill="url(#adg1)" stroke="#fff" stroke-opacity=".7"/><circle cx="120" cy="52" r="7" fill="#7f9bff" opacity=".9"/>' +
+    '<g transform="translate(196 104)"><ellipse cx="0" cy="26" rx="20" ry="7" fill="url(#adg2)"/><ellipse cx="0" cy="18" rx="20" ry="7" fill="url(#adg2)" stroke="#fff6d6" stroke-opacity=".7"/><ellipse cx="0" cy="10" rx="20" ry="7" fill="url(#adg2)" stroke="#fff6d6" stroke-opacity=".7"/></g>' +
+    '<path d="M24 104l22-20 14 10 26-30" fill="none" stroke="#b6c6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 64h12v12" fill="none" stroke="#b6c6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------- Tampilan ---------- */
+  const V = {};
+  V.dash = () => { const o = S.ov, n = S.reqs.length, tot = Math.max(1, o.users);
+    const tiers = ORDER.map(t => donut((o.tiers[t] || 0) / tot * 100, TIERS[t][1], TIERS[t][0], (o.tiers[t] || 0) + ' ' + L('pengguna', 'users'))).join('') +
+      donut(o.users ? n / tot * 100 : 0, '#FF9A62', L('Menunggu', 'Pending'), n + ' ' + L('pengajuan Black', 'Black requests'));
+    return '<div class="ad-dash"><div class="ad-col">' +
+      '<section class="gl ad-hello"><div><h2>' + L('Halo, ', 'Hello, ') + esc(user.name) + '!</h2><p>' + (n ? L('Ada ' + n + ' pengajuan Black Card yang menunggu persetujuanmu.', n + ' Black Card request(s) are waiting for your approval.') : L('Tidak ada pengajuan baru. Semua beres, ayo cek arus kas hari ini!', 'No new requests. All clear, check today\u2019s cash flow!')) + '</p><a class="ad-link" href="#" data-act="tab" data-t="' + (n ? 'ok' : 'flow') + '">' + (n ? L('tinjau sekarang', 'review now') : L('lihat arus kas', 'view cash flow')) + '</a></div>' + ILL + '</section>' +
+      '<div class="ad-two"><section class="gl ad-card"><div class="ad-h"><h3>' + L('Arus Kas', 'Cash Flow') + '</h3><span class="ad-pill">' + L('14 hari', '14 days') + '</span></div>' +
+        '<div class="ad-big">' + fmt(o.treasury + o.players_money) + '</div><div class="ad-sub">' + L('Total uang di Bank Nusantara', 'Total money in Bank Nusantara') + '</div>' +
+        '<div class="ad-stats"><div class="ad-stat"><small>' + L('Kas Bank', 'Bank funds') + '</small><b>Rp ' + short(o.treasury) + '</b></div><div class="ad-stat"><small>' + L('Uang Player', 'Player money') + '</small><b>Rp ' + short(o.players_money) + '</b></div><div class="ad-stat"><small>' + L('Masuk hari ini', 'In today') + '</small><b>Rp ' + short(o.today_in) + '</b></div></div>' + cashChart(o.cashflow) + '</section>' +
+        '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Pengguna per Kartu', 'Users by Card') + '</h3><span class="ad-pill">' + o.users + ' ' + L('total', 'total') + '</span></div><div class="ad-dons">' + tiers + '</div></section></div>' +
+      '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Pengguna Terbaru', 'Newest Users') + '</h3><a class="ad-link" href="#" data-act="tab" data-t="users">' + L('lihat semua', 'see all') + '</a></div><div class="ad-list">' +
+        (S.users.length ? S.users.slice(0, 4).map(userRowCompact).join('') : '<div class="ad-empty">' + L('Belum ada pengguna.', 'No users yet.') + '</div>') + '</div></section>' +
+      '</div><div class="ad-col">' +
+      '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Arus Hari Ini', 'Today\u2019s Flow') + '</h3><span class="ad-pill">' + (o.today.length) + ' ' + L('catatan', 'entries') + '</span></div>' +
+        (o.today.length ? o.today.slice(0, 6).map(tlRow).join('') : '<div class="ad-empty">' + L('Belum ada aktivitas hari ini.', 'No activity today yet.') + '</div>') + '</section>' +
+      '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Persetujuan Black Card', 'Black Card Approvals') + '</h3><a class="ad-link" href="#" data-act="tab" data-t="ok">' + L('lihat semua', 'see all') + '</a></div><div class="ad-list">' +
+        (n ? S.reqs.slice(0, 3).map(reqRow).join('') : '<div class="ad-empty">' + L('Tidak ada pengajuan.', 'No requests.') + '</div>') + '</div></section></div></div>'; };
+
+  V.flow = () => { const o = S.ov;
+    return '<div class="ad-page-h"><div><h2>' + L('Arus Kas', 'Cash Flow') + '</h2><p>' + L('Semua uang masuk dan keluar dari Kas Bank.', 'All money in and out of the bank funds.') + '</p></div><button class="ad-btn ghost" data-act="refresh">' + L('Segarkan', 'Refresh') + '</button></div>' +
+      '<div class="ad-grid3"><section class="gl ad-card"><small class="ad-sub">' + L('Masuk hari ini', 'In today') + '</small><div class="ad-big">' + fmt(o.today_in) + '</div></section><section class="gl ad-card"><small class="ad-sub">' + L('Keluar hari ini', 'Out today') + '</small><div class="ad-big">' + fmt(o.today_out) + '</div></section><section class="gl ad-card"><small class="ad-sub">' + L('Biaya kartu bulan ini', 'Card fees this month') + '</small><div class="ad-big">' + fmt(o.fees_month) + '</div></section></div>' +
+      '<section class="gl ad-card" style="margin-bottom:22px"><div class="ad-h"><h3>' + L('14 Hari Terakhir', 'Last 14 Days') + '</h3></div>' + cashChart(o.cashflow, 200) + '</section>' +
+      '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Buku Kas', 'Ledger') + '</h3></div><div class="ad-table">' +
+      (S.ledger.length ? S.ledger.map(e => '<div class="ad-lg"><time>' + dmy(e.created_at) + '</time><div><b>' + esc(e.note || kindL(e.kind)) + '</b><br><small style="opacity:.7">' + (e.username ? esc(e.username) + ' \u2022 ' : '') + kindL(e.kind) + '</small></div><div class="a ' + (e.amount > 0 ? 'in' : 'out') + '">' + (e.amount > 0 ? '+' : '-') + fmt(Math.abs(e.amount)) + '</div></div>').join('') : '<div class="ad-empty">' + L('Memuat\u2026', 'Loading\u2026') + '</div>') + '</div></section>'; };
+
+  V.users = () => { const q = S.q.trim().toLowerCase(), list = S.users.filter(u => !q || u.username.toLowerCase().includes(q) || String(u.roblox_user_id || '').includes(q));
+    return '<div class="ad-page-h"><div><h2>' + L('Pengguna', 'Users') + '</h2><p>' + S.users.length + ' ' + L('akun memakai Bank Nusantara.', 'accounts use Bank Nusantara.') + '</p></div></div><section class="gl ad-card"><div class="ad-table">' +
+      '<div class="ad-tr hd"><span>' + L('Pengguna', 'User') + '</span><span>' + L('Kartu', 'Card') + '</span><span>' + L('Saldo', 'Balance') + '</span><span class="hide-md">' + L('Tunggakan biaya', 'Fee arrears') + '</span><span class="hide-md">' + L('Bergabung', 'Joined') + '</span><span></span></div>' +
+      (list.length ? list.map(u => '<div class="ad-tr"><div class="u">' + av(u.username, u.roblox_user_id) + '<div style="min-width:0"><b>' + esc(u.username) + '</b><br><small style="opacity:.7">' + (u.roblox_user_id ? 'Roblox ID ' + esc(u.roblox_user_id) : 'Discord') + '</small></div></div><span>' + tag(u.card_tier) + '</span><b>' + fmt(u.balance) + '</b><span class="hide-md">' + (u.fee_arrears ? fmt(u.fee_arrears) : '-') + '</span><span class="hide-md">' + dmy(u.created_at) + '</span><button class="ad-ib last" data-act="send" data-u="' + esc(u.username) + '" aria-label="Transfer">' + ic('send') + '</button></div>').join('') : '<div class="ad-empty">' + L('Tidak ada pengguna yang cocok.', 'No matching users.') + '</div>') + '</div></section>'; };
+
+  V.ok = () => '<div class="ad-page-h"><div><h2>' + L('Persetujuan Black Card', 'Black Card Approvals') + '</h2><p>' + L('Hanya Founder yang bisa menyetujui kartu Black.', 'Only the Founder can approve Black cards.') + '</p></div></div><section class="gl ad-card"><div class="ad-list">' +
+    (S.reqs.length ? S.reqs.map(reqRow).join('') : '<div class="ad-empty">' + L('Tidak ada pengajuan yang menunggu.', 'No requests waiting.') + '</div>') + '</div></section>';
+
+  V.vault = () => { const o = S.ov;
+    return '<div class="ad-page-h"><div><h2>' + L('Kas Bank', 'Bank Funds') + '</h2><p>' + L('Uang milik Bank Nusantara dan uang yang beredar di player.', 'Bank Nusantara funds and money held by players.') + '</p></div></div>' +
+      '<div class="ad-grid3"><section class="gl ad-card"><small class="ad-sub">' + L('Kas Bank', 'Bank funds') + '</small><div class="ad-big">' + fmt(o.treasury) + '</div></section><section class="gl ad-card"><small class="ad-sub">' + L('Uang Player', 'Player money') + '</small><div class="ad-big">' + fmt(o.players_money) + '</div></section><section class="gl ad-card"><small class="ad-sub">' + L('Total di Bank Nusantara', 'Total in Bank Nusantara') + '</small><div class="ad-big">' + fmt(o.treasury + o.players_money) + '</div></section></div>' +
+      '<div class="ad-two"><section class="gl ad-card"><div class="ad-h"><h3>' + L('Pemasukan Harian', 'Daily Income') + '</h3><button class="ad-btn sm ghost" data-act="income">' + L('Ubah', 'Edit') + '</button></div><div class="ad-big">' + fmt(o.daily_income) + '</div><p class="ad-sub" style="margin-top:10px;line-height:1.5">' + L('Masuk otomatis ke Kas Bank setiap hari pukul 00:05 WIB, jadi uang bertambah seiring hari. Perkiraan sebulan: ', 'Added to the bank funds automatically every day at 00:05 WIB. Estimated per month: ') + '<b>' + fmt(o.daily_income * 30) + '</b>.</p></section>' +
+      '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Hari Ini', 'Today') + '</h3></div><div class="ad-stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0"><div class="ad-stat"><small>' + L('Masuk', 'In') + '</small><b>' + fmt(o.today_in) + '</b></div><div class="ad-stat"><small>' + L('Keluar', 'Out') + '</small><b>' + fmt(o.today_out) + '</b></div></div><p class="ad-sub" style="margin-top:12px">' + L('Kas bertambah dari pemasukan harian dan biaya bulanan kartu; berkurang saat kamu transfer ke player.', 'Funds grow from daily income and monthly card fees; they shrink when you transfer to players.') + '</p></section></div>'; };
+
+  V.send = () => { const o = S.ov;
+    return '<div class="ad-page-h"><div><h2>' + L('Transfer ke Player', 'Transfer to Player') + '</h2><p>' + L('Kirim uang dari Kas Bank ke kartu player. Kas tersedia: ', 'Send money from the bank funds to a player\u2019s card. Available: ') + '<b>' + fmt(o.treasury) + '</b></p></div></div>' +
+      '<section class="gl ad-card"><form class="ad-form" id="ad-send" autocomplete="off"><label class="ad-fld"><span>' + L('Username penerima', 'Recipient username') + '</span><input id="ad-to" list="ad-users" value="' + esc(S.to) + '" placeholder="Username Roblox" autocapitalize="none" spellcheck="false"></label>' +
+      '<datalist id="ad-users">' + S.users.map(u => '<option value="' + esc(u.username) + '">').join('') + '</datalist>' +
+      '<label class="ad-fld"><span>' + L('Jumlah (Rp)', 'Amount (Rp)') + '</span><input id="ad-amt" inputmode="numeric" placeholder="0"></label>' +
+      '<label class="ad-fld"><span>' + L('Catatan (opsional)', 'Note (optional)') + '</span><input id="ad-note" maxlength="60"></label>' +
+      '<p class="ad-msg" id="ad-msg" role="alert"></p><button class="ad-btn" type="submit" style="height:50px;font-size:.95rem">' + L('Lanjut', 'Continue') + '</button></form></section>'; };
+
+  V.fee = () => { const o = S.ov, arrears = S.users.filter(u => u.fee_arrears > 0);
+    return '<div class="ad-page-h"><div><h2>' + L('Biaya Bulanan Kartu', 'Monthly Card Fees') + '</h2><p>' + L('Tarif mengacu pada biaya administrasi bulanan kartu debit BCA (berlaku 1 Januari 2027). Dipotong otomatis setiap awal bulan.', 'Rates follow BCA debit card monthly admin fees (effective 1 January 2027). Charged automatically at the start of each month.') + '</p></div></div>' +
+      '<div class="ad-grid3"><section class="gl ad-card"><small class="ad-sub">' + L('Terkumpul bulan ini', 'Collected this month') + '</small><div class="ad-big">' + fmt(o.fees_month) + '</div></section><section class="gl ad-card"><small class="ad-sub">' + L('Total tunggakan', 'Total arrears') + '</small><div class="ad-big">' + fmt(o.fee_arrears) + '</div></section><section class="gl ad-card"><small class="ad-sub">' + L('Pengguna menunggak', 'Users in arrears') + '</small><div class="ad-big">' + arrears.length + '</div></section></div>' +
+      '<section class="gl ad-card" style="margin-bottom:22px"><div class="ad-h"><h3>' + L('Tarif per Kartu', 'Rate per Card') + '</h3></div><div class="ad-list">' +
+      S.fees.map(f => '<div class="ad-row"><span class="ad-av" style="background:linear-gradient(135deg,' + TIERS[f.tier][1] + ',#4a63e0);color:#111">' + TIERS[f.tier][0][0] + '</span><div class="nm"><b>' + TIERS[f.tier][0] + ' Card</b><small>' + L('Acuan: ', 'Reference: ') + esc(f.bca_reference) + ' \u2022 ' + ((S.ov.tiers[f.tier] || 0)) + ' ' + L('pengguna', 'users') + '</small></div><span class="am">' + fmt(f.monthly_fee) + L(' / bulan', ' / mo') + '</span><button class="ad-btn sm ghost" data-act="fee" data-t="' + f.tier + '">' + L('Ubah', 'Edit') + '</button></div>').join('') + '</div></section>' +
+      '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Daftar Tunggakan', 'Arrears') + '</h3></div><div class="ad-list">' +
+      (arrears.length ? arrears.map(u => '<div class="ad-row">' + av(u.username, u.roblox_user_id) + '<div class="nm"><b>' + esc(u.username) + '</b><small>' + tag(u.card_tier) + L('saldo ', 'balance ') + fmt(u.balance) + '</small></div><span class="am">' + fmt(u.fee_arrears) + '</span></div>').join('') : '<div class="ad-empty">' + L('Tidak ada tunggakan. \u{1F44D}', 'No arrears. \u{1F44D}') + '</div>') + '</div></section>'; };
+
+
+  const lockMsg = sec => L('Terlalu banyak percobaan. Coba lagi dalam ' + Math.max(1, Math.ceil(sec / 60)) + ' menit.', 'Too many attempts. Try again in ' + Math.max(1, Math.ceil(sec / 60)) + ' min.');
+  const tempBanner = () => '<section class="gl ad-warn"><span>' + ic('lock') + '</span><div><b>' + L('Kamu masih memakai PIN sementara', 'You are still using the temporary PIN') + '</b><small>' + L('Ganti PIN bawaan sekarang supaya panel tetap aman.', 'Change the default PIN now to keep the panel secure.') + '</small></div><button class="ad-btn sm" data-act="tab" data-t="set">' + L('Ganti PIN', 'Change PIN') + '</button></section>';
+  V.set = () => '<div class="ad-page-h"><div><h2>' + L('Pengaturan', 'Settings') + '</h2><p>' + L('Keamanan panel admin.', 'Admin panel security.') + '</p></div></div>' +
+    '<section class="gl ad-card"><div class="ad-h"><h3>' + L('Ganti PIN', 'Change PIN') + '</h3><span class="ad-pill">' + (S.temp ? L('PIN sementara', 'Temporary PIN') : L('PIN pribadi', 'Personal PIN')) + '</span></div>' +
+    '<form class="ad-form" id="ad-pinform" autocomplete="off">' +
+    '<label class="ad-fld"><span>' + L('PIN lama (verifikasi)', 'Current PIN (verification)') + '</span><input id="ad-old" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="\u2022\u2022\u2022\u2022"></label>' +
+    '<label class="ad-fld"><span>' + L('PIN baru', 'New PIN') + '</span><input id="ad-new" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="4\u20138 ' + L('angka', 'digits') + '"></label>' +
+    '<label class="ad-fld"><span>' + L('Konfirmasi PIN baru', 'Confirm new PIN') + '</span><input id="ad-new2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="' + L('Ulangi PIN baru', 'Repeat new PIN') + '"></label>' +
+    '<p class="ad-msg" id="ad-pmsg" role="alert"></p><button class="ad-btn" type="submit" style="height:50px;font-size:.95rem">' + L('Simpan PIN Baru', 'Save New PIN') + '</button></form>' +
+    '<p class="ad-sub" style="margin-top:14px;line-height:1.55">' + L('PIN terdiri dari 4\u20138 angka dan tidak boleh semua angka sama. Setelah PIN diganti, login lain harus memasukkan PIN baru. Panel terkunci otomatis setelah 30 menit tanpa aktivitas, dan 5 kali salah PIN mengunci percobaan selama 15 menit.', 'PIN is 4\u20138 digits and cannot be all the same digit. After changing it, other logins must enter the new PIN. The panel locks after 30 minutes of inactivity, and 5 wrong attempts lock further tries for 15 minutes.') + '</p></section>' +
+    '<section class="gl ad-card" style="margin-top:22px"><div class="ad-h"><h3>' + L('Kunci Panel', 'Lock Panel') + '</h3></div><p class="ad-sub" style="margin-bottom:14px">' + L('Kunci panel dan keluar. Untuk membuka lagi, PIN diperlukan.', 'Lock the panel and exit. The PIN is required to open it again.') + '</p><button class="ad-btn ghost" data-act="exit">' + L('Kunci & Keluar', 'Lock & Exit') + '</button></section>';
+
+  /* ---------- Render ---------- */
+  function chrome(){
+    const nav = TABS.map(t => '<button type="button" data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + L(t[1], t[2]) + '</button>').join('');
+    document.getElementById('ad-nav').innerHTML = nav + '<button type="button" class="ad-exit" data-act="exit">' + ic('out') + L('Keluar', 'Exit') + '</button>';
+    document.getElementById('ad-rail').innerHTML = TABS.map(t => '<button type="button" data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '" aria-label="' + L(t[1], t[2]) + '">' + ic(t[0]) + '</button>').join('');
+    document.getElementById('ad-tabs').innerHTML = nav + '<button type="button" data-act="exit">' + L('Keluar', 'Exit') + '</button>';
+    const n = S.reqs.length, dot = document.getElementById('ad-dot'); dot.hidden = !n; dot.textContent = n;
+    document.getElementById('ad-me-n').textContent = user.name; document.getElementById('ad-me').innerHTML = (user.avatar ? '<img src="' + esc(user.avatar) + '" alt="" onerror="this.remove()">' : '') + esc((user.name || '?')[0].toUpperCase());
+  }
+  function render(){
+    chrome();
+    if(S.err){ view.innerHTML = '<section class="gl ad-card"><div class="ad-empty">' + esc(S.err) + '</div></section>'; return; }
+    if(!S.ov){ view.innerHTML = '<div class="ad-empty">' + L('Memuat\u2026', 'Loading\u2026') + '</div>'; return; }
+    view.innerHTML = (S.temp && S.tab !== 'set' ? tempBanner() : '') + V[S.tab]();
+    const amt = document.getElementById('ad-amt'); if(amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, '').slice(0, 13); amt.value = d ? Number(d).toLocaleString('id-ID') : ''; });
+  }
+  function setTab(t){ S.tab = t; if(t === 'flow') loadLedger(); render(); root.scrollTop = 0; }
+
+  /* ---------- Modal ---------- */
+  function modal(html){
+    closeModal();
+    const m = document.createElement('div'); m.className = 'ad-modal'; m.id = 'ad-modal';
+    m.innerHTML = '<div class="gl">' + html + '</div>'; root.appendChild(m);
+    m.addEventListener('click', e => { if(e.target === m) closeModal(); });
+    return m;
+  }
+  function closeModal(){ const m = document.getElementById('ad-modal'); if(m) m.remove(); }
+  const sum = rows => '<div class="ad-sum">' + rows.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>';
+  function askNumber(title, desc, cur, cb){
+    const m = modal('<h3>' + esc(title) + '</h3><p>' + esc(desc) + '</p><label class="ad-fld"><input id="ad-num" inputmode="numeric" value="' + Number(cur).toLocaleString('id-ID') + '"></label><p class="ad-msg" id="ad-nmsg" role="alert" style="margin-top:8px"></p><div class="ad-btns"><button class="ad-btn ghost" id="ad-cancel">' + L('Batal', 'Cancel') + '</button><button class="ad-btn" id="ad-save">' + L('Simpan', 'Save') + '</button></div>');
+    const inp = m.querySelector('#ad-num'); inp.focus(); inp.select();
+    inp.addEventListener('input', () => { const d = inp.value.replace(/\D/g, '').slice(0, 13); inp.value = d ? Number(d).toLocaleString('id-ID') : ''; });
+    m.querySelector('#ad-cancel').onclick = closeModal;
+    m.querySelector('#ad-save').onclick = async () => { const v = Number(inp.value.replace(/\D/g, '')); const b = m.querySelector('#ad-save'); b.disabled = true;
+      const r = await cb(v); if(r && r.error){ b.disabled = false; m.querySelector('#ad-nmsg').textContent = errText(r.error); return; } closeModal(); toast(L('Tersimpan', 'Saved')); loadAll(); };
+  }
+
+  /* ---------- Aksi ---------- */
+  root.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if(!b) return;
+    const a = b.dataset.act;
+    if(b.tagName === 'A') e.preventDefault();
+    if(a === 'tab') return setTab(b.dataset.t);
+    if(a === 'exit') return close();
+    if(a === 'refresh') return loadAll().then(() => S.tab === 'flow' && loadLedger());
+    if(a === 'send'){ S.to = b.dataset.u || ''; return setTab('send'); }
+    if(a === 'ok' || a === 'no'){
+      b.disabled = true;
+      const r = await rpc('decide_black_request', {p_request_id: b.dataset.id, p_approve: a === 'ok'});
+      if(r.error){ b.disabled = false; return toast(errText(r.error)); }
+      toast(a === 'ok' ? L('Pengajuan disetujui', 'Request approved') : L('Pengajuan ditolak', 'Request declined')); return loadAll();
+    }
+    if(a === 'income') return askNumber(L('Pemasukan harian', 'Daily income'), L('Jumlah uang yang masuk ke Kas Bank setiap hari.', 'Amount added to the bank funds every day.'), S.ov.daily_income, v => rpc('admin_set_daily_income', {p_amount: v}));
+    if(a === 'fee'){ const t = b.dataset.t, f = S.fees.find(x => x.tier === t); return askNumber(TIERS[t][0] + ' Card', L('Biaya bulanan kartu (Rp).', 'Monthly card fee (Rp).'), f.monthly_fee, v => rpc('admin_set_fee', {p_tier: t, p_amount: v})); }
+  });
+  root.addEventListener('submit', e => {
+    if(e.target.id !== 'ad-send') return; e.preventDefault();
+    const to = document.getElementById('ad-to').value.trim(), amt = Number(document.getElementById('ad-amt').value.replace(/\D/g, '')), note = document.getElementById('ad-note').value.trim(), msg = document.getElementById('ad-msg');
+    S.to = to; msg.className = 'ad-msg';
+    const u = S.users.find(x => x.username.toLowerCase() === to.toLowerCase());
+    if(!u){ msg.textContent = L('Username penerima tidak ditemukan.', 'Recipient username not found.'); return; }
+    if(amt < 1){ msg.textContent = L('Masukkan jumlah transfer.', 'Enter the transfer amount.'); return; }
+    if(amt > S.ov.treasury){ msg.textContent = errText('treasury_insufficient'); return; }
+    const m = modal('<h3>' + L('Konfirmasi Transfer', 'Confirm Transfer') + '</h3>' + sum([[L('Dari', 'From'), L('Kas Bank', 'Bank funds')], [L('Ke', 'To'), u.username], [L('Catatan', 'Note'), note || '-'], [L('Jumlah', 'Amount'), fmt(amt)], [L('Sisa Kas Bank', 'Funds left'), fmt(S.ov.treasury - amt)]]) +
+      '<p class="ad-msg" id="ad-cmsg" role="alert"></p><div class="ad-btns"><button class="ad-btn ghost" id="ad-cancel">' + L('Batal', 'Cancel') + '</button><button class="ad-btn" id="ad-go">' + L('Kirim', 'Send') + '</button></div>');
+    m.querySelector('#ad-cancel').onclick = closeModal;
+    m.querySelector('#ad-go').onclick = async () => { const go = m.querySelector('#ad-go'); go.disabled = true;
+      const r = await rpc('admin_transfer', {p_username: u.username, p_amount: amt, p_note: note || null});
+      if(r.error){ go.disabled = false; m.querySelector('#ad-cmsg').textContent = errText(r.error); return; }
+      closeModal(); S.to = ''; toast(L('Transfer terkirim ke ', 'Transfer sent to ') + u.username); await loadAll(); };
+  });
+  document.getElementById('ad-bell').addEventListener('click', () => setTab('ok'));
+  let qT; document.getElementById('ad-q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; if(S.tab !== 'users') S.tab = 'users'; render(); }, 180); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && root.classList.contains('on')){ if(document.getElementById('ad-modal')) closeModal(); else close(); } });
+
+  /* ---------- Layar PIN ---------- */
+  const gate = document.getElementById('ad-gate');
+  const digits = el => { el.value = el.value.replace(/\D/g, '').slice(0, 8); };
+  const shake = () => { const c = gate.querySelector('.ad-gate-card'); if(c){ c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); } };
+  function showGate(secs){
+    gate.hidden = false;
+    gate.innerHTML = '<form class="gl ad-gate-card" id="ad-gate-form" autocomplete="off"><div class="ad-lockic">' + ic('lock') + '</div><h3>' + L('Verifikasi Founder', 'Founder Verification') + '</h3><p>' + L('Masukkan PIN panel admin untuk melanjutkan.', 'Enter the admin panel PIN to continue.') + '</p>' +
+      '<input id="ad-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="\u2022\u2022\u2022\u2022" aria-label="PIN"><p class="ad-msg" id="ad-pin-msg" role="alert">' + (secs > 0 ? lockMsg(secs) : '') + '</p>' +
+      '<div class="ad-btns"><button type="button" class="ad-btn ghost" id="ad-pin-cancel">' + L('Batal', 'Cancel') + '</button><button type="submit" class="ad-btn" id="ad-pin-ok">' + L('Buka', 'Unlock') + '</button></div></form>';
+    setTimeout(() => { const i = document.getElementById('ad-pin'); if(i) i.focus(); }, 50);
+  }
+  gate.addEventListener('input', e => { if(e.target.id === 'ad-pin') digits(e.target); });
+  gate.addEventListener('click', e => { if(e.target.id === 'ad-pin-cancel') close(); });
+  gate.addEventListener('submit', async e => {
+    e.preventDefault();
+    const inp = document.getElementById('ad-pin'), msg = document.getElementById('ad-pin-msg'), btn = document.getElementById('ad-pin-ok'), pin = inp.value;
+    if(!/^\d{4,8}$/.test(pin)){ msg.textContent = L('PIN terdiri dari 4\u20138 angka.', 'PIN is 4\u20138 digits.'); shake(); return; }
+    btn.disabled = true;
+    const r = await rpc('admin_unlock', {p_pin: pin});
+    btn.disabled = false;
+    if(r.error){ msg.textContent = errText(r.error); return; }
+    const d = r.data || {};
+    if(d.ok){ S.temp = !!d.temp_pin; gate.hidden = true; gate.innerHTML = ''; loadAll(); startTimer(); return; }
+    inp.value = ''; shake(); inp.focus();
+    msg.textContent = d.error === 'pin_locked' ? lockMsg(d.seconds || 900) : L('PIN salah. Sisa percobaan: ' + d.remaining + '.', 'Wrong PIN. Attempts left: ' + d.remaining + '.');
+  });
+
+  /* ---------- Ganti PIN (Pengaturan) ---------- */
+  root.addEventListener('input', e => { if(['ad-old','ad-new','ad-new2'].includes(e.target.id)) digits(e.target); });
+  root.addEventListener('submit', async e => {
+    if(e.target.id !== 'ad-pinform') return; e.preventDefault();
+    const o = document.getElementById('ad-old'), n1 = document.getElementById('ad-new'), n2 = document.getElementById('ad-new2'), msg = document.getElementById('ad-pmsg'), btn = e.target.querySelector('button[type=submit]');
+    msg.className = 'ad-msg';
+    if(!/^\d{4,8}$/.test(o.value)){ msg.textContent = L('Masukkan PIN lama (4\u20138 angka).', 'Enter the current PIN (4\u20138 digits).'); return; }
+    if(!/^\d{4,8}$/.test(n1.value)){ msg.textContent = L('PIN baru harus 4\u20138 angka.', 'New PIN must be 4\u20138 digits.'); return; }
+    if(n1.value !== n2.value){ msg.textContent = L('Konfirmasi PIN baru tidak cocok.', 'New PIN confirmation does not match.'); return; }
+    if(n1.value === o.value){ msg.textContent = L('PIN baru harus berbeda dari PIN lama.', 'New PIN must differ from the current PIN.'); return; }
+    if(/^(\d)\1+$/.test(n1.value) || n1.value === '9941'){ msg.textContent = L('PIN terlalu mudah ditebak. Pilih PIN lain.', 'PIN is too easy to guess. Choose another.'); return; }
+    btn.disabled = true;
+    const r = await rpc('admin_change_pin', {p_old: o.value, p_new: n1.value});
+    btn.disabled = false;
+    if(r.error) return (msg.textContent = errText(r.error));
+    const d = r.data || {};
+    if(!d.ok){
+      msg.textContent = d.error === 'wrong_pin' ? L('PIN lama salah. Sisa percobaan: ' + d.remaining + '.', 'Current PIN is wrong. Attempts left: ' + d.remaining + '.')
+        : d.error === 'pin_locked' ? lockMsg(d.seconds || 900)
+        : d.error === 'same_pin' ? L('PIN baru harus berbeda dari PIN lama.', 'New PIN must differ from the current PIN.')
+        : L('PIN baru tidak valid atau terlalu mudah ditebak.', 'New PIN is invalid or too easy to guess.');
+      return;
+    }
+    o.value = n1.value = n2.value = ''; S.temp = false; toast(L('PIN berhasil diganti', 'PIN changed successfully')); render();
+  });
+
+  /* ---------- Buka / tutup ---------- */
+  function startTimer(){
+    clearInterval(S.timer); S.timer = setInterval(() => { if(root.classList.contains('on') && gate.hidden && !document.getElementById('ad-modal')) loadAll(); }, 60000);
+  }
+  async function open(){
+    if(!sb) return;
+    S.tab = 'dash'; S.q = ''; S.ov = null; document.getElementById('ad-q').value = '';
+    root.classList.add('on'); root.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    render();
+    const st = await rpc('admin_status');
+    if(!root.classList.contains('on')) return;
+    if(st.error || !st.data || !st.data.founder){ gate.hidden = true; S.err = st.error ? errText(st.error) : L('Hanya Founder yang bisa membuka panel ini.', 'Only the Founder can open this panel.'); render(); return; }
+    S.err = null; S.temp = !!st.data.temp_pin;
+    if(st.data.unlocked){ gate.hidden = true; loadAll(); startTimer(); }
+    else showGate(st.data.locked_seconds || 0);
+  }
+  function close(){
+    if(sb && root.classList.contains('on')) rpc('admin_lock');
+    root.classList.remove('on'); root.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; clearInterval(S.timer); closeModal();
+    gate.hidden = true; gate.innerHTML = '';
+    S.ov = null; S.users = []; S.reqs = []; S.ledger = []; S.err = null;
+  }
+  window.bnOpenAdmin = open; window.bnCloseAdmin = close;
 })();
 </script>
 </body>
