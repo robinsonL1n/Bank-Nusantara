@@ -804,6 +804,12 @@ h2{font-size:1.05rem;font-weight:700}
 .au-submit:active{transform:scale(.98)}
 .au-submit:disabled,.au-go:disabled{opacity:.6;cursor:wait}
 @media (max-width:380px){.au-card{padding:38px 22px 28px;border-radius:36px}#auth h1{font-size:1.45rem}.au-brand b{font-size:1.9rem}}
+.au-pv{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.4rem;color:#9fb0e6;
+  background:linear-gradient(135deg,rgba(42,48,82,.9),rgba(12,16,40,.95)) center/cover no-repeat;border:2px solid rgba(170,180,220,.4);box-shadow:0 0 18px rgba(43,180,255,.25);transition:box-shadow .3s}
+.au-pv.ok{color:transparent;box-shadow:0 0 22px 3px rgba(43,180,255,.55)}
+.bn-adm{display:none;margin-left:auto;margin-right:8px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.78rem;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,rgba(127,155,255,.45),rgba(74,99,224,.6));border:1.5px solid rgba(160,180,255,.7);box-shadow:0 0 14px rgba(110,140,255,.45)}
+.bn-adm.on{display:inline-flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -815,6 +821,7 @@ h2{font-size:1.05rem;font-weight:700}
     <section class="au-view" id="au-login" aria-labelledby="au-t1">
       <h1 id="au-t1">Welcome Back</h1>
       <p class="au-sub">Sign in to your account</p>
+      <div class="au-pv" id="au-lPv">?</div>
       <form id="au-loginForm" novalidate>
         <div class="au-field"><div class="au-in">
           <label for="au-lUser">Roblox Username:</label>
@@ -837,6 +844,7 @@ h2{font-size:1.05rem;font-weight:700}
     <section class="au-view on" id="au-register" aria-labelledby="au-t2">
       <h1 id="au-t2">Create Account</h1>
       <p class="au-sub">Register with your Roblox account</p>
+      <div class="au-pv" id="au-rPv">?</div>
       <form id="au-regForm" novalidate>
         <div class="au-field"><div class="au-in">
           <label for="au-rUser">Roblox Username:</label>
@@ -1013,6 +1021,7 @@ h2{font-size:1.05rem;font-weight:700}
       <div class="top">
         <div class="avatar">V</div>
         <div class="hello">Hello <b>Vikas!</b></div>
+        <button type="button" class="bn-adm" id="bn-adm">🛡 Panel Admin</button>
         <button class="bell" aria-label="Notifikasi"><svg class="i"><use href="#bell"/></svg></button>
       </div>
 
@@ -1649,14 +1658,32 @@ h2{font-size:1.05rem;font-weight:700}
   const idShow = v => /^\d+$/.test(v) ? 'Roblox ID ' + v : v;
   /* Foto profil = headshot avatar Roblox (dipanggil langsung sebagai gambar, tanpa API/CORS) */
   const robloxHead = id => 'https://www.roblox.com/headshot-thumbnail/image?userId=' + id + '&width=150&height=150&format=png';
-  function setAvatars(url){
-    document.querySelectorAll('.avatar,.av2,#asav').forEach(el => {
-      el.classList.remove('has-img'); el.style.backgroundImage = '';
-      if(!url) return;
-      const im = new Image();
-      im.onload = () => { if(user.avatar !== url) return; el.style.backgroundImage = 'url("' + url + '")'; el.classList.add('has-img'); };
-      im.src = url;   // kalau gagal dimuat, inisial nama tetap tampil
-    });
+  /* Avatar Roblox: coba API thumbnails dulu (lebih stabil), fallback ke URL headshot langsung */
+  const _thumbCache = {};
+  async function robloxThumb(id){
+    if(_thumbCache[id]) return _thumbCache[id];
+    try{
+      const r = await fetch('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' + id + '&size=150x150&format=Png&isCircular=false');
+      const j = await r.json(), u = j && j.data && j.data[0] && j.data[0].imageUrl;
+      if(u){ _thumbCache[id] = u; return u; }
+    }catch(_){}
+    return robloxHead(id);
+  }
+  function loadImg(urls){   // coba beberapa URL berurutan, resolve ke yang pertama berhasil dimuat
+    return new Promise(res => { const t = urls.filter(Boolean); (function go(i){
+      if(i >= t.length) return res(null);
+      const im = new Image(); im.onload = () => res(t[i]); im.onerror = () => go(i + 1); im.src = t[i];
+    })(0); });
+  }
+  window.robloxThumb = robloxThumb; window.loadImg = loadImg;
+  async function setAvatars(url){
+    const els = document.querySelectorAll('.avatar,.av2,#asav');
+    els.forEach(el => { el.classList.remove('has-img'); el.style.backgroundImage = ''; });
+    if(!url) return;
+    const m = /userId=(\d+)/.exec(url);
+    const good = await loadImg(m ? [await robloxThumb(m[1]), url] : [url]);   // kalau gagal semua, inisial nama tetap tampil
+    if(!good || user.avatar !== url) return;
+    els.forEach(el => { el.style.backgroundImage = 'url("' + good + '")'; el.classList.add('has-img'); });
   }
   let user = {...ACCOUNTS[0]};
   const initials = nm => nm.trim().split(/\s+/).slice(0,2).map(x => x[0]).join('').toUpperCase() || '?';
@@ -1910,6 +1937,23 @@ h2{font-size:1.05rem;font-weight:700}
     enter(name, rid, false, /^\d+$/.test(rid) ? '' : (md.avatar_url || md.picture || ''));
   }
 
+  /* Preview avatar Roblox saat mengetik User ID */
+  function bindPreview(idInput, pv){
+    let tm, seq = 0;
+    const reset = () => { pv.classList.remove('ok'); pv.style.backgroundImage = ''; pv.textContent = '?'; };
+    idInput.addEventListener('input', () => {
+      clearTimeout(tm); const v = idInput.value.trim(), n = ++seq;
+      if(!/^\d{1,15}$/.test(v)) return reset();
+      tm = setTimeout(async () => {
+        const good = await loadImg([await robloxThumb(v), robloxHead(v)]);
+        if(n !== seq) return;
+        if(!good) return reset();
+        pv.style.backgroundImage = 'url("' + good + '")'; pv.classList.add('ok');
+      }, 450);
+    });
+  }
+  bindPreview(A('au-lId'), A('au-lPv')); bindPreview(A('au-rId'), A('au-rPv'));
+
   /* LOGIN */
   A('au-loginForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -2070,7 +2114,9 @@ h2{font-size:1.05rem;font-weight:700}
       const bal = CARDS.map(() => 0);
       (c.data || []).forEach(r => { if(r.slot >= 0 && r.slot < bal.length) bal[r.slot] = Number(r.balance) || 0; });
       state.txs = t.data || [];
+      if(f && f.error) console.warn('is_founder error:', f.error);
       state.founder = !!(f && f.data === true);
+      const ab = $q('#bn-adm'); if(ab){ ab.classList.toggle('on', state.founder); ab.onclick = () => { if(window.bnOpenAdmin) window.bnOpenAdmin(); }; }
       if(fp && fp.data){ state.fees = {}; fp.data.forEach(x => { state.fees[x.tier] = Number(x.monthly_fee); }); }
       state.req = (q && q.data && q.data[0]) || null;
       const tier = (p && p.data && p.data.card_tier) || 'silver', prev = state.tier;
@@ -2371,7 +2417,7 @@ h2{font-size:1.05rem;font-weight:700}
   window.bnOnExit = function(){
     if(window.bnCloseAdmin) window.bnCloseAdmin();
     state.on = false; clearInterval(timer); close();
-    state.tier = 'silver'; state.req = null; state.founder = false; body.onclick = null;
+    state.tier = 'silver'; state.req = null; state.founder = false; body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
     state.txs = []; applyTier('silver'); setBalances(CARDS.map(() => 0)); renderTx();
   };
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
