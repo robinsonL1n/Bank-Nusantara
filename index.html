@@ -807,6 +807,18 @@ h2{font-size:1.05rem;font-weight:700}
 .bn-adm{display:none;margin-left:auto;margin-right:8px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.78rem;color:#fff;cursor:pointer;
   background:linear-gradient(180deg,rgba(127,155,255,.45),rgba(74,99,224,.6));border:1.5px solid rgba(160,180,255,.7);box-shadow:0 0 14px rgba(110,140,255,.45)}
 .bn-adm.on{display:inline-flex;align-items:center;gap:6px}
+.bell{position:relative}
+.bell.has-new::after{content:"";position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 8px #ff5a6e}
+.bn-h{display:flex;align-items:center;gap:12px;margin:4px 0 16px}.bn-h h1{font-size:1.5rem;flex:1}
+.bn-sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.bn-box{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.bn-box small{display:block;opacity:.7;font-size:.78rem}.bn-box b{font-size:1.05rem}
+.bn-chips{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.bn-chip{padding:8px 16px;border-radius:999px;font-weight:700;font-size:.82rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:inherit;cursor:pointer}
+.bn-chip.on{background:linear-gradient(180deg,#5b8cff,#3a5bd9);border-color:transparent;color:#fff}
+.bn-day{margin:16px 0 6px;font-size:.8rem;font-weight:700;opacity:.65;letter-spacing:.04em;text-transform:uppercase}
+.bn-cat{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;margin:10px 0;font-size:.85rem}
+.bn-cat i{display:block;height:10px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -979,6 +991,7 @@ h2{font-size:1.05rem;font-weight:700}
     <div id="lolist"></div>
   </div></div>
 
+
   <aside class="side" id="side" aria-label="Sidebar">
     <button class="tog" id="tog" aria-label="Buka atau tutup sidebar" aria-expanded="false"><svg class="i"><use href="#chev"/></svg></button>
     <div class="tip" id="tip"></div>
@@ -987,21 +1000,20 @@ h2{font-size:1.05rem;font-weight:700}
       <div class="brandrow"><div class="logo2">BN</div><div class="bt2"><b>Bank Nusantara</b><small>Digital banking</small></div></div>
       <label class="it search" id="srch"><svg class="i"><use href="#search"/></svg><input id="q" placeholder="Search pages" autocomplete="off" aria-label="Cari halaman"><kbd>Ctrl K</kbd></label>
       <div class="sec"><i class="ln"></i><span>MAIN</span></div>
-      <button class="it on" data-label="Home"><svg class="i"><use href="#home"/></svg><span class="lbl">Home</span></button>
-      <button class="it" data-label="Cards"><svg class="i"><use href="#card"/></svg><span class="lbl">Cards</span></button>
+      <button class="it on" data-label="Home" data-bk="home"><svg class="i"><use href="#home"/></svg><span class="lbl">Home</span></button>
       <button class="it" data-label="Transfer" data-bk="transfer"><svg class="i"><use href="#swap"/></svg><span class="lbl">Transfer</span></button>
-      <button class="it" data-label="Activity"><svg class="i"><use href="#bolt"/></svg><span class="lbl">Activity</span><i class="dot"></i><b class="num g">12</b></button>
+      <button class="it" data-label="Activity" data-bk="activity"><svg class="i"><use href="#history"/></svg><span class="lbl">Activity</span></button>
       <div class="sec"><i class="ln"></i><span>WORKSPACE</span></div>
-      <button class="it" data-label="Messages"><svg class="i"><use href="#chat"/></svg><span class="lbl">Messages</span><i class="dot"></i><b class="num">3</b></button>
+      <button class="it" data-label="Messages" data-bk="notif"><svg class="i"><use href="#chat"/></svg><span class="lbl">Messages</span></button>
       <div class="grp" id="grp">
         <button class="it" id="gbtn" data-label="Accounts"><svg class="i"><use href="#layers"/></svg><span class="lbl">Accounts</span><svg class="i chv"><use href="#chev"/></svg></button>
         <div class="subs"><div class="subin">
-          <button class="sub" data-label="Savings"><i class="sd" style="background:var(--lime)"></i>Savings</button>
-          <button class="sub" data-label="Checking"><i class="sd" style="background:var(--c5)"></i>Checking</button>
-          <button class="sub" data-label="Deposits"><i class="sd" style="background:var(--c4)"></i>Deposits</button>
+          <button class="sub" data-label="Savings" data-bk="soon"><i class="sd" style="background:var(--lime)"></i>Savings</button>
+          <button class="sub" data-label="Checking" data-bk="soon"><i class="sd" style="background:var(--c5)"></i>Checking</button>
+          <button class="sub" data-label="Deposits" data-bk="soon"><i class="sd" style="background:var(--c4)"></i>Deposits</button>
         </div></div>
       </div>
-      <button class="it" data-label="Reports"><svg class="i"><use href="#chart"/></svg><span class="lbl">Reports</span></button>
+      <button class="it" data-label="Reports" data-bk="reports"><svg class="i"><use href="#chart"/></svg><span class="lbl">Reports</span></button>
       <button class="it" data-label="Settings" data-acc="1"><svg class="i"><use href="#gear"/></svg><span class="lbl">Settings</span></button>
       <div class="foot">
         <button class="it" id="hide" data-label="Hide balance"><svg class="i"><use href="#eye"/></svg><span class="lbl">Hide balance</span><span class="sw"><i></i></span></button>
@@ -1026,7 +1038,7 @@ h2{font-size:1.05rem;font-weight:700}
       </div>
 
       <div class="home-cards">
-      <div class="row"><h2>Cards</h2><a href="#">Add +</a></div>
+      <div class="row"><h2>Cards</h2><a href="#" data-bk="addcard">Add +</a></div>
       <div class="cards" id="cards"></div>
       </div>
 
@@ -1050,7 +1062,7 @@ h2{font-size:1.05rem;font-weight:700}
 
     <!-- CARD -->
     <section class="screen" id="card">
-      <div class="head"><button class="back" id="back" aria-label="Kembali"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cards</h1><button class="plus" aria-label="Tambah kartu">+</button></div>
+      <div class="head"><button class="back" id="back" aria-label="Kembali"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cards</h1><button class="plus" aria-label="Tambah kartu" data-bk="addcard">+</button></div>
 
       <div class="big" id="big"></div>
       <div class="wallet-wrap"><div class="wallet" id="wallet"></div></div>
@@ -1059,8 +1071,8 @@ h2{font-size:1.05rem;font-weight:700}
       <div class="ctrl">
         <button data-bk="transfer"><span class="ic"><svg class="i"><use href="#swap"/></svg></span>Transfer</button>
         <button data-bk="upgrade"><span class="ic"><svg class="i"><use href="#up"/></svg></span>Upgrade Card</button>
-        <button data-bk="soon"><span class="ic"><svg class="i"><use href="#lock"/></svg></span>Change PIN</button>
-        <button id="wifi"><span class="ic"><svg class="i"><use href="#wifi"/></svg></span>Wi-Fi Limit</button>
+        <button data-bk="pin"><span class="ic"><svg class="i"><use href="#lock"/></svg></span>Change PIN</button>
+        <button id="wifi" data-bk="limit"><span class="ic"><svg class="i"><use href="#wifi"/></svg></span>Wi-Fi Limit</button>
       </div>
 
       <div class="uses">
@@ -1070,8 +1082,11 @@ h2{font-size:1.05rem;font-weight:700}
           <div class="bar"><i style="width:0%"></i><b style="left:0%">0%</b></div></div>
       </div>
 
-      <div class="stmt"><div class="sq"><svg class="i"><use href="#up"/></svg></div><span>Card Statement</span><a href="#">View</a></div>
+      <div class="stmt" data-bk="stmt" style="cursor:pointer"><div class="sq"><svg class="i"><use href="#up"/></svg></div><span>Card Statement</span><a href="#">View</a></div>
     </section>
+
+    <section class="screen" id="activity"><div id="activity-body"></div></section>
+    <section class="screen" id="reports"><div id="reports-body"></div></section>
   </main>
 </div>
 
@@ -1523,7 +1538,8 @@ h2{font-size:1.05rem;font-weight:700}
         const tab = b.dataset.tab; pending = null;
         if(tab === 'account'){ window.setP('account'); openAccount(); return; }
         if(tab === 'card') swapTo('card');
-        else { swapTo('home', tab); if(tab === 'history') setTimeout(() => document.querySelector('.tx').scrollIntoView({behavior:'smooth',block:'center'}), 60); }
+        else if(tab === 'history'){ swapTo('activity', 'history'); if(window.bnRenderActivity) window.bnRenderActivity(); }
+        else swapTo('home', tab);
       });
     });
     const init = () => { prevX = null; setGlass(cur, true); };
@@ -1689,8 +1705,8 @@ h2{font-size:1.05rem;font-weight:700}
     document.querySelector('.avatar').textContent = ini;
     document.querySelectorAll('.holder').forEach(h => h.textContent = user.name.toUpperCase());
     document.querySelector('.qname').textContent = user.name.toUpperCase();
-    const pl = document.querySelector('.pl'); pl.querySelector('b').textContent = user.name; pl.querySelector('small').textContent = idShow(user.email);
-    const prof = document.querySelector('.it.prof'); prof.dataset.label = user.name; if(prof._oa) prof._oa['data-label'] = user.name;
+    const pl = document.querySelector('.pl') || {querySelector: () => ({})}; pl.querySelector('b').textContent = user.name; pl.querySelector('small').textContent = idShow(user.email);
+    const prof = document.querySelector('.it.prof') || {dataset:{}, querySelector: () => ({firstChild:{}})}; prof.dataset.label = user.name; if(prof._oa) prof._oa['data-label'] = user.name;
     prof.querySelector('.av2').firstChild.nodeValue = ini;
     $('asav').textContent = ini; $('asname').textContent = user.name; $('asmail').textContent = idShow(user.email);
     setAvatars(user.avatar);
@@ -1766,8 +1782,6 @@ h2{font-size:1.05rem;font-weight:700}
   })();
   applyUser(); applyLang();
 
-  // Wi-Fi Limit toggle
-  $('wifi').addEventListener('click', e => e.currentTarget.classList.toggle('off'));
 </script>
 
 
@@ -2119,9 +2133,12 @@ h2{font-size:1.05rem;font-weight:700}
       state.created = p && p.data && p.data.created_at;
       try{
         const fz = await sb.from('profiles').select('frozen').maybeSingle(); state.frozen = !!(fz.data && fz.data.frozen);
-        const an = await sb.from('announcements').select('message').eq('active', true).order('created_at', {ascending:false}).limit(1); state.ann = (an.data && an.data[0]) ? an.data[0].message : '';
+        const an = await sb.from('announcements').select('message,created_at,active').order('created_at', {ascending:false}).limit(15); state.annList = an.data || []; const act = state.annList.find(x => x.active); state.ann = act ? act.message : '';
+        const cs = await sb.from('card_settings').select('pin_set,wifi_enabled,wifi_limit').maybeSingle(); state.cs = cs.data || null;
+        const wf = document.getElementById('wifi'); if(wf) wf.classList.toggle('off', !!(state.cs && state.cs.wifi_enabled === false));
       }catch(_){}
-      renderBanner();
+      renderBanner(); updateBell();
+      if(window.bnRenderActivity){ window.bnRenderActivity(); window.bnRenderReports(); }
       state.req = (q && q.data && q.data[0]) || null;
       const tier = (p && p.data && p.data.card_tier) || 'silver', prev = state.tier;
       state.tier = tier;
@@ -2184,7 +2201,7 @@ h2{font-size:1.05rem;font-weight:700}
   /* ---------- Aksi Cepat: More ---------- */
   function openMore(){
     const items = [['db','Kripto','Crypto','soon'],['phone','Isi Ulang','Recharge','soon'],['tv','TV Kabel','TV Cable','soon'],['bolt','Listrik','Electricity','soon'],
-      ['tag','Penawaran','Offers','soon'],['card','Kartu Hadiah','Gift Cards','soon'],['gift','Hadiah','Rewards','soon'],['swap','Transfer','Transfer','transfer'],['tax','Bayar Pajak','Pay Tax','tax']].concat(state.founder ? [['vault','Panel Admin','Admin Panel','admin']] : []);
+      ['tag','Penawaran','Offers','soon'],['card','Kartu Hadiah','Gift Cards','soon'],['gift','Hadiah','Rewards','soon'],['swap','Transfer','Transfer','transfer'],['tax','Bayar Pajak','Pay Tax','tax']].concat((typeof isDesktop === 'function' && isDesktop()) ? [] : [['history','Aktivitas','Activity','activity'],['chat','Pesan','Messages','notif'],['layers','Rekening','Accounts','soon'],['chart','Laporan','Reports','reports'],['gear','Pengaturan','Settings','settings'],['eye','Sembunyikan Saldo','Hide balance','hide']]).concat(state.founder ? [['vault','Panel Admin','Admin Panel','admin']] : []);
     open(L('Semua Aksi Cepat', 'All Quick Actions'), '<div class="actions">' + items.map(i =>
       '<button class="act" data-bk="' + i[3] + '"><svg class="i"><use href="#' + i[0] + '"/></svg>' + L(i[1], i[2]) + '</button>').join('') + '</div>');
   }
@@ -2399,6 +2416,106 @@ h2{font-size:1.05rem;font-weight:700}
     };
   }
 
+
+  /* ---------- Notifikasi (pengumuman admin, gabung pesan + lonceng) ---------- */
+  function updateBell(){
+    const bell = $q('.bell'); if(!bell) return; let seen = ''; try{ seen = localStorage.getItem('bn-seen') || ''; }catch(_){}
+    const top = state.annList && state.annList[0]; bell.classList.toggle('has-new', !!(top && top.created_at > seen));
+  }
+  function openNotif(){
+    const list = state.annList || [];
+    open(L('Notifikasi', 'Notifications'), list.length ? '<div class="bk-list">' + list.map(a => '<div class="bk-row" style="cursor:default"><span class="bt"><b>\uD83D\uDCE2 ' + esc(a.message) + '</b><small>' + esc(when(a.created_at)) + ' \u2022 ' + L('dari Admin', 'from Admin') + '</small></span></div>').join('') + '</div>' : '<div class="bk-empty">' + L('Belum ada notifikasi.', 'No notifications yet.') + '</div>');
+    try{ localStorage.setItem('bn-seen', list[0] ? list[0].created_at : ''); }catch(_){}
+    updateBell();
+  }
+  { const bell = $q('.bell'); if(bell) bell.addEventListener('click', () => { if(state.on) openNotif(); }); }
+
+  /* ---------- Ganti PIN kartu & Batas Wi-Fi (contactless) ---------- */
+  const pinFld = (id, lbl) => '<label class="fld"><span>' + lbl + '</span><input id="' + id + '" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>';
+  function openPin(){
+    const has = !!(state.cs && state.cs.pin_set);
+    open(L('Ganti PIN Kartu', 'Change Card PIN'), '<div class="bk-center"><p>' + L('PIN kartu terdiri dari 4\u20136 angka.', 'Card PIN is 4\u20136 digits.') + '</p></div>' +
+      (has ? pinFld('bk-op', L('PIN lama', 'Current PIN')) : '') + pinFld('bk-np', L('PIN baru', 'New PIN')) + pinFld('bk-cp', L('Ulangi PIN baru', 'Repeat new PIN')) +
+      '<p class="bk-msg" id="bk-msg" role="alert"></p><div class="bk-btns"><button class="bk-btn" id="bk-go">' + L('Simpan PIN', 'Save PIN') + '</button></div>');
+    f('bk-go').onclick = async () => {
+      const msg = f('bk-msg'), op = has ? f('bk-op').value : null, np = f('bk-np').value, cp = f('bk-cp').value;
+      if(!/^\d{4,6}$/.test(np)) return setMsg(msg, L('PIN baru harus 4\u20136 angka.', 'New PIN must be 4\u20136 digits.'));
+      if(np !== cp) return setMsg(msg, L('Ulangi PIN tidak sama.', 'PINs do not match.'));
+      if(/^(\d)\1+$/.test(np) || '0123456789'.includes(np)) return setMsg(msg, L('PIN terlalu mudah ditebak.', 'PIN is too easy to guess.'));
+      f('bk-go').disabled = true; const r = await rpc('set_card_pin', {p_old: op, p_new: np}); f('bk-go').disabled = false;
+      if(r.error) return setMsg(msg, /wrong_pin/.test(r.error.message || '') ? L('PIN lama salah.', 'Current PIN is wrong.') : errMsg(r.error));
+      state.cs = Object.assign({}, state.cs, {pin_set: true});
+      body.innerHTML = okView(L('PIN diganti', 'PIN changed'), L('PIN kartumu sudah diperbarui.', 'Your card PIN was updated.'), []) + '<div class="bk-btns"><button class="bk-btn" id="bk-done">OK</button></div>'; f('bk-done').onclick = close;
+    };
+  }
+  function openLimit(){
+    const cs = state.cs || {}, on = cs.wifi_enabled !== false, lim = Number(cs.wifi_limit != null ? cs.wifi_limit : 500000);
+    open(L('Batas Wi-Fi (Contactless)', 'Wi-Fi (Contactless) Limit'), '<div class="bk-center"><p>' + L('Ikon Wi-Fi di kartu artinya bisa bayar dengan tempel (tap) tanpa PIN. Batas ini adalah nominal maksimal sekali tap.', 'The Wi-Fi icon means tap-to-pay without a PIN. This limit is the maximum amount per tap.') + '</p></div>' +
+      '<div class="bn-chips"><button class="bn-chip' + (on ? ' on' : '') + '" data-wo="1">' + L('Aktif', 'On') + '</button><button class="bn-chip' + (on ? '' : ' on') + '" data-wo="0">' + L('Nonaktif', 'Off') + '</button></div>' +
+      '<div class="bn-chips">' + [100000, 500000, 1000000, 2000000].map(v => '<button class="bn-chip" data-wv="' + v + '">' + fmtRp(v) + '</button>').join('') + '</div>' +
+      '<label class="fld"><span>' + L('Batas per tap (Rp)', 'Limit per tap (Rp)') + '</span><input id="bk-lim" inputmode="numeric" value="' + lim + '"></label>' +
+      '<p class="bk-msg" id="bk-msg" role="alert"></p><div class="bk-btns"><button class="bk-btn" id="bk-go">' + L('Simpan', 'Save') + '</button></div>');
+    let en = on;
+    body.querySelectorAll('[data-wo]').forEach(b => b.onclick = () => { en = b.dataset.wo === '1'; body.querySelectorAll('[data-wo]').forEach(x => x.classList.toggle('on', x === b)); });
+    body.querySelectorAll('[data-wv]').forEach(b => b.onclick = () => { f('bk-lim').value = b.dataset.wv; });
+    f('bk-go').onclick = async () => {
+      const v = Number(f('bk-lim').value.replace(/\D/g, '')), msg = f('bk-msg');
+      if(!(v >= 0 && v <= 100000000)) return setMsg(msg, L('Batas tidak valid (maks Rp 100.000.000).', 'Invalid limit (max Rp 100,000,000).'));
+      f('bk-go').disabled = true; const r = await rpc('set_wifi_limit', {p_enabled: en, p_limit: v}); f('bk-go').disabled = false;
+      if(r.error) return setMsg(msg, errMsg(r.error));
+      state.cs = Object.assign({}, state.cs, {wifi_enabled: en, wifi_limit: v}); const wf = document.getElementById('wifi'); if(wf) wf.classList.toggle('off', !en);
+      setMsg(msg, L('Tersimpan', 'Saved'), true); setTimeout(close, 700);
+    };
+  }
+  const errMsg = e => /schema cache|does not exist|PGRST20/.test((e && e.message) || '') ? L('Database belum siap: jalankan supabase-cards.sql.', 'Database not ready: run supabase-cards.sql.') : ((e && e.message) || L('Terjadi kesalahan.', 'Something went wrong.'));
+
+  /* ---------- Mutasi kartu & Tambah kartu ---------- */
+  function openStmt(){
+    const tin = state.txs.filter(t => t.kind === 'transfer_in' || t.kind === 'daily_income').reduce((a, t) => a + Number(t.amount), 0), tout = state.txs.filter(t => t.kind !== 'transfer_in' && t.kind !== 'daily_income').reduce((a, t) => a + Number(t.amount), 0);
+    open(L('Mutasi Kartu', 'Card Statement'), '<div class="bn-sum"><div class="bn-box"><small>' + L('Uang masuk', 'Money in') + '</small><b style="color:var(--lime)">' + fmtRp(tin) + '</b></div><div class="bn-box"><small>' + L('Uang keluar', 'Money out') + '</small><b>' + fmtRp(tout) + '</b></div></div>' +
+      '<p class="bk-note" style="margin:0 0 8px;opacity:.7">' + TIER_DEFS[state.tier].label + ' \u2022 ' + L('saldo ', 'balance ') + fmtRp(state.bal[0] || 0) + '</p>' + (state.txs.length ? state.txs.map(txRow).join('') : '<div class="bk-empty">' + L('Belum ada transaksi di kartu ini.', 'No transactions on this card yet.') + '</div>'));
+  }
+  function openAddCard(){
+    const it = [['t3', 'Kartu Kredit', 'Credit Card'], ['t2', 'Kartu Debit Tambahan', 'Extra Debit Card'], ['t4', 'Kartu Virtual', 'Virtual Card'], ['t1', 'Kartu Prabayar', 'Prepaid Card'], ['t5', 'Kartu Bisnis', 'Business Card']];
+    open(L('Tambah Kartu', 'Add Card'), '<div class="bk-list">' + it.map(i => '<button class="bk-row" data-bk="soon"><span class="bk-sw ' + i[0] + '"></span><span class="bt"><b>' + L(i[1], i[2]) + '</b><small class="bk-note">Coming soon</small></span></button>').join('') + '</div>');
+  }
+
+  /* ---------- Aktivitas & Laporan ---------- */
+  const dkey = d => { const x = new Date(d); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); };
+  const isIn = t => t.kind === 'transfer_in' || t.kind === 'daily_income';
+  window.bnRenderActivity = function(){
+    const el = document.getElementById('activity-body'); if(!el) return;
+    const now = new Date(), mo = state.txs.filter(t => { const d = new Date(t.created_at); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+    const mi = mo.filter(isIn).reduce((a, t) => a + Number(t.amount), 0), mx = mo.filter(t => !isIn(t)).reduce((a, t) => a + Number(t.amount), 0), flt = state.actF || 'all';
+    const list = state.txs.filter(t => flt === 'all' || (flt === 'in' ? isIn(t) : !isIn(t)));
+    const yest = new Date(now); yest.setDate(yest.getDate() - 1); let last = '';
+    el.innerHTML = '<div class="bn-h"><h1>' + L('Aktivitas', 'Activity') + '</h1><button class="bn-chip" data-rep="1">\uD83D\uDCCA ' + L('Laporan', 'Reports') + '</button></div>' +
+      '<div class="bn-sum"><div class="bn-box"><small>' + L('Masuk bulan ini', 'In this month') + '</small><b style="color:var(--lime)">' + fmtRp(mi) + '</b></div><div class="bn-box"><small>' + L('Keluar bulan ini', 'Out this month') + '</small><b>' + fmtRp(mx) + '</b></div></div>' +
+      '<div class="bn-chips">' + [['all', 'Semua', 'All'], ['in', 'Masuk', 'In'], ['out', 'Keluar', 'Out']].map(c => '<button class="bn-chip' + (flt === c[0] ? ' on' : '') + '" data-af="' + c[0] + '">' + L(c[1], c[2]) + '</button>').join('') + '</div>' +
+      (list.length ? list.map(t => { const k = dkey(t.created_at), h = k === dkey(now) ? L('Hari ini', 'Today') : k === dkey(yest) ? L('Kemarin', 'Yesterday') : new Date(t.created_at).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-US', {day: 'numeric', month: 'long', year: 'numeric'}); const hd = h !== last ? '<div class="bn-day">' + esc(h) + '</div>' : ''; last = h; return hd + txRow(t); }).join('') : '<div class="bk-empty">' + L('Belum ada aktivitas.', 'No activity yet.') + '</div>');
+  };
+  window.bnRenderReports = function(){
+    const el = document.getElementById('reports-body'); if(!el) return;
+    const out = state.txs.filter(t => !isIn(t)), days = [], now = new Date();
+    for(let i = 6; i >= 0; i--){ const d = new Date(now); d.setDate(d.getDate() - i); days.push({k: dkey(d), l: d.toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-US', {weekday: 'short'}), v: 0}); }
+    out.forEach(t => { const d = days.find(x => x.k === dkey(t.created_at)); if(d) d.v += Number(t.amount) || 0; });
+    const tot = days.reduce((a, d) => a + d.v, 0), max = Math.max(1, ...days.map(d => d.v)), W = 320, H = 160, bw = 30, gap = (W - 7 * bw) / 8;
+    const bars = days.map((d, i) => { const h = Math.round(d.v / max * (H - 36)), x = Math.round(gap + i * (bw + gap)), y = H - 22 - h; return '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + Math.max(h, 3) + '" rx="8" fill="#5b8cff" opacity="' + (d.v ? 1 : .25) + '"/><text x="' + (x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="currentColor" opacity=".65">' + d.l + '</text>'; }).join('');
+    const CAT = {transfer_out: [L('Transfer', 'Transfer'), '#5b8cff'], tax: [L('Pajak', 'Tax'), '#ff9a62'], card_fee: [L('Biaya kartu', 'Card fee'), '#c78bff']}, sums = {};
+    out.forEach(t => { const k = CAT[t.kind] ? t.kind : 'other'; sums[k] = (sums[k] || 0) + (Number(t.amount) || 0); });
+    const all = out.reduce((a, t) => a + (Number(t.amount) || 0), 0) || 1;
+    const cats = Object.keys(sums).sort((a, b) => sums[b] - sums[a]).map(k => { const c = CAT[k] || [L('Lainnya', 'Other'), '#8aa0c8'], p = Math.round(sums[k] / all * 100); return '<div class="bn-cat"><span>' + c[0] + '</span><span><i style="width:' + Math.max(p, 3) + '%;background:' + c[1] + '"></i></span><b>' + p + '%</b></div>'; }).join('');
+    el.innerHTML = '<div class="bn-h"><button class="back" data-rep-back="1" aria-label="Back"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><h1>' + L('Laporan', 'Reports') + '</h1></div>' +
+      '<div class="bn-sum"><div class="bn-box"><small>' + L('Pengeluaran 7 hari', 'Spending, 7 days') + '</small><b>' + fmtRp(tot) + '</b></div><div class="bn-box"><small>' + L('Rata-rata per hari', 'Daily average') + '</small><b>' + fmtRp(Math.round(tot / 7)) + '</b></div></div>' +
+      '<div class="bn-box" style="margin-bottom:14px"><small style="margin-bottom:8px">' + L('Pengeluaran per hari', 'Spending per day') + '</small><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + L('Grafik pengeluaran 7 hari', '7-day spending chart') + '">' + bars + '</svg></div>' +
+      '<div class="bn-box"><small style="margin-bottom:4px">' + L('Pengeluaran per kategori', 'Spending by category') + '</small>' + (cats || '<div class="bk-empty">' + L('Belum ada pengeluaran.', 'No spending yet.') + '</div>') + '</div>';
+  };
+  document.getElementById('activity').addEventListener('click', e => {
+    const c = e.target.closest('[data-af]'); if(c){ state.actF = c.dataset.af; window.bnRenderActivity(); }
+    if(e.target.closest('[data-rep]')){ swapTo('reports', 'history'); window.bnRenderReports(); }
+  });
+  document.getElementById('reports').addEventListener('click', e => { if(e.target.closest('[data-rep-back]')){ swapTo('activity', 'history'); window.bnRenderActivity(); } });
+
   /* ---------- Klik tombol [data-bk] di seluruh aplikasi ---------- */
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-bk]'); if(!b) return;
@@ -2411,6 +2528,16 @@ h2{font-size:1.05rem;font-weight:700}
     else if(k === 'more') openMore();
     else if(k === 'txall') openTxAll();
     else if(k === 'upgrade') openUpgrade();
+    else if(k === 'home'){ close(); swapTo('home'); }
+    else if(k === 'notif'){ close(); openNotif(); }
+    else if(k === 'settings'){ close(); if(window.openAccount) window.openAccount(); }
+    else if(k === 'hide'){ close(); if(window.setHide) window.setHide(!document.body.classList.contains('hide-bal')); }
+    else if(k === 'pin') openPin();
+    else if(k === 'limit') openLimit();
+    else if(k === 'stmt') openStmt();
+    else if(k === 'addcard') openAddCard();
+    else if(k === 'reports'){ close(); swapTo('reports', 'history'); window.bnRenderReports(); }
+    else if(k === 'activity'){ close(); swapTo('activity', 'history'); window.bnRenderActivity(); }
     else if(k === 'founder') openFounder();
     else if(k === 'admin' && window.bnOpenAdmin){ close(); window.bnOpenAdmin(); }
   });
@@ -2424,7 +2551,7 @@ h2{font-size:1.05rem;font-weight:700}
   window.bnOnExit = function(){
     if(window.bnCloseAdmin) window.bnCloseAdmin();
     state.on = false; clearInterval(timer); close();
-    state.tier = 'silver'; state.req = null; state.founder = false; state.frozen = false; state.ann = ''; renderBanner(); body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
+    state.tier = 'silver'; state.req = null; state.founder = false; state.frozen = false; state.ann = ''; state.annList = []; state.cs = null; renderBanner(); updateBell(); body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
     state.txs = []; applyTier('silver'); setBalances(CARDS.map(() => 0)); renderTx();
   };
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
