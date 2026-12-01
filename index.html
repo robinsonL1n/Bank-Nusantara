@@ -837,6 +837,17 @@ h2{font-size:1.05rem;font-weight:700}
 .tr-cv{width:100%;height:250px;display:block;touch-action:pan-y;border-radius:16px;background:rgba(255,255,255,.04)}
 .tr-ohlc,.tr-note{font-size:.74rem;color:var(--muted);margin:8px 2px;line-height:1.5}
 .tr-chips{display:flex;gap:6px;margin:8px 0}.tr-chips button{flex:1;padding:8px 0;border-radius:12px;background:rgba(255,255,255,.08);font-size:.78rem;font-weight:700}
+/* Panel Admin Bank Nusantara: tema navy-indigo */
+.ad{background:radial-gradient(60% 50% at 10% 0,rgba(91,91,240,.5),transparent 60%),radial-gradient(55% 50% at 100% 100%,rgba(110,70,220,.4),transparent 62%),#0b0e2e}
+.ad-shell{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(3,5,30,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.ad-rail{background:linear-gradient(180deg,#0a0c2e,#1c1f78)}
+.ad-rail button.on{background:#5b5bf0;box-shadow:0 0 18px rgba(91,91,240,.65)}.ad-rail button.on::before{display:none}
+.ad-side{background:linear-gradient(180deg,rgba(22,26,100,.72),rgba(12,14,52,.72));border-right-color:rgba(255,255,255,.08)}
+.ad-nav button.on{background:linear-gradient(90deg,rgba(91,91,240,.6),rgba(91,91,240,.14));box-shadow:none}
+.gl{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-color:rgba(255,255,255,.16);box-shadow:0 12px 40px rgba(3,5,30,.4),inset 0 1px 0 rgba(255,255,255,.22)}
+.gl::before{background:radial-gradient(120% 70% at 0% 0%,rgba(140,140,255,.16),transparent 55%)}
+.ad-grid3 .ad-card:first-child{background:linear-gradient(135deg,rgba(67,56,202,.95),rgba(91,91,240,.8))}
+.ad-tabs button.on,.ad-pill{background:rgba(91,91,240,.45);border-color:rgba(160,160,255,.45)}
 </style>
 </head>
 <body>
@@ -2231,16 +2242,35 @@ h2{font-size:1.05rem;font-weight:700}
   }
 
   /* ---------- Transfer ---------- */
+  /* ---------- Penerima favorit (tabel saved_payees, per akun) ---------- */
+  const favErr = e => { const m = (e && e.message) || ''; return /schema cache|does not exist|PGRST20|42P01/.test(m + (e && e.code || '')) ? L('Fitur favorit belum siap: jalankan supabase-favorites.sql.', 'Favorites not ready: run supabase-favorites.sql.') : /row-level security|42501/.test(m + (e && e.code || '')) ? L('Maksimal 20 penerima favorit.', 'Maximum 20 favorite recipients.') : (m || L('Terjadi kesalahan.', 'Something went wrong.')); };
+  async function loadFavs(){ try{ const r = await sb.from('saved_payees').select('username').order('created_at'); if(!r.error) state.favs = (r.data || []).map(x => x.username); }catch(_){} }
+  function paintFavs(){
+    const box = f('bk-favs'), add = f('bk-favadd'); if(!box || !add) return;
+    const favs = state.favs || [], to = (f('bk-to').value || '').trim();
+    box.innerHTML = favs.map(u => '<span style="display:inline-flex;gap:2px"><button type="button" class="bn-chip" data-fv="' + esc(u) + '">\u2605 ' + esc(u) + '</button><button type="button" class="bn-chip" data-fd="' + esc(u) + '" aria-label="' + L('Hapus ', 'Remove ') + esc(u) + '" style="padding:8px 10px">\u00D7</button></span>').join('');
+    add.hidden = !(userOk(to) && to.toLowerCase() !== String(user.name || '').toLowerCase() && !favs.some(u => u.toLowerCase() === to.toLowerCase()));
+    box.querySelectorAll('[data-fv]').forEach(b => b.onclick = () => { f('bk-to').value = b.dataset.fv; paintFavs(); f('bk-amt').focus(); });
+    box.querySelectorAll('[data-fd]').forEach(b => b.onclick = async () => { const r = await sb.from('saved_payees').delete().eq('username', b.dataset.fd); if(r.error) return setMsg(f('bk-msg'), favErr(r.error)); state.favs = favs.filter(u => u !== b.dataset.fd); paintFavs(); });
+  }
   function openTransfer(p){
     if(state.frozen) return open(L('Akun Dibekukan', 'Account Frozen'), '<div class="bk-empty">' + L('Akunmu sedang dibekukan oleh Founder. Hubungi admin.', 'Your account is frozen by the Founder. Contact the admin.') + '</div>');
     p = p || {};
     open(L('Transfer', 'Transfer'),
       '<label class="fld"><span>' + L('Dari kartu', 'From card') + '</span><select id="bk-from">' + cardOpts(p.slot || 0) + '</select></label>' +
       '<label class="fld"><span>' + L('Username Roblox penerima', 'Recipient Roblox username') + '</span><input id="bk-to" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" value="' + esc(p.to || '') + '" placeholder="Username"></label>' +
+      '<div class="bn-chips" id="bk-favs" style="margin:-4px 0 8px"></div><button type="button" class="bn-chip" id="bk-favadd" hidden style="margin:-4px 0 10px">\u2606 ' + L('Simpan penerima ini', 'Save this recipient') + '</button>' +
       '<label class="fld"><span>' + L('Jumlah (Rp)', 'Amount (Rp)') + '</span><input id="bk-amt" inputmode="numeric" autocomplete="off" value="' + (p.amt ? p.amt.toLocaleString('id-ID') : '') + '" placeholder="0"></label>' +
       '<label class="fld"><span>' + L('Catatan (opsional)', 'Note (optional)') + '</span><input id="bk-note" maxlength="60" autocomplete="off" value="' + esc(p.note || '') + '"></label>' +
       '<p class="bk-msg" id="bk-msg" role="alert"></p><div class="bk-btns"><button class="bk-btn" id="bk-go">' + L('Lanjut', 'Continue') + '</button></div>');
     wireMoney(f('bk-amt'));
+    paintFavs(); f('bk-to').addEventListener('input', paintFavs); loadFavs().then(() => { if(f('bk-favs')) paintFavs(); });
+    f('bk-favadd').onclick = async () => {
+      const to = f('bk-to').value.trim(), r = await sb.from('saved_payees').insert({username: to});
+      if(r.error && !/duplicate|23505/.test(r.error.message || r.error.code || '')) return setMsg(f('bk-msg'), favErr(r.error));
+      if(!(state.favs || []).some(u => u.toLowerCase() === to.toLowerCase())) state.favs = (state.favs || []).concat(to);
+      paintFavs();
+    };
     f('bk-go').onclick = () => {
       const slot = +f('bk-from').value, to = f('bk-to').value.trim(), amt = money(f('bk-amt')), note = f('bk-note').value.trim(), msg = f('bk-msg');
       if(!userOk(to)) return setMsg(msg, L('Masukkan username Roblox penerima yang valid.', 'Enter a valid recipient Roblox username.'));
@@ -2492,7 +2522,13 @@ h2{font-size:1.05rem;font-weight:700}
   function openStmt(){
     const tin = state.txs.filter(t => t.kind === 'transfer_in' || t.kind === 'daily_income').reduce((a, t) => a + Number(t.amount), 0), tout = state.txs.filter(t => t.kind !== 'transfer_in' && t.kind !== 'daily_income').reduce((a, t) => a + Number(t.amount), 0);
     open(L('Mutasi Kartu', 'Card Statement'), '<div class="bn-sum"><div class="bn-box"><small>' + L('Uang masuk', 'Money in') + '</small><b style="color:var(--lime)">' + fmtRp(tin) + '</b></div><div class="bn-box"><small>' + L('Uang keluar', 'Money out') + '</small><b>' + fmtRp(tout) + '</b></div></div>' +
-      '<p class="bk-note" style="margin:0 0 8px;opacity:.7">' + TIER_DEFS[state.tier].label + ' \u2022 ' + L('saldo ', 'balance ') + fmtRp(state.bal[0] || 0) + '</p>' + (state.txs.length ? state.txs.map(txRow).join('') : '<div class="bk-empty">' + L('Belum ada transaksi di kartu ini.', 'No transactions on this card yet.') + '</div>'));
+      '<p class="bk-note" style="margin:0 0 8px;opacity:.7">' + TIER_DEFS[state.tier].label + ' \u2022 ' + L('saldo ', 'balance ') + fmtRp(state.bal[0] || 0) + '</p>' + (state.txs.length ? state.txs.map(txRow).join('') : '<div class="bk-empty">' + L('Belum ada transaksi di kartu ini.', 'No transactions on this card yet.') + '</div>') + (state.txs.length ? '<div class="bk-btns"><button class="bk-btn ghost" id="bk-csv">' + L('Unduh CSV', 'Download CSV') + '</button></div>' : ''));
+    const cv = f('bk-csv'); if(cv) cv.onclick = dlCsv;
+  }
+  function dlCsv(){
+    const q = v => { v = String(v == null ? '' : v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const rows = [['Tanggal', 'Jenis', 'Judul', 'Detail', 'Jumlah'].map(q).join(',')].concat(state.txs.map(t => [q(t.created_at), q(t.kind), q(t.title), q(t.detail), (t.kind === 'transfer_in' || t.kind === 'daily_income' ? '' : '-') + Number(t.amount)].join(',')));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], {type:'text/csv;charset=utf-8'})); a.download = 'mutasi-bank-nusantara.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
   function openAddCard(){
     const it = [['t3', 'Kartu Kredit', 'Credit Card'], ['t2', 'Kartu Debit Tambahan', 'Extra Debit Card'], ['t4', 'Kartu Virtual', 'Virtual Card'], ['t1', 'Kartu Prabayar', 'Prepaid Card'], ['t5', 'Kartu Bisnis', 'Business Card']];
@@ -2572,7 +2608,7 @@ h2{font-size:1.05rem;font-weight:700}
   window.bnOnExit = function(){
     if(window.bnCloseAdmin) window.bnCloseAdmin();
     state.on = false; clearInterval(timer); close();
-    state.tier = 'silver'; state.req = null; state.founder = false; state.frozen = false; state.ann = ''; state.annList = []; state.cs = null; renderBanner(); updateBell(); window.__bccAdmin = false; if(window.bccReset) window.bccReset(); body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
+    state.tier = 'silver'; state.req = null; state.founder = false; state.frozen = false; state.ann = ''; state.annList = []; state.cs = null; state.favs = []; renderBanner(); updateBell(); window.__bccAdmin = false; if(window.bccReset) window.bccReset(); body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
     state.txs = []; applyTier('silver'); setBalances(CARDS.map(() => 0)); renderTx();
   };
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
@@ -2603,6 +2639,8 @@ h2{font-size:1.05rem;font-weight:700}
     if(/min_amount/.test(m)) return L('Minimal Rp 10.000.', 'Minimum Rp 10,000.');
     if(/not_enough_shares/.test(m)) return L('Saham BCC kamu tidak cukup.', 'Not enough BCC shares.');
     if(/account_frozen/.test(m)) return L('Akunmu sedang dibekukan.', 'Your account is frozen.');
+    if(/admin_locked/.test(m)) return L('Panel terkunci. Buka lagi dengan kode.', 'Panel locked. Unlock with the code.');
+    if(/invalid_/.test(m)) return L('Pengaturan tidak valid. Cek angka batas harga.', 'Invalid settings. Check the price limits.');
     if(/not_admin/.test(m)) return L('Kamu bukan admin BCC.', 'You are not a BCC admin.');
     if(/cards_schema_unknown|no_card/.test(m)) return L('Tabel kartu tidak cocok, kirim struktur tabel cards ke Claude.', 'Cards table mismatch.');
     if(/bcc_|schema cache|does not exist|PGRST20/.test(m)) return L('Database BCC belum siap: jalankan supabase-bcc.sql di Supabase.', 'BCC database not ready: run supabase-bcc.sql.');
@@ -2701,73 +2739,146 @@ h2{font-size:1.05rem;font-weight:700}
   document.addEventListener('click', e => { const b = e.target.closest('[data-bk="stocks"],[data-bk="crypto"]'); if(!b || !S.on()) return; e.preventDefault(); V.tab = b.dataset.bk === 'stocks' ? 'stock' : 'crypto'; showList(); });
 
   /* ================= PANEL ADMIN BCC (khusus Discord: robinsonl1n) ================= */
-  const CSS = '#bx{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;color:#eef0ff;background:radial-gradient(900px 520px at 8% -5%,rgba(91,91,240,.5),transparent 60%),radial-gradient(800px 520px at 100% 105%,rgba(110,70,220,.42),transparent 60%),#0b0e2e}#bx.on{display:block}' +
-    '.bx-wrap{display:grid;grid-template-columns:76px minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1440px;margin:0 auto}' +
-    '.bx-rail{position:sticky;top:16px;align-self:start;height:calc(100vh - 32px);border-radius:26px;background:linear-gradient(180deg,#0a0c2e,#1c1f78);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}' +
-    '.bx-rail button{width:44px;height:44px;border-radius:14px;color:#b9bfff;font-size:1.15rem}.bx-rail .on{background:#5b5bf0;color:#fff;box-shadow:0 0 18px rgba(91,91,240,.65)}.bx-rail .gap{margin-top:auto}' +
-    '.bx-main{display:grid;gap:14px;align-content:start;min-width:0}.bx-g{border-radius:24px;padding:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 12px 40px rgba(0,0,0,.28)}' +
-    '.bx-side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}.bx-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}.bx-h h1{font-size:1.7rem;font-weight:500}.bx-h h1 b{font-weight:800}.bx-h small{opacity:.7}' +
-    '.bx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bx-k small{opacity:.75}.bx-k b{display:block;font-size:1.6rem;margin:6px 0}.bx-k.hero{background:linear-gradient(135deg,rgba(67,56,202,.95),rgba(91,91,240,.85))}' +
-    '.bx-bar{display:flex;height:12px;border-radius:8px;overflow:hidden;gap:3px;margin:12px 0}.bx-bar i{display:block;border-radius:6px}.bx-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;opacity:.85}.bx-lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}' +
-    '.bx-nudge{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.bx-b{padding:11px;border-radius:14px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:inherit}.bx-b.up{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.5)}.bx-b.dn{background:rgba(255,107,129,.2);border-color:rgba(255,107,129,.5)}.bx-b.pri{background:#5b5bf0;border-color:transparent}' +
-    '.bx-in{width:100%;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:inherit;margin:6px 0 10px}.bx-in+.bx-in{margin-top:0}.bx-lb{font-size:.78rem;opacity:.75}' +
-    '.bx-tl{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:.74rem;opacity:.95}.bx-tl>div{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:8px}.bx-tl small{display:block;opacity:.7}' +
-    '@media(max-width:1100px){.bx-wrap{grid-template-columns:76px minmax(0,1fr)}.bx-side{grid-column:1/-1;position:static;max-height:none}}@media(max-width:700px){.bx-wrap{grid-template-columns:1fr;padding:10px}.bx-rail{position:static;height:auto;flex-direction:row;justify-content:center;padding:10px;border-radius:20px}.bx-rail .gap{margin:0 0 0 auto}.bx-kpis{grid-template-columns:1fr}.bx-h h1{font-size:1.35rem}}';
-  let AD = null, adT = null;
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CSS = '#bx{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;color:#eef0ff;background:radial-gradient(900px 520px at 8% -5%,rgba(91,91,240,.5),transparent 60%),radial-gradient(800px 520px at 100% 105%,rgba(110,70,220,.42),transparent 60%),#0b0e2e}#bx.on{display:block;animation:bxIn .4s ease both}' +
+    '@keyframes bxIn{from{opacity:0}}@keyframes bxUp{from{opacity:0;transform:translateY(20px)}}@keyframes bxDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes bxFade{from{opacity:0}}@keyframes bxGrow{from{transform:scaleX(0)}}@keyframes bxPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}100%{box-shadow:0 0 0 11px rgba(52,211,153,0)}}' +
+    '@keyframes bxFu{0%{color:#34d399;text-shadow:0 0 22px rgba(52,211,153,.95)}100%{text-shadow:none}}@keyframes bxFd{0%{color:#ff6b81;text-shadow:0 0 22px rgba(255,107,129,.95)}100%{text-shadow:none}}@keyframes bxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}' +
+    '.bx-a{animation:bxUp .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}' +
+    '.bx-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:20px 20px 44px 112px;max-width:1520px;margin:0 auto}.bx-main,.bx-r{display:grid;gap:18px;align-content:start;min-width:0}' +
+    '.bx-g{border-radius:24px;padding:20px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.bx-g:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(30,20,120,.4),inset 0 1px 0 rgba(255,255,255,.28)}' +
+    '.bx-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bx-h h1{font-size:1.8rem;font-weight:500}.bx-h h1 b{font-weight:800}.bx-h small{opacity:.7;display:block}' +
+    '.bx-live{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.08em;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6ee7b7}.bx-live i{width:9px;height:9px;border-radius:50%;background:#34d399;animation:bxPulse 1.6s infinite}' +
+    '.bx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.bx-k small{opacity:.78;display:block}.bx-k b{display:block;font-size:1.65rem;margin:6px 0;font-variant-numeric:tabular-nums}.bx-k.hero{background:linear-gradient(135deg,rgba(67,56,202,.96),rgba(99,91,255,.82));position:relative;overflow:hidden}' +
+    '.bx-k.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%);animation:bxFloat 5s ease-in-out infinite}.bx-fu #bx-px{animation:bxFu 1.1s ease-out}.bx-fd #bx-px{animation:bxFd 1.1s ease-out}' +
+    '.bx-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:bxDraw 1.6s cubic-bezier(.4,0,.2,1) .25s forwards}.bx-area{animation:bxFade 1.6s ease .5s both}' +
+    '.bx-bar{display:flex;height:14px;border-radius:9px;overflow:hidden;gap:3px;margin:14px 0}.bx-bar i{display:block;border-radius:7px;transform-origin:left center;animation:bxGrow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j,0)*90ms)}' +
+    '.bx-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;opacity:.88}.bx-lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}.bx-lb{font-size:.78rem;opacity:.75;margin:10px 0 6px}' +
+    '.bx-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.07)}.bx-seg button{flex:1;padding:9px 4px;border-radius:11px;font-weight:700;font-size:.8rem;color:#c9ceff;transition:background .25s,color .25s,transform .15s}.bx-seg button:active{transform:scale(.95)}.bx-seg .on{background:#5b5bf0;color:#fff;box-shadow:0 4px 16px rgba(91,91,240,.5)}' +
+    '.bx-sw{width:50px;height:28px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:background .3s}.bx-sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.bx-sw.on{background:#34d399}.bx-sw.on i{transform:translateX(22px)}' +
+    '.bx-b{padding:11px;border-radius:14px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:inherit;transition:transform .15s,background .25s}.bx-b:hover{background:rgba(255,255,255,.18)}.bx-b:active{transform:scale(.95)}.bx-b.up{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.5)}.bx-b.dn{background:rgba(255,107,129,.2);border-color:rgba(255,107,129,.5)}.bx-b.pri{background:linear-gradient(135deg,#5b5bf0,#7a6cff);border-color:transparent;box-shadow:0 8px 24px rgba(91,91,240,.5)}' +
+    '.bx-nudge{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bx-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bx-in{width:100%;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:inherit;transition:border-color .2s,box-shadow .2s}.bx-in:focus{outline:0;border-color:#8b8bff;box-shadow:0 0 0 3px rgba(139,139,255,.3)}' +
+    '.bx-tl{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;margin:9px 0;font-size:.74rem}.bx-tl>div{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:8px;animation:bxUp .5s both;animation-delay:calc(var(--j,0)*50ms)}.bx-tl small{display:block;opacity:.7}' +
+    '.bx-gate{min-height:100vh;display:grid;place-items:center;padding:16px}.bx-tabs{display:none}' +
+    '#bx .side{z-index:5}#bx .it.on{background:rgba(255,255,255,.16)}#bx .side .logo2{font-size:.78rem}' +
+    '@media(max-width:1099px){.bx-wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:999px){.bx-wrap{padding:12px 12px 36px}.bx-tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:6;padding:10px 12px;background:rgba(11,14,46,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);scrollbar-width:none}.bx-tabs::-webkit-scrollbar{display:none}.bx-tabs button{flex:0 0 auto;padding:9px 15px;border-radius:999px;font-weight:700;font-size:.82rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}.bx-tabs button.on{background:#5b5bf0}}' +
+    '@media(max-width:700px){.bx-kpis{grid-template-columns:1fr}.bx-h h1{font-size:1.4rem}}@media(prefers-reduced-motion:reduce){#bx *{animation:none!important;transition:none!important}#bx .bx-draw{stroke-dasharray:none!important;stroke-dashoffset:0!important}}';
+  let AD = null, adT = null, CFG = null, built = false;
+  const $b = s => document.querySelector('#bx ' + s);
   function ensureAdmin(){
     let el = document.getElementById('bx'); if(el) return el;
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     el = document.createElement('div'); el.id = 'bx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Panel BCC'); document.body.appendChild(el);
-    el.addEventListener('click', adClick); document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAdmin(); }); return el;
+    el.addEventListener('click', adClick); el.addEventListener('input', e => { if(!CFG) return; const t = e.target, n = v => Number(String(v).replace(/\D/g, '')) || 0; if(t.id === 'bx-min') CFG.min = n(t.value); if(t.id === 'bx-max') CFG.max = n(t.value); if(t.id === 'bx-i') CFG.impact = Number(String(t.value).replace(',', '.')) || 0; });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAdmin(); }); return el;
   }
-  function openAdmin(){ const el = ensureAdmin(); el.classList.add('on'); document.body.style.overflow = 'hidden'; adLoad(); clearInterval(adT); adT = setInterval(adLoad, 8000); }
-  function closeAdmin(){ const el = document.getElementById('bx'); if(el) el.classList.remove('on'); document.body.style.overflow = ''; clearInterval(adT); }
+  function openAdmin(){ const el = ensureAdmin(); built = false; CFG = null; el.innerHTML = ''; el.classList.add('on'); document.body.style.overflow = 'hidden'; adLoad(true); clearInterval(adT); adT = setInterval(adLoad, 6000); }
+  function closeAdmin(){ if(window.__bccAdmin) rpc('bcc_admin_lock').then(() => {}, () => {}); const el = document.getElementById('bx'); if(el) el.classList.remove('on'); document.body.style.overflow = ''; clearInterval(adT); built = false; AD = null; CFG = null; }
   window.bccOpenAdmin = openAdmin; window.bccClose = closeAdmin;
-  async function adLoad(){
-    const el = document.getElementById('bx'); if(el && AD && document.activeElement && el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
-    try{ const d = unwrap(await rpc('bcc_admin_state')); if(!d || !d.admin){ closeAdmin(); return; } AD = d; adPaint(); }
-    catch(e){ if(el && !AD) el.innerHTML = '<div class="bx-wrap" style="display:block"><div class="bx-g">' + esc(errTxt(e)) + '<div class="bx-nudge"><button class="bx-b" data-x="1">' + L('Tutup', 'Close') + '</button></div></div></div>'; }
+  function gate(msg){
+    const el = document.getElementById('bx'); if(!el) return; built = false;
+    el.innerHTML = '<div class="bx-gate"><div class="bx-g bx-a" style="width:min(360px,92vw);text-align:center"><div style="font-size:2.2rem;animation:bxFloat 3s ease-in-out infinite">\uD83D\uDD12</div><h2 style="margin:8px 0 4px">' + L('Panel BCC terkunci', 'BCC panel locked') + '</h2><div class="bx-lb" style="margin:0">' + L('Masukkan kode admin 4 angka.', 'Enter the 4-digit admin code.') + '</div>' +
+      '<input class="bx-in" id="bx-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" style="text-align:center;letter-spacing:.6em;font-size:1.4rem;margin:16px 0 8px"><div class="bx-lb" role="alert" style="min-height:1.4em;color:#ff9aa8;margin:0 0 10px">' + esc(msg || '') + '</div>' +
+      '<div class="bx-two"><button class="bx-b pri" data-pin="1">' + L('Buka', 'Unlock') + '</button><button class="bx-b" data-x="1">' + L('Batal', 'Cancel') + '</button></div></div></div>';
+    const i = document.getElementById('bx-pin'); i.focus(); i.addEventListener('keydown', e => { if(e.key === 'Enter') unlock(); });
   }
-  function line(h){
+  async function unlock(){
+    const v = (document.getElementById('bx-pin') || {}).value || ''; if(!/^\d{4}$/.test(v)) return gate(L('Kode harus 4 angka.', 'The code is 4 digits.'));
+    const r = await rpc('bcc_admin_unlock', {p_pin:v}); if(r.error) return gate(errTxt(r.error));
+    if(r.data === 'locked') return gate(L('Terlalu banyak percobaan. Coba lagi 15 menit lagi.', 'Too many attempts. Try again in 15 minutes.'));
+    if(r.data !== 'ok') return gate(L('Kode salah.', 'Wrong code.'));
+    await adLoad(true);
+  }
+  async function adLoad(force){
+    const el = document.getElementById('bx'); if(!el) return; if(force !== true && document.getElementById('bx-pin')) return;
+    const ae = document.activeElement; if(force !== true && built && ae && ae.tagName === 'INPUT' && el.contains(ae)) return;
+    try{ const d = unwrap(await rpc('bcc_admin_state')); if(!d || !d.admin){ closeAdmin(); return; } if(d.locked){ CFG = null; gate(); return; } AD = d; if(!built){ adBuild(); built = true; } adUpdate(d); }
+    catch(e){ if(!built) el.innerHTML = '<div class="bx-gate"><div class="bx-g" style="width:min(420px,92vw)">' + esc(errTxt(e)) + '<div class="bx-two" style="margin-top:14px"><button class="bx-b pri" data-retry="1">' + L('Coba lagi', 'Retry') + '</button><button class="bx-b" data-x="1">' + L('Tutup', 'Close') + '</button></div></div></div>'; }
+  }
+  function tw(el, to, fmt){ const from = el._v == null ? 0 : el._v; el._v = to; if(RM || from === to){ el.textContent = fmt(to); return; } const t0 = performance.now(); (function st(t){ const k = Math.min(1, (t - t0) / 800), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if(k < 1) requestAnimationFrame(st); })(t0); }
+  function line(h, first){
     const n = h.length; if(n < 2) return '<div class="bx-lb">' + L('Belum ada data harga.', 'No price data yet.') + '</div>';
-    const W = 560, H = 220, pl = 46, pr = 12, pt = 16, pb = 22, ps = h.map(x => +x.price), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps), pad = (hi - lo) * .15 || hi * .02, a = lo - pad, b = hi + pad;
+    const W = 560, H = 230, pl = 46, pr = 12, pt = 16, pb = 22, ps = h.map(x => +x.price), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps), pad = (hi - lo) * .15 || hi * .02, a = lo - pad, b = hi + pad;
     const X = i => pl + (W - pl - pr) * i / (n - 1), Y = v => pt + (b - v) / (b - a) * (H - pt - pb);
     let d = 'M' + X(0) + ',' + Y(ps[0]); for(let i = 0; i < n - 1; i++){ const cx = (X(i) + X(i + 1)) / 2; d += ' C' + cx + ',' + Y(ps[i]) + ' ' + cx + ',' + Y(ps[i + 1]) + ' ' + X(i + 1) + ',' + Y(ps[i + 1]); }
     let g = ''; for(let i = 0; i < 3; i++){ const v = a + (b - a) * i / 2, yy = Y(v); g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="#fff" opacity=".12" stroke-dasharray="4 4"/><text x="' + (pl - 6) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="10" fill="#fff" opacity=".6">' + fp(v) + '</text>'; }
-    return '<svg id="bx-ln" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;touch-action:none" data-n="' + n + '"><defs><linearGradient id="bxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c7cff" stop-opacity=".45"/><stop offset="1" stop-color="#7c7cff" stop-opacity="0"/></linearGradient></defs>' + g +
-      '<path d="' + d + ' L' + X(n - 1) + ',' + (H - pb) + ' L' + X(0) + ',' + (H - pb) + ' Z" fill="url(#bxg)"/><path d="' + d + '" fill="none" stroke="#9a9aff" stroke-width="2.2"/><circle id="bx-dot" r="5" fill="#fff" stroke="#5b5bf0" stroke-width="2.5" opacity="0"/>' +
+    return '<svg id="bx-ln" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;touch-action:none"><defs><linearGradient id="bxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c7cff" stop-opacity=".5"/><stop offset="1" stop-color="#7c7cff" stop-opacity="0"/></linearGradient></defs>' + g +
+      '<path class="' + (first ? 'bx-area' : '') + '" d="' + d + ' L' + X(n - 1) + ',' + (H - pb) + ' L' + X(0) + ',' + (H - pb) + ' Z" fill="url(#bxg)"/><path class="' + (first ? 'bx-draw' : '') + '" pathLength="1" d="' + d + '" fill="none" stroke="#a3a3ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="' + X(n - 1) + '" cy="' + Y(ps[n - 1]) + '" r="4" fill="#fff"><animate attributeName="r" values="4;8;4" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.35;1" dur="1.8s" repeatCount="indefinite"/></circle><circle id="bx-dot" r="5" fill="#fff" stroke="#5b5bf0" stroke-width="2.5" opacity="0"/>' +
       '<g id="bx-tp" opacity="0"><rect rx="9" width="118" height="40" fill="#070a24" stroke="rgba(255,255,255,.2)"/><text id="bx-t1" x="10" y="17" font-size="11" font-weight="700" fill="#fff"></text><text id="bx-t2" x="10" y="31" font-size="9" fill="#fff" opacity=".7"></text></g></svg>';
   }
   function bindLine(h){
-    const sv = document.getElementById('bx-ln'); if(!sv) return; const n = h.length, W = 560, H = 220, pl = 46, pr = 12, pt = 16, pb = 22, ps = h.map(x => +x.price), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps), pad = (hi - lo) * .15 || hi * .02, a = lo - pad, b = hi + pad;
+    const sv = document.getElementById('bx-ln'); if(!sv) return; const n = h.length, W = 560, H = 230, pl = 46, pr = 12, pt = 16, pb = 22, ps = h.map(x => +x.price), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps), pad = (hi - lo) * .15 || hi * .02, a = lo - pad, b = hi + pad;
     const mv = e => { const r = sv.getBoundingClientRect(), i = Math.min(n - 1, Math.max(0, Math.round(((e.clientX - r.left) * W / r.width - pl) / (W - pl - pr) * (n - 1)))), x = pl + (W - pl - pr) * i / (n - 1), y = pt + (b - ps[i]) / (b - a) * (H - pt - pb), dot = document.getElementById('bx-dot'), tp = document.getElementById('bx-tp');
       dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('opacity', 1); tp.setAttribute('transform', 'translate(' + Math.min(W - 124, Math.max(2, x - 59)) + ',' + Math.max(2, y - 52) + ')'); tp.setAttribute('opacity', 1);
       document.getElementById('bx-t1').textContent = rp(ps[i]); document.getElementById('bx-t2').textContent = new Date(h[i].ts).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); };
     sv.addEventListener('pointermove', mv); sv.addEventListener('pointerdown', mv);
   }
-  function adPaint(){
-    const d = AD, el = document.getElementById('bx'), hr = new Date().getHours(), hi = hr < 11 ? L('Selamat pagi', 'Good morning') : hr < 15 ? L('Selamat siang', 'Good afternoon') : hr < 19 ? L('Selamat sore', 'Good evening') : L('Selamat malam', 'Good night');
-    const COL = ['#4338ca', '#6d6df5', '#9a9afc', '#c7c7ff', '#e0e0ff'], tot = +d.shares_total || 0; let used = 0;
-    const segs = d.top.map((t, i) => { used += +t.shares; return [t.name, +t.shares, COL[i]]; }); if(tot - used > 0.0001) segs.push([L('Lainnya', 'Others'), tot - used, '#4a4f86']);
-    const chgc = d.change24 >= 0 ? '#34d399' : '#ff6b81';
-    el.innerHTML = '<div class="bx-wrap"><nav class="bx-rail"><button class="on" data-go="bx-s-top" title="Dashboard">\u2302</button><button data-go="bx-s-chart" title="' + L('Grafik', 'Chart') + '">\uD83D\uDCC8</button><button data-go="bx-s-hold" title="' + L('Pemegang', 'Holders') + '">\uD83D\uDC65</button><button data-go="bx-s-ctl" title="' + L('Kontrol', 'Controls') + '">\u2699</button><button class="gap" data-x="1" title="' + L('Tutup', 'Close') + '">\u2715</button></nav>' +
-      '<main class="bx-main"><div class="bx-h" id="bx-s-top"><h1>' + hi + ', <b>' + esc(nm()) + '</b></h1><small>' + L('Panel Admin Bank Central Capital (BCC)', 'Bank Central Capital (BCC) Admin Panel') + '</small></div>' +
-      '<div class="bx-kpis"><div class="bx-g bx-k hero"><small>' + L('Harga BCC', 'BCC price') + '</small><b>' + rp(d.price) + '</b><small>' + sg(d.change24) + ' / 24 ' + L('jam', 'h') + '</small></div><div class="bx-g bx-k"><small>' + L('Pemegang saham', 'Shareholders') + '</small><b>' + d.holders + '</b><small>' + fq(tot) + ' ' + L('lembar beredar', 'shares out') + '</small></div><div class="bx-g bx-k"><small>' + L('Volume 24 jam', '24h volume') + '</small><b>' + rp(d.volume24) + '</b><small>' + d.buys24 + ' ' + L('beli', 'buys') + ' \u2022 ' + d.sells24 + ' ' + L('jual', 'sells') + '</small></div></div>' +
-      '<section class="bx-g" id="bx-s-chart"><div class="bx-h"><b>' + L('Pergerakan harga BCC', 'BCC price movement') + '</b><b style="color:' + chgc + '">' + sg(d.change24) + '</b></div><div style="margin-top:8px">' + line(d.history) + '</div></section>' +
-      '<section class="bx-g" id="bx-s-hold"><b>' + L('Distribusi pemegang saham', 'Shareholder distribution') + '</b><div class="bx-lb">' + L('Seberapa banyak orang membeli BCC menentukan harganya.', 'How many people buy BCC drives its price.') + '</div>' +
-      (tot > 0 ? '<div class="bx-bar">' + segs.map(s => '<i style="width:' + Math.max(2, s[1] / tot * 100) + '%;background:' + s[2] + '"></i>').join('') + '</div><div class="bx-lg">' + segs.map(s => '<span style="--c:' + s[2] + '">' + esc(s[0]) + ' ' + Math.round(s[1] / tot * 100) + '%</span>').join('') + '</div>' : '<div class="bx-lb" style="margin-top:10px">' + L('Belum ada yang membeli.', 'Nobody has bought yet.') + '</div>') + '</section></main>' +
-      '<aside class="bx-g bx-side" id="bx-s-ctl"><b>' + L('Kontrol harga', 'Price control') + '</b><div class="bx-lb">' + L('Naik/turunkan harga sekarang:', 'Move the price now:') + '</div><div class="bx-nudge">' + [-10, -5, -1, 1, 5, 10].map(p => '<button class="bx-b ' + (p > 0 ? 'up' : 'dn') + '" data-n="' + p + '">' + (p > 0 ? '+' : '') + p + '%</button>').join('') + '</div>' +
-      '<label class="bx-lb">' + L('Atur harga tepat (Rp)', 'Set exact price (Rp)') + '</label><input class="bx-in" id="bx-p" inputmode="numeric" value="' + Math.round(d.price) + '"><label class="bx-lb">' + L('Dampak per lembar dibeli (Rp)', 'Impact per share bought (Rp)') + '</label><input class="bx-in" id="bx-i" inputmode="decimal" value="' + d.impact + '"><button class="bx-b pri" style="width:100%" data-save="1">' + L('Simpan', 'Save') + '</button><div class="bx-lb" id="bx-msg" style="min-height:1.4em;margin-top:8px" role="status"></div>' +
-      '<b style="display:block;margin-top:14px">' + L('Transaksi terbaru', 'Latest trades') + '</b>' + (d.recent.length ? d.recent.map(t => '<div class="bx-tl"><span>' + new Date(t.created_at).toLocaleTimeString(lang === 'id' ? 'id-ID' : 'en-US', {hour:'2-digit', minute:'2-digit'}) + '</span><div><span><b>' + esc(t.name) + '</b><small>' + (t.side === 'buy' ? L('Beli', 'Bought') : L('Jual', 'Sold')) + ' ' + fq(t.shares) + ' BCC</small></span><b style="color:' + (t.side === 'buy' ? '#34d399' : '#ff6b81') + '">' + rp(t.amount) + '</b></div></div>').join('') : '<div class="bx-lb" style="margin-top:8px">' + L('Belum ada transaksi.', 'No trades yet.') + '</div>') + '</aside></div>';
-    bindLine(d.history);
+  const NAV = [['bx-s-top', 'home', 'Dashboard', 'Dashboard'], ['bx-s-chart', 'chart', 'Grafik harga', 'Price chart'], ['bx-s-hold', 'user', 'Pemegang saham', 'Shareholders'], ['bx-s-ctl', 'gear', 'Kontrol otomatis', 'Auto control'], ['bx-s-tr', 'history', 'Transaksi', 'Trades']];
+  function adBuild(){
+    const el = document.getElementById('bx'), hr = new Date().getHours(), hi = hr < 11 ? L('Selamat pagi', 'Good morning') : hr < 15 ? L('Selamat siang', 'Good afternoon') : hr < 19 ? L('Selamat sore', 'Good evening') : L('Selamat malam', 'Good night');
+    const ic = n => '<svg class="i"><use href="#' + n + '"/></svg>';
+    const items = NAV.map((n, i) => '<button class="it' + (i ? '' : ' on') + '" data-go="' + n[0] + '">' + ic(n[1]) + '<span class="lbl">' + L(n[2], n[3]) + '</span></button>').join('');
+    el.innerHTML = '<aside class="side" id="bx-side" aria-label="Sidebar BCC"><button class="tog" data-tog="1" aria-label="Buka atau tutup sidebar">' + ic('chev') + '</button><div class="side-inner"><div class="side-scroll" id="bx-sc"><i class="hl" id="bx-hl"></i>' +
+      '<div class="brandrow"><div class="logo2">BCC</div><div class="bt2"><b>Bank Central Capital</b><small>Admin panel</small></div></div><div class="sec"><i class="ln"></i><span>MENU</span></div>' + items +
+      '<div class="foot"><button class="it" data-lock="1">' + ic('lock') + '<span class="lbl">' + L('Kunci panel', 'Lock panel') + '</span></button><button class="it" data-x="1">' + ic('swap') + '<span class="lbl">' + L('Kembali ke aplikasi', 'Back to app') + '</span></button></div></div></div></aside>' +
+      '<div class="bx-tabs">' + NAV.map((n, i) => '<button class="' + (i ? '' : 'on') + '" data-go="' + n[0] + '">' + L(n[2], n[3]) + '</button>').join('') + '<button data-lock="1">\uD83D\uDD12</button><button data-x="1">\u2715</button></div>' +
+      '<div class="bx-wrap"><main class="bx-main"><div class="bx-h bx-a" id="bx-s-top"><div><h1>' + hi + ', <b>' + esc(nm()) + '</b></h1><small>' + L('Panel Admin Bank Central Capital (BCC)', 'Bank Central Capital (BCC) Admin Panel') + '</small></div><span class="bx-live"><i></i>LIVE</span></div>' +
+      '<div class="bx-kpis"><div class="bx-g bx-k hero bx-a" style="--i:1" id="bx-hero"><small>' + L('Harga BCC', 'BCC price') + '</small><b id="bx-px">-</b><small id="bx-ch"></small><small id="bx-mode" style="margin-top:6px"></small></div>' +
+      '<div class="bx-g bx-k bx-a" style="--i:2"><small>' + L('Pemegang saham', 'Shareholders') + '</small><b id="bx-k2">0</b><small id="bx-k2s"></small></div><div class="bx-g bx-k bx-a" style="--i:3"><small>' + L('Volume 24 jam', '24h volume') + '</small><b id="bx-k3">0</b><small id="bx-k3s"></small></div></div>' +
+      '<section class="bx-g bx-a" style="--i:4" id="bx-s-chart"><div class="bx-h"><b>' + L('Pergerakan harga BCC', 'BCC price movement') + '</b><b id="bx-ch2"></b></div><div id="bx-chart" style="margin-top:8px"></div></section>' +
+      '<section class="bx-g bx-a" style="--i:5" id="bx-s-hold"><b>' + L('Distribusi pemegang saham', 'Shareholder distribution') + '</b><div class="bx-lb" style="margin-top:4px">' + L('Makin banyak orang membeli BCC, makin tinggi harganya.', 'The more people buy BCC, the higher its price.') + '</div><div id="bx-dist"></div></section></main>' +
+      '<aside class="bx-r"><section class="bx-g bx-a" style="--i:3" id="bx-s-ctl"></section><section class="bx-g bx-a" style="--i:5" id="bx-s-tr"><b>' + L('Transaksi terbaru', 'Latest trades') + '</b><div id="bx-recent"></div></section></aside></div>';
+    const sc = document.getElementById('bx-sc'), hl = document.getElementById('bx-hl');
+    const lens = b => { if(!b){ hl.style.opacity = 0; return; } const r = b.getBoundingClientRect(), p = sc.getBoundingClientRect(); hl.style.setProperty('--hx', (r.left - p.left + sc.scrollLeft) + 'px'); hl.style.setProperty('--hy', (r.top - p.top + sc.scrollTop) + 'px'); hl.style.setProperty('--hw', r.width + 'px'); hl.style.setProperty('--hh', r.height + 'px'); hl.style.opacity = 1; };
+    sc.addEventListener('pointerover', e => lens(e.target.closest('.it'))); sc.addEventListener('pointerleave', () => lens(sc.querySelector('.it.on')));
   }
-  async function adAct(fn, args){ const r = await rpc(fn, args), m = document.getElementById('bx-msg'); if(r.error){ if(m) m.textContent = errTxt(r.error); return; } AD = null; await adLoad(); const m2 = document.getElementById('bx-msg'); if(m2) m2.textContent = L('Tersimpan \u2713', 'Saved \u2713'); }
+  const TRL = {up: ['\uD83D\uDCC8 Naik', '\uD83D\uDCC8 Up'], down: ['\uD83D\uDCC9 Turun', '\uD83D\uDCC9 Down'], random: ['\u3030 Acak', '\u3030 Random']};
+  function ctlPaint(){
+    const c = CFG, box = document.getElementById('bx-s-ctl'); if(!box) return;
+    const seg = (k, opts) => '<div class="bx-seg">' + opts.map(o => '<button data-c="' + k + '" data-v="' + o[0] + '" class="' + (Number(c[k]) === Number(o[0]) || c[k] === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>';
+    box.innerHTML = '<div class="bx-h"><b>' + L('Harga otomatis', 'Automatic price') + '</b><button class="bx-sw' + (c.auto ? ' on' : '') + '" data-c="auto" role="switch" aria-checked="' + c.auto + '" aria-label="Auto"><i></i></button></div>' +
+      '<div class="bx-lb" style="margin-top:4px">' + L('Harga naik-turun sendiri, kamu tinggal pilih arah dan batasnya.', 'The price moves by itself; you only pick the direction and limits.') + '</div>' +
+      '<div class="bx-lb">' + L('Arah', 'Direction') + '</div>' + seg('trend', Object.keys(TRL).map(k => [k, L(TRL[k][0], TRL[k][1])])) +
+      '<div class="bx-lb">' + L('Kecepatan', 'Speed') + '</div>' + seg('tick', [[15, L('15 dtk', '15 s')], [30, L('30 dtk', '30 s')], [60, L('1 mnt', '1 min')], [120, L('2 mnt', '2 min')]]) +
+      '<div class="bx-lb">' + L('Gerak per langkah', 'Move per step') + '</div>' + seg('vol', [[0.15, L('Pelan', 'Slow')], [0.35, L('Sedang', 'Medium')], [0.7, L('Cepat', 'Fast')]]) +
+      '<div class="bx-two" style="margin-top:6px"><div><div class="bx-lb">' + L('Harga minimum', 'Min price') + '</div><input class="bx-in" id="bx-min" inputmode="numeric" value="' + Math.round(c.min) + '"></div><div><div class="bx-lb">' + L('Harga maksimum', 'Max price') + '</div><input class="bx-in" id="bx-max" inputmode="numeric" value="' + Math.round(c.max) + '"></div></div>' +
+      '<div class="bx-lb">' + L('Dampak per lembar dibeli (Rp)', 'Impact per share bought (Rp)') + '</div><input class="bx-in" id="bx-i" inputmode="decimal" value="' + c.impact + '">' +
+      '<button class="bx-b pri" style="width:100%;margin-top:14px" data-apply="1">' + L('Terapkan', 'Apply') + '</button><div class="bx-lb" id="bx-msg" style="min-height:1.4em" role="status"></div>' +
+      '<div class="bx-lb">' + L('Dorong cepat', 'Quick push') + '</div><div class="bx-nudge">' + [-5, -1, 1, 5].map(p => '<button class="bx-b ' + (p > 0 ? 'up' : 'dn') + '" data-n="' + p + '">' + (p > 0 ? '+' : '') + p + '%</button>').join('') + '</div>';
+  }
+  function adUpdate(d){
+    const px = $b('#bx-px'), hero = $b('#bx-hero'), tot = +d.shares_total || 0, up = d.change24 >= 0;
+    if(px._v != null && Math.round(d.price) !== Math.round(px._v)){ hero.classList.remove('bx-fu', 'bx-fd'); void hero.offsetWidth; hero.classList.add(d.price > px._v ? 'bx-fu' : 'bx-fd'); }
+    tw(px, d.price, rp); $b('#bx-ch').textContent = (up ? '\u25B2 ' : '\u25BC ') + sg(d.change24) + ' / 24 ' + L('jam', 'h');
+    const cfg = d.cfg || {}; $b('#bx-mode').textContent = cfg.auto_on ? L('Otomatis: ', 'Auto: ') + L(TRL[cfg.trend][0], TRL[cfg.trend][1]) + ' \u2022 ' + cfg.tick_secs + ' ' + L('dtk', 's') : L('Otomatis mati', 'Auto is off');
+    tw($b('#bx-k2'), d.holders, v => String(Math.round(v))); $b('#bx-k2s').textContent = fq(tot) + ' ' + L('lembar beredar', 'shares out');
+    tw($b('#bx-k3'), d.volume24, rp); $b('#bx-k3s').textContent = d.buys24 + ' ' + L('beli', 'buys') + ' \u2022 ' + d.sells24 + ' ' + L('jual', 'sells');
+    const c2 = $b('#bx-ch2'); c2.textContent = sg(d.change24); c2.style.color = up ? '#34d399' : '#ff6b81';
+    const ch = $b('#bx-chart'), last = d.history[d.history.length - 1], sig = d.history.length + '|' + (last ? last.ts + last.price : '');
+    if(ch._sig !== sig){ const first = ch._sig == null; ch._sig = sig; ch.innerHTML = line(d.history, first); bindLine(d.history); }
+    const ds = $b('#bx-dist'), COL = ['#4338ca', '#6d6df5', '#9a9afc', '#c7c7ff', '#e0e0ff'], dsig = JSON.stringify(d.top) + tot;
+    if(ds._sig !== dsig){ ds._sig = dsig; let used = 0; const segs = d.top.map((t, i) => { used += +t.shares; return [t.name, +t.shares, COL[i]]; }); if(tot - used > 0.0001) segs.push([L('Lainnya', 'Others'), tot - used, '#4a4f86']);
+      ds.innerHTML = tot > 0 ? '<div class="bx-bar">' + segs.map((s, i) => '<i style="--j:' + i + ';width:' + Math.max(2, s[1] / tot * 100) + '%;background:' + s[2] + '"></i>').join('') + '</div><div class="bx-lg">' + segs.map(s => '<span style="--c:' + s[2] + '">' + esc(s[0]) + ' ' + Math.round(s[1] / tot * 100) + '%</span>').join('') + '</div>' : '<div class="bx-lb" style="margin-top:12px">' + L('Belum ada yang membeli.', 'Nobody has bought yet.') + '</div>'; }
+    const rc = $b('#bx-recent'), rsig = JSON.stringify(d.recent);
+    if(rc._sig !== rsig){ rc._sig = rsig; rc.innerHTML = d.recent.length ? d.recent.map((t, i) => '<div class="bx-tl"><span>' + new Date(t.created_at).toLocaleTimeString(lang === 'id' ? 'id-ID' : 'en-US', {hour:'2-digit', minute:'2-digit'}) + '</span><div style="--j:' + i + '"><span><b>' + esc(t.name) + '</b><small>' + (t.side === 'buy' ? L('Beli', 'Bought') : L('Jual', 'Sold')) + ' ' + fq(t.shares) + ' BCC</small></span><b style="color:' + (t.side === 'buy' ? '#34d399' : '#ff6b81') + '">' + rp(t.amount) + '</b></div></div>').join('') : '<div class="bx-lb" style="margin-top:8px">' + L('Belum ada transaksi.', 'No trades yet.') + '</div>'; }
+    if(!CFG && d.cfg){ CFG = {auto:d.cfg.auto_on, trend:d.cfg.trend, tick:d.cfg.tick_secs, vol:+d.cfg.vol, min:+d.cfg.min_price, max:+d.cfg.max_price, impact:+d.impact}; ctlPaint(); }
+  }
+  async function adAct(fn, args){ const r = await rpc(fn, args), m = document.getElementById('bx-msg'); if(r.error){ if(/admin_locked/.test(r.error.message || '')) return gate(); if(m) m.textContent = errTxt(r.error); return; } CFG = null; await adLoad(true); const m2 = document.getElementById('bx-msg'); if(m2) m2.textContent = L('Tersimpan \u2713', 'Saved \u2713'); }
   function adClick(e){
     const t = e.target.closest('button'); if(!t) return;
+    if(t.dataset.pin) return unlock();
+    if(t.dataset.retry) return adLoad(true);
     if(t.dataset.x) return closeAdmin();
-    if(t.dataset.go){ const s = document.getElementById(t.dataset.go); if(s) s.scrollIntoView({behavior:'smooth', block:'start'}); document.querySelectorAll('.bx-rail button').forEach(b => b.classList.toggle('on', b === t)); return; }
+    if(t.dataset.lock){ rpc('bcc_admin_lock').then(() => {}, () => {}); CFG = null; return gate(); }
+    if(t.dataset.tog){ const s = document.getElementById('bx-side'); if(s){ s.classList.toggle('open'); t.setAttribute('aria-expanded', s.classList.contains('open')); } return; }
+    if(t.dataset.go){ const s = document.getElementById(t.dataset.go); if(s) s.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'start'}); document.querySelectorAll('#bx [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === t.dataset.go)); return; }
+    if(t.dataset.c && CFG){ const k = t.dataset.c; if(k === 'auto') CFG.auto = !CFG.auto; else CFG[k] = k === 'trend' ? t.dataset.v : Number(t.dataset.v); return ctlPaint(); }
     if(t.dataset.n) return adAct('bcc_admin_nudge', {p_pct:+t.dataset.n});
-    if(t.dataset.save){ const p = Number(document.getElementById('bx-p').value.replace(/\D/g, '')), i = Number(String(document.getElementById('bx-i').value).replace(',', '.')); if(!(p >= 1) || !(i >= 0)){ document.getElementById('bx-msg').textContent = L('Isi harga dan dampak dengan benar.', 'Enter a valid price and impact.'); return; } adAct('bcc_admin_set', {p_price:p, p_impact:i}); }
+    if(t.dataset.apply && CFG){
+      const m = document.getElementById('bx-msg');
+      if(!(CFG.min >= 100) || !(CFG.max <= 1000000) || !(CFG.max >= CFG.min * 1.2)){ m.textContent = L('Batas harga: minimum \u2265 100, maksimum \u2264 1.000.000, dan maksimum minimal 1,2\u00D7 minimum.', 'Price limits: min \u2265 100, max \u2264 1,000,000, and max at least 1.2\u00D7 min.'); return; }
+      if(!(CFG.impact >= 0 && CFG.impact <= 100000)){ m.textContent = L('Dampak tidak valid.', 'Invalid impact.'); return; }
+      adAct('bcc_admin_config', {p_auto:CFG.auto, p_trend:CFG.trend, p_tick:CFG.tick, p_vol:CFG.vol, p_min:CFG.min, p_max:CFG.max, p_impact:CFG.impact});
+    }
   }
 
   /* ---------- Tombol masuk panel: hanya muncul untuk admin BCC ---------- */
@@ -2778,7 +2889,7 @@ h2{font-size:1.05rem;font-weight:700}
     b = document.createElement('button'); b.id = 'bn-bcc'; b.type = 'button'; b.className = 'bn-adm on'; b.textContent = '\uD83D\uDCC8 Panel BCC'; b.onclick = openAdmin; if(ref) ref.after(b); else host.appendChild(b);
   }
   window.bccCheck = async () => { try{ const r = await rpc('bcc_admin_state'); window.__bccAdmin = !!(r && r.data && r.data.admin); }catch(_){ window.__bccAdmin = false; } pill(); };
-  window.bccReset = () => { window.__bccAdmin = false; AD = null; pill(); closeAdmin(); };
+  window.bccReset = () => { window.__bccAdmin = false; AD = null; CFG = null; built = false; pill(); closeAdmin(); };
 })();
 </script>
 
