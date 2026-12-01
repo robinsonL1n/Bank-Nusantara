@@ -819,6 +819,24 @@ h2{font-size:1.05rem;font-weight:700}
 .bn-day{margin:16px 0 6px;font-size:.8rem;font-weight:700;opacity:.65;letter-spacing:.04em;text-transform:uppercase}
 .bn-cat{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;margin:10px 0;font-size:.85rem}
 .bn-cat i{display:block;height:10px;border-radius:6px}
+/* ---------- Saham & Kripto ---------- */
+.tr-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.tr-sum div{border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:10px 12px}
+.tr-sum .w{grid-column:1/-1}.tr-sum small{display:block;color:var(--muted);font-size:.7rem}.tr-sum b{font-size:.95rem}
+.tr-tabs,.tr-seg,.tr-ivs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.07);margin:10px 0}
+.tr-tabs button,.tr-seg button,.tr-ivs button{flex:1;padding:9px 6px;border-radius:11px;font-weight:700;font-size:.85rem;color:var(--muted);transition:background .2s}
+.tr-tabs .on,.tr-ivs .on,.tr-seg .on{background:rgba(255,255,255,.16);color:#fff}
+.tr-seg .buy.on{background:#16a36a}.tr-seg .sell.on{background:#e0405a}
+.tr-list{display:grid;gap:8px}.tr-ic{font-size:.68rem;font-weight:800}
+.tr-pr{margin-left:auto;text-align:right;display:flex;flex-direction:column;line-height:1.3}.tr-pr b{font-size:.92rem}.tr-pr small{font-weight:700}
+.tr-up{color:#34d399}.tr-dn{color:#ff6b81}
+.tr-lg{display:flex;justify-content:space-between;font-size:.8rem;padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.07)}
+.tr-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tr-back{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);font-size:1.4rem;line-height:1}
+.tr-price b{font-size:1.7rem;font-weight:800}.tr-ch{margin-left:8px;font-weight:700;font-size:.85rem}
+.tr-cv{width:100%;height:250px;display:block;touch-action:pan-y;border-radius:16px;background:rgba(255,255,255,.04)}
+.tr-ohlc,.tr-note{font-size:.74rem;color:var(--muted);margin:8px 2px;line-height:1.5}
+.tr-chips{display:flex;gap:6px;margin:8px 0}.tr-chips button{flex:1;padding:8px 0;border-radius:12px;background:rgba(255,255,255,.08);font-size:.78rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -892,6 +910,7 @@ h2{font-size:1.05rem;font-weight:700}
   <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="chat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
   <symbol id="chart" viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5"/></symbol>
   <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
   <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -1045,13 +1064,13 @@ h2{font-size:1.05rem;font-weight:700}
       <div class="panel" style="margin-top:20px">
         <h2>Quick Actions</h2>
         <div class="actions">
-          <button class="act" data-bk="soon"><svg class="i"><use href="#db"/></svg>Crypto</button>
+          <button class="act" data-bk="crypto"><svg class="i"><use href="#db"/></svg>Crypto</button>
           <button class="act" data-bk="soon"><svg class="i"><use href="#phone"/></svg>Recharge</button>
           <button class="act" data-bk="soon"><svg class="i"><use href="#tv"/></svg>TV Cable</button>
           <button class="act" data-bk="soon"><svg class="i"><use href="#bolt"/></svg>Electricity</button>
           <button class="act" data-bk="tax"><svg class="i"><use href="#tax"/></svg>Pay Tax</button>
           <button class="act" data-bk="soon"><svg class="i"><use href="#card"/></svg>Gift Cards</button>
-          <button class="act" data-bk="soon"><svg class="i"><use href="#gift"/></svg>Rewards</button>
+          <button class="act" data-bk="stocks"><svg class="i"><use href="#trend"/></svg>Stocks</button>
           <button class="act" data-bk="more"><svg class="i"><use href="#more"/></svg>More</button>
         </div>
       </div>
@@ -1630,7 +1649,7 @@ h2{font-size:1.05rem;font-weight:700}
   // ===== Bahasa (ID/EN), akun, keluar =====
   const PAIRS = [
     ['Hello','Halo,'],['Total Balance','Total Saldo'],['Cards','Kartu'],['Add +','Tambah +'],['Quick Actions','Aksi Cepat'],
-    ['Crypto','Kripto'],['Recharge','Isi Ulang'],['TV Cable','TV Kabel'],['Electricity','Listrik'],['Offers','Promo'],['Gift Cards','Kartu Hadiah'],
+    ['Crypto','Kripto'],['Stocks','Saham'],['Recharge','Isi Ulang'],['TV Cable','TV Kabel'],['Electricity','Listrik'],['Offers','Promo'],['Gift Cards','Kartu Hadiah'],
     ['Rewards','Hadiah'],['More','Lainnya'],['Pay Tax','Bayar Pajak'],['Last Transactions','Transaksi Terakhir'],['View All','Lihat Semua'],
     ['12:33 PM • Entertainment','12.33 • Hiburan'],['09:10 AM • Music','09.10 • Musik'],['Yesterday • Shopping','Kemarin • Belanja'],
     ['Card Control','Kontrol Kartu'],['Upgrade Card','Upgrade Kartu'],['Change PIN','Ganti PIN'],['Wi-Fi Limit','Batas Wi-Fi'],
@@ -2137,7 +2156,7 @@ h2{font-size:1.05rem;font-weight:700}
         const cs = await sb.from('card_settings').select('pin_set,wifi_enabled,wifi_limit').maybeSingle(); state.cs = cs.data || null;
         const wf = document.getElementById('wifi'); if(wf) wf.classList.toggle('off', !!(state.cs && state.cs.wifi_enabled === false));
       }catch(_){}
-      renderBanner(); updateBell();
+      renderBanner(); updateBell(); if(window.bccCheck) window.bccCheck();
       if(window.bnRenderActivity){ window.bnRenderActivity(); window.bnRenderReports(); }
       state.req = (q && q.data && q.data[0]) || null;
       const tier = (p && p.data && p.data.card_tier) || 'silver', prev = state.tier;
@@ -2200,8 +2219,8 @@ h2{font-size:1.05rem;font-weight:700}
 
   /* ---------- Aksi Cepat: More ---------- */
   function openMore(){
-    const items = [['db','Kripto','Crypto','soon'],['phone','Isi Ulang','Recharge','soon'],['tv','TV Kabel','TV Cable','soon'],['bolt','Listrik','Electricity','soon'],
-      ['tag','Penawaran','Offers','soon'],['card','Kartu Hadiah','Gift Cards','soon'],['gift','Hadiah','Rewards','soon'],['swap','Transfer','Transfer','transfer'],['tax','Bayar Pajak','Pay Tax','tax']].concat((typeof isDesktop === 'function' && isDesktop()) ? [] : [['history','Aktivitas','Activity','activity'],['chat','Pesan','Messages','notif'],['layers','Rekening','Accounts','soon'],['chart','Laporan','Reports','reports'],['gear','Pengaturan','Settings','settings'],['eye','Sembunyikan Saldo','Hide balance','hide']]).concat(state.founder ? [['vault','Panel Admin','Admin Panel','admin']] : []);
+    const items = [['db','Kripto','Crypto','crypto'],['trend','Saham','Stocks','stocks'],['phone','Isi Ulang','Recharge','soon'],['tv','TV Kabel','TV Cable','soon'],['bolt','Listrik','Electricity','soon'],
+      ['tag','Penawaran','Offers','soon'],['card','Kartu Hadiah','Gift Cards','soon'],['gift','Hadiah','Rewards','soon'],['swap','Transfer','Transfer','transfer'],['tax','Bayar Pajak','Pay Tax','tax']].concat((typeof isDesktop === 'function' && isDesktop()) ? [] : [['history','Aktivitas','Activity','activity'],['chat','Pesan','Messages','notif'],['layers','Rekening','Accounts','soon'],['chart','Laporan','Reports','reports'],['gear','Pengaturan','Settings','settings'],['eye','Sembunyikan Saldo','Hide balance','hide']]).concat(window.__bccAdmin ? [['trend','Panel BCC','BCC Admin','bccadmin']] : []).concat(state.founder ? [['vault','Panel Admin','Admin Panel','admin']] : []);
     open(L('Semua Aksi Cepat', 'All Quick Actions'), '<div class="actions">' + items.map(i =>
       '<button class="act" data-bk="' + i[3] + '"><svg class="i"><use href="#' + i[0] + '"/></svg>' + L(i[1], i[2]) + '</button>').join('') + '</div>');
   }
@@ -2532,6 +2551,7 @@ h2{font-size:1.05rem;font-weight:700}
     else if(k === 'notif'){ close(); openNotif(); }
     else if(k === 'settings'){ close(); if(window.openAccount) window.openAccount(); }
     else if(k === 'hide'){ close(); if(window.setHide) window.setHide(!document.body.classList.contains('hide-bal')); }
+    else if(k === 'bccadmin'){ close(); if(window.bccOpenAdmin) window.bccOpenAdmin(); }
     else if(k === 'pin') openPin();
     else if(k === 'limit') openLimit();
     else if(k === 'stmt') openStmt();
@@ -2543,6 +2563,7 @@ h2{font-size:1.05rem;font-weight:700}
   });
 
   /* ---------- Siklus login / logout ---------- */
+  window.bnSheet = {open, close, body, ttl, sheet, esc, wireMoney, money, state, refresh, rpc, on: () => state.on};
   window.bnOnEnter = function(){
     state.on = true; refresh();
     clearInterval(timer); timer = setInterval(refresh, 30000);
@@ -2551,13 +2572,217 @@ h2{font-size:1.05rem;font-weight:700}
   window.bnOnExit = function(){
     if(window.bnCloseAdmin) window.bnCloseAdmin();
     state.on = false; clearInterval(timer); close();
-    state.tier = 'silver'; state.req = null; state.founder = false; state.frozen = false; state.ann = ''; state.annList = []; state.cs = null; renderBanner(); updateBell(); body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
+    state.tier = 'silver'; state.req = null; state.founder = false; state.frozen = false; state.ann = ''; state.annList = []; state.cs = null; renderBanner(); updateBell(); window.__bccAdmin = false; if(window.bccReset) window.bccReset(); body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
     state.txs = []; applyTier('silver'); setBalances(CARDS.map(() => 0)); renderTx();
   };
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
   renderTx();
 })();
 </script>
+<script>
+/* ================= SAHAM BCC (harga dari server, saldo rekening asli) + KRIPTO (harga pasar) + PANEL ADMIN BCC ================= */
+(function(){
+  const S = window.bnSheet; if(!S) return;
+  const {open, body, esc, state, rpc} = S;
+  const $ = s => body.querySelector(s);
+  const rp = v => 'Rp ' + Math.round(v).toLocaleString('id-ID');
+  const fp = v => v >= 100 ? Math.round(v).toLocaleString('id-ID') : v >= 1 ? v.toFixed(2).replace('.', ',') : v.toFixed(4).replace('.', ',');
+  const fq = q => String(+Number(q).toFixed(q >= 1 ? 4 : 8)).replace('.', ',');
+  const sg = v => (v >= 0 ? '+' : '') + Number(v).toFixed(2).replace('.', ',') + '%';
+  const cls = v => v >= 0 ? 'tr-up' : 'tr-dn';
+  const bal = () => (state.bal || []).reduce((a, b) => a + Number(b), 0);
+  const IVS = [['15m', 900, '15 mnt'], ['1h', 3600, '1 jam'], ['1d', 86400, '1 hari']];
+  const COINS = [['BTC','Bitcoin'],['ETH','Ethereum'],['BNB','BNB'],['SOL','Solana'],['XRP','XRP'],['DOGE','Dogecoin'],['ADA','Cardano'],['TRX','TRON']];
+  const BCC = {s:'BCC', n:'Bank Central Capital', stock:1};
+  const V = {tab:'stock', a:null, iv:0, cs:[], mk:null, px:{}, t:null};
+  const A = s => s === 'BCC' ? BCC : COINS.filter(c => c[0] === s).map(c => ({s:c[0], n:c[1]}))[0];
+  const nm = () => (typeof user !== 'undefined' && user && user.name) || 'admin';
+  const errTxt = e => {
+    const m = (e && e.message) || String(e || '');
+    if(/insufficient_funds/.test(m)) return L('Saldo rekening tidak cukup.', 'Not enough account balance.');
+    if(/min_amount/.test(m)) return L('Minimal Rp 10.000.', 'Minimum Rp 10,000.');
+    if(/not_enough_shares/.test(m)) return L('Saham BCC kamu tidak cukup.', 'Not enough BCC shares.');
+    if(/account_frozen/.test(m)) return L('Akunmu sedang dibekukan.', 'Your account is frozen.');
+    if(/not_admin/.test(m)) return L('Kamu bukan admin BCC.', 'You are not a BCC admin.');
+    if(/cards_schema_unknown|no_card/.test(m)) return L('Tabel kartu tidak cocok, kirim struktur tabel cards ke Claude.', 'Cards table mismatch.');
+    if(/bcc_|schema cache|does not exist|PGRST20/.test(m)) return L('Database BCC belum siap: jalankan supabase-bcc.sql di Supabase.', 'BCC database not ready: run supabase-bcc.sql.');
+    if(m === 'net') return L('Gagal memuat harga pasar. Coba lagi.', 'Could not load market prices. Try again.');
+    return m || L('Terjadi kesalahan.', 'Something went wrong.');
+  };
+  const unwrap = r => { if(r.error) throw r.error; return r.data; };
+
+  /* ---------- Data kripto (Binance, harga pasar saat ini, USDT dikonversi ke Rupiah) ---------- */
+  const HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
+  async function bn(path){ for(const h of HOSTS){ try{ const r = await fetch(h + path); if(r.ok) return await r.json(); }catch(_){} } throw new Error('net'); }
+  const FX = {v:16500, at:0};
+  async function fx(){ if(Date.now() - FX.at < 36e5) return FX.v; try{ const j = await (await fetch('https://open.er-api.com/v6/latest/USD')).json(); if(j && j.rates && j.rates.IDR){ FX.v = j.rates.IDR; FX.at = Date.now(); } }catch(_){} return FX.v; }
+  async function coinPrices(){ const rate = await fx(), j = await bn('/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(COINS.map(c => c[0] + 'USDT')))); j.forEach(t => { V.px[t.symbol.replace('USDT', '')] = {p: +t.lastPrice * rate, ch: +t.priceChangePercent}; }); }
+  async function coinCandles(sym, iv){ const rate = await fx(), j = await bn('/api/v3/klines?symbol=' + sym + 'USDT&interval=' + IVS[iv][0] + '&limit=60'); return j.map(k => ({t:k[0], o:+k[1] * rate, h:+k[2] * rate, l:+k[3] * rate, c:+k[4] * rate})); }
+
+  /* ---------- Data BCC (Supabase) ---------- */
+  async function bccState(){ V.mk = unwrap(await rpc('bcc_state')); }
+  async function bccCandles(iv){ const d = unwrap(await rpc('bcc_candles', {p_seconds:IVS[iv][1], p_limit:60})) || []; let prev = null; return d.map(k => { const o = prev == null ? +k.o : prev; prev = +k.c; return {t:+k.t, o, h:Math.max(+k.h, o), l:Math.min(+k.l, o), c:+k.c}; }); }
+
+  /* ---------- Grafik candlestick ---------- */
+  function chart(cs){
+    const W = 340, H = 230, pl = 4, pr = 52, pt = 8, pb = 8, n = cs.length;
+    if(!n) return '<div class="tr-note">' + L('Belum ada data grafik.', 'No chart data yet.') + '</div>';
+    let lo = Math.min.apply(null, cs.map(k => k.l)), hi = Math.max.apply(null, cs.map(k => k.h)); const pad = (hi - lo) * .08 || hi * .01; lo -= pad; hi += pad;
+    const y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb), st = (W - pl - pr) / n, bw = Math.max(1.5, st * .62); let g = '', b = '';
+    for(let i = 0; i < 5; i++){ const v = lo + (hi - lo) * i / 4, yy = y(v); g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="currentColor" opacity=".1"/><text x="' + (W - pr + 4) + '" y="' + (yy + 3) + '" font-size="9" fill="currentColor" opacity=".6">' + fp(v) + '</text>'; }
+    cs.forEach((k, i) => { const c = k.c >= k.o ? '#34d399' : '#ff6b81', x = pl + st * i + st / 2, a = y(k.o), d = y(k.c); b += '<line x1="' + x + '" x2="' + x + '" y1="' + y(k.h) + '" y2="' + y(k.l) + '" stroke="' + c + '"/><rect x="' + (x - bw / 2) + '" y="' + Math.min(a, d) + '" width="' + bw + '" height="' + Math.max(1.2, Math.abs(a - d)) + '" fill="' + c + '" rx="1"/>'; });
+    const l = cs[n - 1], ly = y(l.c), lc = l.c >= l.o ? '#34d399' : '#ff6b81';
+    return '<svg class="tr-cv" id="tr-cv" style="height:auto" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Candlestick">' + g + b + '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + ly + '" y2="' + ly + '" stroke="' + lc + '" stroke-dasharray="3 3"/><rect x="' + (W - pr) + '" y="' + (ly - 7) + '" width="' + pr + '" height="14" rx="4" fill="' + lc + '"/><text x="' + (W - pr + 3) + '" y="' + (ly + 3) + '" font-size="9" font-weight="700" fill="#fff">' + fp(l.c) + '</text></svg>';
+  }
+  function bindHover(){
+    const sv = $('#tr-cv'), ro = $('#tr-ro'); if(!sv || !ro) return;
+    const mv = e => { const r = sv.getBoundingClientRect(), i = Math.min(V.cs.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) * 340 / r.width - 4) / ((340 - 56) / V.cs.length)))), k = V.cs[i]; if(!k) return;
+      ro.textContent = 'O ' + fp(k.o) + '  H ' + fp(k.h) + '  L ' + fp(k.l) + '  C ' + fp(k.c) + '  \u2022 ' + new Date(k.t).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); };
+    sv.addEventListener('pointermove', mv); sv.addEventListener('pointerdown', mv);
+  }
+
+  /* ---------- Daftar, detail, transaksi ---------- */
+  const row = (a, p, ch, sub) => '<button class="bk-row" data-s="' + a.s + '"><span class="logo tr-ic">' + a.s.slice(0, 3) + '</span><span class="bt"><b>' + esc(a.s) + '</b><small>' + esc(sub) + '</small></span><span class="tr-pr"><b>' + rp(p) + '</b><small class="' + cls(ch) + '">' + sg(ch) + '</small></span></button>';
+  async function showList(){
+    clearInterval(V.t); V.a = null;
+    open(L('Saham & Kripto', 'Stocks & Crypto'), '<div class="bk-empty">' + L('Memuat\u2026', 'Loading\u2026') + '</div>');
+    let err = '';
+    try{ if(V.tab === 'stock') await bccState(); else await coinPrices(); }catch(e){ err = errTxt(e); }
+    const tab = (k, t) => '<button data-tab="' + k + '" class="' + (V.tab === k ? 'on' : '') + '">' + t + '</button>';
+    let rows = '';
+    if(V.tab === 'stock' && V.mk) rows = row(BCC, V.mk.price, V.mk.change24, V.mk.my_shares > 0 ? fq(V.mk.my_shares) + ' BCC \u2022 ' + L('milikmu', 'yours') : BCC.n);
+    if(V.tab === 'crypto') rows = COINS.map(c => V.px[c[0]] ? row({s:c[0], n:c[1]}, V.px[c[0]].p, V.px[c[0]].ch, c[1]) : '').join('');
+    open(L('Saham & Kripto', 'Stocks & Crypto'), '<div class="tr-sum"><div class="w"><small>' + L('Saldo rekeningmu', 'Your account balance') + '</small><b>' + rp(bal()) + '</b></div></div><div class="tr-tabs">' + tab('stock', L('Saham', 'Stocks')) + tab('crypto', L('Kripto', 'Crypto')) + '</div>' +
+      (rows ? '<div class="tr-list">' + rows + '</div>' : '<div class="bk-empty">' + esc(err) + '</div><div class="bk-btns"><button class="bk-btn" id="tr-retry">' + L('Coba lagi', 'Retry') + '</button></div>') +
+      '<p class="tr-note">' + (V.tab === 'stock' ? L('BCC adalah perusahaan fiksi di dalam Bank Nusantara. Harganya dikendalikan admin dan naik saat banyak pemain membeli. Beli/jual memakai saldo rekeningmu.', 'BCC is a fictional company inside Bank Nusantara. Its price is set by the admin and rises as players buy. Trades use your account balance.') : L('Harga kripto mengikuti pasar saat ini. Jual-beli kripto belum dibuka.', 'Crypto prices follow the live market. Crypto trading is not open yet.')) + '</p>');
+    body.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { V.tab = b.dataset.tab; showList(); });
+    body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => showDetail(b.dataset.s));
+    const rt = $('#tr-retry'); if(rt) rt.onclick = showList;
+  }
+  const price = a => a.stock ? V.mk.price : (V.px[a.s] ? V.px[a.s].p : (V.cs.length ? V.cs[V.cs.length - 1].c : 0));
+  const chg = a => a.stock ? V.mk.change24 : (V.px[a.s] ? V.px[a.s].ch : 0);
+  async function loadAsset(a){ if(a.stock){ await bccState(); V.cs = await bccCandles(V.iv); } else { if(!V.px[a.s]) await coinPrices(); V.cs = await coinCandles(a.s, V.iv); } }
+  async function showDetail(s){
+    const a = A(s); V.a = s; clearInterval(V.t);
+    open(s + ' \u2022 ' + a.n, '<div class="bk-empty">' + L('Memuat grafik\u2026', 'Loading chart\u2026') + '</div>');
+    try{ await loadAsset(a); }catch(e){ open(s, '<div class="bk-empty">' + esc(errTxt(e)) + '</div><div class="bk-btns"><button class="bk-btn" id="tr-retry">' + L('Coba lagi', 'Retry') + '</button><button class="bk-btn ghost" id="tr-bk">' + L('Kembali', 'Back') + '</button></div>'); $('#tr-retry').onclick = () => showDetail(s); $('#tr-bk').onclick = showList; return; }
+    if(V.a !== s) return;
+    paint(a);
+    V.t = setInterval(async () => { if(V.a !== s || !$('#tr-top')){ clearInterval(V.t); return; } try{ await loadAsset(a); }catch(_){ return; } const c = $('#tr-chart'); if(!c) return; $('#tr-px').textContent = rp(price(a)); const ce = $('#tr-ch'); ce.textContent = sg(chg(a)); ce.className = 'tr-ch ' + cls(chg(a)); c.innerHTML = chart(V.cs); bindHover(); }, a.stock ? 5000 : 15000);
+  }
+  function paint(a){
+    const mk = V.mk, mine = a.stock && mk.my_shares > 0, pl = mine ? mk.my_shares * mk.price - mk.my_cost : 0;
+    open(a.s + ' \u2022 ' + a.n, '<div id="tr-top" class="tr-top"><button class="tr-back" id="tr-bk" aria-label="Back">\u2039</button><div class="tr-price"><b id="tr-px">' + rp(price(a)) + '</b><span id="tr-ch" class="tr-ch ' + cls(chg(a)) + '">' + sg(chg(a)) + '</span></div></div>' +
+      '<div class="tr-ivs">' + IVS.map((v, i) => '<button data-iv="' + i + '" class="' + (i === V.iv ? 'on' : '') + '">' + v[2] + '</button>').join('') + '</div><div id="tr-chart">' + chart(V.cs) + '</div><div class="tr-ohlc" id="tr-ro">' + L('Sentuh grafik untuk detail candle.', 'Touch the chart for candle details.') + '</div>' +
+      (a.stock ? '<div class="tr-sum"><div><small>' + L('Saldo rekening', 'Account balance') + '</small><b>' + rp(bal()) + '</b></div><div><small>' + L('Posisimu', 'Your position') + '</small><b>' + (mine ? fq(mk.my_shares) + ' BCC' : '-') + '</b>' + (mine ? '<small class="' + cls(pl) + '">' + (pl >= 0 ? '+' : '') + rp(pl) + '</small>' : '') + '</div><div class="w"><small>' + L('Pemegang saham', 'Shareholders') + '</small><b>' + mk.holders + ' ' + L('orang', 'people') + ' \u2022 ' + fq(mk.shares_total) + ' ' + L('lembar beredar', 'shares outstanding') + '</b></div></div><div class="bk-btns"><button class="bk-btn" id="tr-buy">' + L('Beli', 'Buy') + '</button><button class="bk-btn ghost" id="tr-sell"' + (mine ? '' : ' disabled') + '>' + L('Jual', 'Sell') + '</button></div>' :
+        '<p class="tr-note">' + L('Harga mengikuti pasar saat ini. Jual-beli kripto belum dibuka.', 'Live market price. Crypto trading is not open yet.') + '</p>'));
+    $('#tr-bk').onclick = showList; bindHover();
+    body.querySelectorAll('[data-iv]').forEach(b => b.onclick = () => { V.iv = +b.dataset.iv; showDetail(a.s); });
+    if(a.stock){ $('#tr-buy').onclick = () => trade('buy'); $('#tr-sell').onclick = () => trade('sell'); }
+  }
+  function trade(mode){
+    clearInterval(V.t); const mk = V.mk, buy = mode === 'buy', max = buy ? Math.floor(bal()) : Math.floor(mk.my_shares * mk.price);
+    open((buy ? L('Beli ', 'Buy ') : L('Jual ', 'Sell ')) + 'BCC', '<div class="tr-sum"><div><small>' + L('Harga sekarang', 'Price now') + '</small><b>' + rp(mk.price) + '</b></div><div><small>' + (buy ? L('Saldo rekening', 'Account balance') : L('Nilai posisi', 'Position value')) + '</small><b>' + rp(max) + '</b></div></div>' +
+      '<div class="tr-chips">' + [25, 50, 100].map(p => '<button data-p="' + p + '">' + (p === 100 ? 'Max' : p + '%') + '</button>').join('') + '</div><label class="fld"><span>' + L('Jumlah (Rp)', 'Amount (Rp)') + '</span><input id="tr-amt" inputmode="numeric" autocomplete="off" placeholder="0"></label>' +
+      '<p class="tr-note" id="tr-est"></p><p class="bk-msg" id="tr-msg" role="alert"></p><div class="bk-btns"><button class="bk-btn" id="tr-go">' + (buy ? L('Beli sekarang', 'Buy now') : L('Jual sekarang', 'Sell now')) + '</button><button class="bk-btn ghost" id="tr-cancel">' + L('Batal', 'Cancel') + '</button></div>');
+    const amt = () => Number(($('#tr-amt').value || '').replace(/\D/g, '')) || 0;
+    const est = () => { const v = amt(), q = v / mk.price; $('#tr-est').textContent = v ? '\u2248 ' + fq(q) + ' BCC' + (buy ? ' \u2022 ' + L('harga naik \u00B1 ', 'price rises \u2248 ') + rp(q * mk.impact) : '') : ''; };
+    $('#tr-amt').oninput = est; body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { $('#tr-amt').value = Math.floor(max * b.dataset.p / 100); est(); });
+    $('#tr-cancel').onclick = () => showDetail('BCC');
+    $('#tr-go').onclick = async () => {
+      const v = amt(), msg = $('#tr-msg'); if(v < 10000){ msg.textContent = errTxt('min_amount'); return; }
+      $('#tr-go').disabled = true; const r = await rpc(buy ? 'bcc_buy' : 'bcc_sell', {p_amount:v}); $('#tr-go').disabled = false;
+      if(r.error){ msg.textContent = errTxt(r.error); return; }
+      try{ await S.refresh(); }catch(_){}
+      open(L('Berhasil', 'Done'), '<div class="bk-center"><div class="bk-ok"><svg class="i" viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>' + (buy ? L('Pembelian berhasil', 'Purchase successful') : L('Penjualan berhasil', 'Sale successful')) + '</h3><p>' + fq(r.data.shares) + ' BCC @ ' + rp(r.data.price) + '</p></div><div class="bk-btns"><button class="bk-btn" id="tr-done">OK</button></div>');
+      $('#tr-done').onclick = () => showDetail('BCC');
+    };
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-bk="stocks"],[data-bk="crypto"]'); if(!b || !S.on()) return; e.preventDefault(); V.tab = b.dataset.bk === 'stocks' ? 'stock' : 'crypto'; showList(); });
+
+  /* ================= PANEL ADMIN BCC (khusus Discord: robinsonl1n) ================= */
+  const CSS = '#bx{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;color:#eef0ff;background:radial-gradient(900px 520px at 8% -5%,rgba(91,91,240,.5),transparent 60%),radial-gradient(800px 520px at 100% 105%,rgba(110,70,220,.42),transparent 60%),#0b0e2e}#bx.on{display:block}' +
+    '.bx-wrap{display:grid;grid-template-columns:76px minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1440px;margin:0 auto}' +
+    '.bx-rail{position:sticky;top:16px;align-self:start;height:calc(100vh - 32px);border-radius:26px;background:linear-gradient(180deg,#0a0c2e,#1c1f78);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}' +
+    '.bx-rail button{width:44px;height:44px;border-radius:14px;color:#b9bfff;font-size:1.15rem}.bx-rail .on{background:#5b5bf0;color:#fff;box-shadow:0 0 18px rgba(91,91,240,.65)}.bx-rail .gap{margin-top:auto}' +
+    '.bx-main{display:grid;gap:14px;align-content:start;min-width:0}.bx-g{border-radius:24px;padding:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 12px 40px rgba(0,0,0,.28)}' +
+    '.bx-side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}.bx-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}.bx-h h1{font-size:1.7rem;font-weight:500}.bx-h h1 b{font-weight:800}.bx-h small{opacity:.7}' +
+    '.bx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bx-k small{opacity:.75}.bx-k b{display:block;font-size:1.6rem;margin:6px 0}.bx-k.hero{background:linear-gradient(135deg,rgba(67,56,202,.95),rgba(91,91,240,.85))}' +
+    '.bx-bar{display:flex;height:12px;border-radius:8px;overflow:hidden;gap:3px;margin:12px 0}.bx-bar i{display:block;border-radius:6px}.bx-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;opacity:.85}.bx-lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}' +
+    '.bx-nudge{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.bx-b{padding:11px;border-radius:14px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:inherit}.bx-b.up{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.5)}.bx-b.dn{background:rgba(255,107,129,.2);border-color:rgba(255,107,129,.5)}.bx-b.pri{background:#5b5bf0;border-color:transparent}' +
+    '.bx-in{width:100%;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:inherit;margin:6px 0 10px}.bx-in+.bx-in{margin-top:0}.bx-lb{font-size:.78rem;opacity:.75}' +
+    '.bx-tl{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:.74rem;opacity:.95}.bx-tl>div{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:8px}.bx-tl small{display:block;opacity:.7}' +
+    '@media(max-width:1100px){.bx-wrap{grid-template-columns:76px minmax(0,1fr)}.bx-side{grid-column:1/-1;position:static;max-height:none}}@media(max-width:700px){.bx-wrap{grid-template-columns:1fr;padding:10px}.bx-rail{position:static;height:auto;flex-direction:row;justify-content:center;padding:10px;border-radius:20px}.bx-rail .gap{margin:0 0 0 auto}.bx-kpis{grid-template-columns:1fr}.bx-h h1{font-size:1.35rem}}';
+  let AD = null, adT = null;
+  function ensureAdmin(){
+    let el = document.getElementById('bx'); if(el) return el;
+    const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    el = document.createElement('div'); el.id = 'bx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Panel BCC'); document.body.appendChild(el);
+    el.addEventListener('click', adClick); document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAdmin(); }); return el;
+  }
+  function openAdmin(){ const el = ensureAdmin(); el.classList.add('on'); document.body.style.overflow = 'hidden'; adLoad(); clearInterval(adT); adT = setInterval(adLoad, 8000); }
+  function closeAdmin(){ const el = document.getElementById('bx'); if(el) el.classList.remove('on'); document.body.style.overflow = ''; clearInterval(adT); }
+  window.bccOpenAdmin = openAdmin; window.bccClose = closeAdmin;
+  async function adLoad(){
+    const el = document.getElementById('bx'); if(el && AD && document.activeElement && el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+    try{ const d = unwrap(await rpc('bcc_admin_state')); if(!d || !d.admin){ closeAdmin(); return; } AD = d; adPaint(); }
+    catch(e){ if(el && !AD) el.innerHTML = '<div class="bx-wrap" style="display:block"><div class="bx-g">' + esc(errTxt(e)) + '<div class="bx-nudge"><button class="bx-b" data-x="1">' + L('Tutup', 'Close') + '</button></div></div></div>'; }
+  }
+  function line(h){
+    const n = h.length; if(n < 2) return '<div class="bx-lb">' + L('Belum ada data harga.', 'No price data yet.') + '</div>';
+    const W = 560, H = 220, pl = 46, pr = 12, pt = 16, pb = 22, ps = h.map(x => +x.price), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps), pad = (hi - lo) * .15 || hi * .02, a = lo - pad, b = hi + pad;
+    const X = i => pl + (W - pl - pr) * i / (n - 1), Y = v => pt + (b - v) / (b - a) * (H - pt - pb);
+    let d = 'M' + X(0) + ',' + Y(ps[0]); for(let i = 0; i < n - 1; i++){ const cx = (X(i) + X(i + 1)) / 2; d += ' C' + cx + ',' + Y(ps[i]) + ' ' + cx + ',' + Y(ps[i + 1]) + ' ' + X(i + 1) + ',' + Y(ps[i + 1]); }
+    let g = ''; for(let i = 0; i < 3; i++){ const v = a + (b - a) * i / 2, yy = Y(v); g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="#fff" opacity=".12" stroke-dasharray="4 4"/><text x="' + (pl - 6) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="10" fill="#fff" opacity=".6">' + fp(v) + '</text>'; }
+    return '<svg id="bx-ln" viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;touch-action:none" data-n="' + n + '"><defs><linearGradient id="bxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c7cff" stop-opacity=".45"/><stop offset="1" stop-color="#7c7cff" stop-opacity="0"/></linearGradient></defs>' + g +
+      '<path d="' + d + ' L' + X(n - 1) + ',' + (H - pb) + ' L' + X(0) + ',' + (H - pb) + ' Z" fill="url(#bxg)"/><path d="' + d + '" fill="none" stroke="#9a9aff" stroke-width="2.2"/><circle id="bx-dot" r="5" fill="#fff" stroke="#5b5bf0" stroke-width="2.5" opacity="0"/>' +
+      '<g id="bx-tp" opacity="0"><rect rx="9" width="118" height="40" fill="#070a24" stroke="rgba(255,255,255,.2)"/><text id="bx-t1" x="10" y="17" font-size="11" font-weight="700" fill="#fff"></text><text id="bx-t2" x="10" y="31" font-size="9" fill="#fff" opacity=".7"></text></g></svg>';
+  }
+  function bindLine(h){
+    const sv = document.getElementById('bx-ln'); if(!sv) return; const n = h.length, W = 560, H = 220, pl = 46, pr = 12, pt = 16, pb = 22, ps = h.map(x => +x.price), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps), pad = (hi - lo) * .15 || hi * .02, a = lo - pad, b = hi + pad;
+    const mv = e => { const r = sv.getBoundingClientRect(), i = Math.min(n - 1, Math.max(0, Math.round(((e.clientX - r.left) * W / r.width - pl) / (W - pl - pr) * (n - 1)))), x = pl + (W - pl - pr) * i / (n - 1), y = pt + (b - ps[i]) / (b - a) * (H - pt - pb), dot = document.getElementById('bx-dot'), tp = document.getElementById('bx-tp');
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('opacity', 1); tp.setAttribute('transform', 'translate(' + Math.min(W - 124, Math.max(2, x - 59)) + ',' + Math.max(2, y - 52) + ')'); tp.setAttribute('opacity', 1);
+      document.getElementById('bx-t1').textContent = rp(ps[i]); document.getElementById('bx-t2').textContent = new Date(h[i].ts).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); };
+    sv.addEventListener('pointermove', mv); sv.addEventListener('pointerdown', mv);
+  }
+  function adPaint(){
+    const d = AD, el = document.getElementById('bx'), hr = new Date().getHours(), hi = hr < 11 ? L('Selamat pagi', 'Good morning') : hr < 15 ? L('Selamat siang', 'Good afternoon') : hr < 19 ? L('Selamat sore', 'Good evening') : L('Selamat malam', 'Good night');
+    const COL = ['#4338ca', '#6d6df5', '#9a9afc', '#c7c7ff', '#e0e0ff'], tot = +d.shares_total || 0; let used = 0;
+    const segs = d.top.map((t, i) => { used += +t.shares; return [t.name, +t.shares, COL[i]]; }); if(tot - used > 0.0001) segs.push([L('Lainnya', 'Others'), tot - used, '#4a4f86']);
+    const chgc = d.change24 >= 0 ? '#34d399' : '#ff6b81';
+    el.innerHTML = '<div class="bx-wrap"><nav class="bx-rail"><button class="on" data-go="bx-s-top" title="Dashboard">\u2302</button><button data-go="bx-s-chart" title="' + L('Grafik', 'Chart') + '">\uD83D\uDCC8</button><button data-go="bx-s-hold" title="' + L('Pemegang', 'Holders') + '">\uD83D\uDC65</button><button data-go="bx-s-ctl" title="' + L('Kontrol', 'Controls') + '">\u2699</button><button class="gap" data-x="1" title="' + L('Tutup', 'Close') + '">\u2715</button></nav>' +
+      '<main class="bx-main"><div class="bx-h" id="bx-s-top"><h1>' + hi + ', <b>' + esc(nm()) + '</b></h1><small>' + L('Panel Admin Bank Central Capital (BCC)', 'Bank Central Capital (BCC) Admin Panel') + '</small></div>' +
+      '<div class="bx-kpis"><div class="bx-g bx-k hero"><small>' + L('Harga BCC', 'BCC price') + '</small><b>' + rp(d.price) + '</b><small>' + sg(d.change24) + ' / 24 ' + L('jam', 'h') + '</small></div><div class="bx-g bx-k"><small>' + L('Pemegang saham', 'Shareholders') + '</small><b>' + d.holders + '</b><small>' + fq(tot) + ' ' + L('lembar beredar', 'shares out') + '</small></div><div class="bx-g bx-k"><small>' + L('Volume 24 jam', '24h volume') + '</small><b>' + rp(d.volume24) + '</b><small>' + d.buys24 + ' ' + L('beli', 'buys') + ' \u2022 ' + d.sells24 + ' ' + L('jual', 'sells') + '</small></div></div>' +
+      '<section class="bx-g" id="bx-s-chart"><div class="bx-h"><b>' + L('Pergerakan harga BCC', 'BCC price movement') + '</b><b style="color:' + chgc + '">' + sg(d.change24) + '</b></div><div style="margin-top:8px">' + line(d.history) + '</div></section>' +
+      '<section class="bx-g" id="bx-s-hold"><b>' + L('Distribusi pemegang saham', 'Shareholder distribution') + '</b><div class="bx-lb">' + L('Seberapa banyak orang membeli BCC menentukan harganya.', 'How many people buy BCC drives its price.') + '</div>' +
+      (tot > 0 ? '<div class="bx-bar">' + segs.map(s => '<i style="width:' + Math.max(2, s[1] / tot * 100) + '%;background:' + s[2] + '"></i>').join('') + '</div><div class="bx-lg">' + segs.map(s => '<span style="--c:' + s[2] + '">' + esc(s[0]) + ' ' + Math.round(s[1] / tot * 100) + '%</span>').join('') + '</div>' : '<div class="bx-lb" style="margin-top:10px">' + L('Belum ada yang membeli.', 'Nobody has bought yet.') + '</div>') + '</section></main>' +
+      '<aside class="bx-g bx-side" id="bx-s-ctl"><b>' + L('Kontrol harga', 'Price control') + '</b><div class="bx-lb">' + L('Naik/turunkan harga sekarang:', 'Move the price now:') + '</div><div class="bx-nudge">' + [-10, -5, -1, 1, 5, 10].map(p => '<button class="bx-b ' + (p > 0 ? 'up' : 'dn') + '" data-n="' + p + '">' + (p > 0 ? '+' : '') + p + '%</button>').join('') + '</div>' +
+      '<label class="bx-lb">' + L('Atur harga tepat (Rp)', 'Set exact price (Rp)') + '</label><input class="bx-in" id="bx-p" inputmode="numeric" value="' + Math.round(d.price) + '"><label class="bx-lb">' + L('Dampak per lembar dibeli (Rp)', 'Impact per share bought (Rp)') + '</label><input class="bx-in" id="bx-i" inputmode="decimal" value="' + d.impact + '"><button class="bx-b pri" style="width:100%" data-save="1">' + L('Simpan', 'Save') + '</button><div class="bx-lb" id="bx-msg" style="min-height:1.4em;margin-top:8px" role="status"></div>' +
+      '<b style="display:block;margin-top:14px">' + L('Transaksi terbaru', 'Latest trades') + '</b>' + (d.recent.length ? d.recent.map(t => '<div class="bx-tl"><span>' + new Date(t.created_at).toLocaleTimeString(lang === 'id' ? 'id-ID' : 'en-US', {hour:'2-digit', minute:'2-digit'}) + '</span><div><span><b>' + esc(t.name) + '</b><small>' + (t.side === 'buy' ? L('Beli', 'Bought') : L('Jual', 'Sold')) + ' ' + fq(t.shares) + ' BCC</small></span><b style="color:' + (t.side === 'buy' ? '#34d399' : '#ff6b81') + '">' + rp(t.amount) + '</b></div></div>').join('') : '<div class="bx-lb" style="margin-top:8px">' + L('Belum ada transaksi.', 'No trades yet.') + '</div>') + '</aside></div>';
+    bindLine(d.history);
+  }
+  async function adAct(fn, args){ const r = await rpc(fn, args), m = document.getElementById('bx-msg'); if(r.error){ if(m) m.textContent = errTxt(r.error); return; } AD = null; await adLoad(); const m2 = document.getElementById('bx-msg'); if(m2) m2.textContent = L('Tersimpan \u2713', 'Saved \u2713'); }
+  function adClick(e){
+    const t = e.target.closest('button'); if(!t) return;
+    if(t.dataset.x) return closeAdmin();
+    if(t.dataset.go){ const s = document.getElementById(t.dataset.go); if(s) s.scrollIntoView({behavior:'smooth', block:'start'}); document.querySelectorAll('.bx-rail button').forEach(b => b.classList.toggle('on', b === t)); return; }
+    if(t.dataset.n) return adAct('bcc_admin_nudge', {p_pct:+t.dataset.n});
+    if(t.dataset.save){ const p = Number(document.getElementById('bx-p').value.replace(/\D/g, '')), i = Number(String(document.getElementById('bx-i').value).replace(',', '.')); if(!(p >= 1) || !(i >= 0)){ document.getElementById('bx-msg').textContent = L('Isi harga dan dampak dengan benar.', 'Enter a valid price and impact.'); return; } adAct('bcc_admin_set', {p_price:p, p_impact:i}); }
+  }
+
+  /* ---------- Tombol masuk panel: hanya muncul untuk admin BCC ---------- */
+  function pill(){
+    let b = document.getElementById('bn-bcc');
+    if(!window.__bccAdmin){ if(b) b.remove(); return; }
+    if(b) return; const ref = document.getElementById('bn-adm'), host = document.querySelector('#home .top'); if(!ref && !host) return;
+    b = document.createElement('button'); b.id = 'bn-bcc'; b.type = 'button'; b.className = 'bn-adm on'; b.textContent = '\uD83D\uDCC8 Panel BCC'; b.onclick = openAdmin; if(ref) ref.after(b); else host.appendChild(b);
+  }
+  window.bccCheck = async () => { try{ const r = await rpc('bcc_admin_state'); window.__bccAdmin = !!(r && r.data && r.data.admin); }catch(_){ window.__bccAdmin = false; } pill(); };
+  window.bccReset = () => { window.__bccAdmin = false; AD = null; pill(); closeAdmin(); };
+})();
+</script>
+
+
 <script>
 /* ================= PANEL ADMIN (khusus Founder) ================= */
 (function(){
