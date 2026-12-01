@@ -2085,6 +2085,14 @@ h2{font-size:1.05rem;font-weight:700}
     CARDS[0] = Object.assign({}, d, {amt: CARDS[0].amt});
     window.bnRenderCards();
   }
+  function renderBanner(){
+    let el = $q('#bn-banner'); const top = $q('#home .top');
+    if(!el && top){ el = document.createElement('div'); el.id = 'bn-banner'; el.style.cssText = 'margin:10px 0;padding:12px 14px;border-radius:16px;font-size:.88rem;line-height:1.4;font-weight:600'; top.after(el); }
+    if(!el) return;
+    const msg = state.frozen ? '\u26D4 ' + L('Akunmu dibekukan oleh Founder. Transfer dan upgrade dinonaktifkan.', 'Your account is frozen by the Founder. Transfers and upgrades are disabled.') : state.ann ? '\uD83D\uDCE2 ' + state.ann : '';
+    el.hidden = !msg; el.textContent = msg;
+    el.style.background = state.frozen ? 'rgba(255,90,110,.18)' : 'rgba(80,140,255,.16)'; el.style.border = '1px solid ' + (state.frozen ? 'rgba(255,120,140,.6)' : 'rgba(120,160,255,.5)');
+  }
   async function refresh(){
     if(!state.on) return;
     if(!sb){ applyTier('silver'); setBalances(CARDS.map(() => 0)); state.txs = []; renderTx(); return; }
@@ -2109,6 +2117,11 @@ h2{font-size:1.05rem;font-weight:700}
       if(fp && fp.data){ state.fees = {}; fp.data.forEach(x => { state.fees[x.tier] = Number(x.monthly_fee); }); }
       state.rules = {}; if(rl && rl.data) rl.data.forEach(x => { state.rules[x.tier] = {min_balance:Number(x.min_balance), min_tx:Number(x.min_tx), min_days:Number(x.min_days)}; });
       state.created = p && p.data && p.data.created_at;
+      try{
+        const fz = await sb.from('profiles').select('frozen').maybeSingle(); state.frozen = !!(fz.data && fz.data.frozen);
+        const an = await sb.from('announcements').select('message').eq('active', true).order('created_at', {ascending:false}).limit(1); state.ann = (an.data && an.data[0]) ? an.data[0].message : '';
+      }catch(_){}
+      renderBanner();
       state.req = (q && q.data && q.data[0]) || null;
       const tier = (p && p.data && p.data.card_tier) || 'silver', prev = state.tier;
       state.tier = tier;
@@ -2183,6 +2196,7 @@ h2{font-size:1.05rem;font-weight:700}
 
   /* ---------- Transfer ---------- */
   function openTransfer(p){
+    if(state.frozen) return open(L('Akun Dibekukan', 'Account Frozen'), '<div class="bk-empty">' + L('Akunmu sedang dibekukan oleh Founder. Hubungi admin.', 'Your account is frozen by the Founder. Contact the admin.') + '</div>');
     p = p || {};
     open(L('Transfer', 'Transfer'),
       '<label class="fld"><span>' + L('Dari kartu', 'From card') + '</span><select id="bk-from">' + cardOpts(p.slot || 0) + '</select></label>' +
@@ -2330,7 +2344,8 @@ h2{font-size:1.05rem;font-weight:700}
     black: () => L('Hitam doff dengan aksen champagne', 'Matte black with champagne accents')
   };
   function openUpgrade(){
-    const cur = state.tier, ci = ORDER.indexOf(cur), pend = state.req && state.req.status === 'pending', rej = state.req && state.req.status === 'rejected';
+    if(state.frozen) return open(L('Akun Dibekukan', 'Account Frozen'), '<div class="bk-empty">' + L('Akunmu sedang dibekukan oleh Founder. Hubungi admin.', 'Your account is frozen by the Founder. Contact the admin.') + '</div>');
+        const cur = state.tier, ci = ORDER.indexOf(cur), pend = state.req && state.req.status === 'pending', rej = state.req && state.req.status === 'rejected';
     const rows = ORDER.slice(1).map(k => {
       const d = TIER_DEFS[k], idx = ORDER.indexOf(k); let note = '', dis = false;
       if(idx <= ci){ dis = true; note = idx === ci ? L('Kartu saat ini', 'Current card') : ''; }
@@ -2409,7 +2424,7 @@ h2{font-size:1.05rem;font-weight:700}
   window.bnOnExit = function(){
     if(window.bnCloseAdmin) window.bnCloseAdmin();
     state.on = false; clearInterval(timer); close();
-    state.tier = 'silver'; state.req = null; state.founder = false; body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
+    state.tier = 'silver'; state.req = null; state.founder = false; state.frozen = false; state.ann = ''; renderBanner(); body.onclick = null; { const ab = $q('#bn-adm'); if(ab) ab.classList.remove('on'); }
     state.txs = []; applyTier('silver'); setBalances(CARDS.map(() => 0)); renderTx();
   };
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
@@ -2439,11 +2454,12 @@ h2{font-size:1.05rem;font-weight:700}
     set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'
   };
   const ic = n => '<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>';
-  const TABS = [['dash','Dashboard','Dashboard'],['flow','Arus Kas','Cash Flow'],['users','Pengguna','Users'],['ok','Persetujuan','Approvals'],['vault','Kas Bank','Bank Funds'],['send','Transfer','Transfer'],['fee','Biaya Bulanan','Monthly Fees'],['req','Syarat Kartu','Card Rules'],['set','Pengaturan','Settings']];
-  const S = {rules:[], temp:false, tab:'dash', ov:null, users:[], reqs:[], fees:[], ledger:[], q:'', to:'', timer:null, err:null};
+  const TABS = [['dash','Dashboard','Dashboard'],['flow','Arus Kas','Cash Flow'],['users','Pengguna','Users'],['ok','Persetujuan','Approvals'],['vault','Kas Bank','Bank Funds'],['send','Transfer','Transfer'],['fee','Biaya Bulanan','Monthly Fees'],['req','Syarat Kartu','Card Rules'],['acct','Kontrol Akun','Account Control'],['ann','Pengumuman','Announcements'],['audit','Audit Log','Audit Log'],['set','Pengaturan','Settings']];
+  const S = {ann:[], audit:[], rules:[], temp:false, tab:'dash', ov:null, users:[], reqs:[], fees:[], ledger:[], q:'', to:'', timer:null, err:null};
 
   const rpc = async (n, a) => {
     let r; try{ r = await sb.rpc(n, a || {}); }catch(e){ r = {error:e}; }
+    if(r && !r.error && /^admin_(set_|transfer|post_|clear_)/.test(n)) sb.rpc('admin_log', {p_action:n, p_detail:JSON.stringify(a || {})}).then(() => {}, () => {});
     if(r.error && /admin_locked/.test(String(r.error.message || r.error)) && root.classList.contains('on')) showGate(0);
     return r;
   };
@@ -2468,7 +2484,7 @@ h2{font-size:1.05rem;font-weight:700}
   /* ---------- Muat data ---------- */
   async function loadAll(){
     const [ov, us, rq, fe] = await Promise.all([rpc('admin_overview'), rpc('admin_list_users', {p_search:'', p_limit:300}), rpc('list_black_requests'), sb.from('card_fee_plans').select('tier,monthly_fee,bca_reference')]);
-    try{ const rr = await sb.from('card_requirements').select('tier,min_balance,min_tx,min_days'); S.rules = rr.data || []; }catch(_){}
+    try{ const rr = await sb.from('card_requirements').select('tier,min_balance,min_tx,min_days'); S.rules = rr.data || []; const an = await sb.from('announcements').select('id,message,active,created_at').order('created_at', {ascending:false}).limit(15); S.ann = an.data || []; }catch(_){}
     if(ov.error){ if(/admin_locked/.test(String(ov.error.message || ov.error))) return; S.err = errText(ov.error); S.ov = null; return render(); }
     S.err = null; S.ov = ov.data; S.users = us.data || []; S.reqs = rq.data || [];
     S.fees = (fe.data || []).sort((a, b) => ORDER.indexOf(a.tier) - ORDER.indexOf(b.tier));
@@ -2533,6 +2549,16 @@ h2{font-size:1.05rem;font-weight:700}
   V.ok = () => '<div class="ad-page-h"><div><h2>' + L('Persetujuan Black Card', 'Black Card Approvals') + '</h2><p>' + L('Hanya Founder yang bisa menyetujui kartu Black.', 'Only the Founder can approve Black cards.') + '</p></div></div><section class="gl ad-card"><div class="ad-list">' +
     (S.reqs.length ? S.reqs.map(reqRow).join('') : '<div class="ad-empty">' + L('Tidak ada pengajuan yang menunggu.', 'No requests waiting.') + '</div>') + '</div></section>';
 
+  V.acct = () => '<div class="ad-page-h"><div><h2>' + L('Kontrol Akun', 'Account Control') + '</h2><p>' + L('Bekukan akun pemain: transfer dan upgrade mereka dinonaktifkan sampai kamu buka lagi.', 'Freeze a player: their transfers and upgrades stay disabled until you unfreeze.') + '</p></div></div>' +
+    '<section class="gl ad-card"><form class="ad-form" onsubmit="return false"><label class="ad-fld"><span>' + L('Username Roblox', 'Roblox username') + '</span><input id="ad-fz-u" list="ad-users" autocapitalize="none" spellcheck="false" placeholder="username"></label>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="ad-btn" data-act="fz" data-f="1">' + L('Bekukan', 'Freeze') + '</button><button type="button" class="ad-btn ghost" data-act="fz" data-f="0">' + L('Buka Blokir', 'Unfreeze') + '</button></div></form></section>';
+  V.ann = () => '<div class="ad-page-h"><div><h2>' + L('Pengumuman', 'Announcements') + '</h2><p>' + L('Tampil sebagai banner di dashboard semua pemain.', 'Shown as a banner on every player\u2019s dashboard.') + '</p></div></div>' +
+    '<section class="gl ad-card"><form class="ad-form" onsubmit="return false"><label class="ad-fld"><span>' + L('Pesan', 'Message') + '</span><input id="ad-ann" maxlength="200" placeholder="' + L('Contoh: Event diskon pajak sampai Minggu!', 'e.g. Tax discount event until Sunday!') + '"></label>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="ad-btn" data-act="ann-post">' + L('Kirim', 'Post') + '</button><button type="button" class="ad-btn ghost" data-act="ann-clear">' + L('Hapus Semua', 'Clear all') + '</button></div></form></section>' +
+    '<section class="gl ad-card" style="margin-top:14px"><div class="ad-list">' + (S.ann.length ? S.ann.map(x => '<div class="ad-row"><div class="nm"><b>' + esc(x.message) + '</b><small>' + dmy(x.created_at) + (x.active ? '' : ' \u2022 ' + L('nonaktif', 'inactive')) + '</small></div></div>').join('') : '<div class="ad-empty">' + L('Belum ada pengumuman.', 'No announcements yet.') + '</div>') + '</div></section>';
+  V.audit = () => '<div class="ad-page-h"><div><h2>Audit Log</h2><p>' + L('Catatan semua perubahan yang dilakukan di panel admin.', 'Every change made in the admin panel.') + '</p></div><button class="ad-btn ghost" data-act="refresh">' + L('Segarkan', 'Refresh') + '</button></div>' +
+    '<section class="gl ad-card"><div class="ad-list">' + (S.audit.length ? S.audit.map(x => '<div class="ad-row"><div class="nm"><b>' + esc(x.action) + '</b><small>' + esc(String(x.detail || '').slice(0, 140)) + ' \u2022 ' + dmy(x.created_at) + '</small></div></div>').join('') : '<div class="ad-empty">' + L('Belum ada catatan.', 'No entries yet.') + '</div>') + '</div></section>';
+
   const ruleOf = t => Object.assign({min_balance:0, min_tx:0, min_days:0}, S.rules.find(x => x.tier === t) || {});
   V.req = () => '<div class="ad-page-h"><div><h2>' + L('Syarat Kartu', 'Card Requirements') + '</h2><p>' + L('Atur syarat upgrade Gold sampai Platinum. Perubahan langsung berlaku untuk semua pemain.', 'Set upgrade requirements for Gold to Platinum. Changes apply to all players instantly.') + '</p></div></div>' +
     '<div class="ad-grid3">' + ['gold','titanium','platinum'].map(t => { const r = ruleOf(t), b = (f, lbl, v) => '<div class="ad-row"><div class="nm"><b>' + lbl + '</b><small>' + v + '</small></div><button class="ad-btn sm ghost" data-act="rule" data-t="' + t + '" data-f="' + f + '">' + L('Ubah', 'Edit') + '</button></div>';
@@ -2591,7 +2617,8 @@ h2{font-size:1.05rem;font-weight:700}
     view.innerHTML = (S.temp && S.tab !== 'set' ? tempBanner() : '') + V[S.tab]();
     const amt = document.getElementById('ad-amt'); if(amt) amt.addEventListener('input', () => { const d = amt.value.replace(/\D/g, '').slice(0, 13); amt.value = d ? Number(d).toLocaleString('id-ID') : ''; });
   }
-  function setTab(t){ S.tab = t; if(t === 'flow') loadLedger(); render(); root.scrollTop = 0; }
+  async function loadAudit(){ const r = await rpc('admin_audit_list', {p_limit:100}); S.audit = r.data || []; if(S.tab === 'audit') render(); }
+  function setTab(t){ S.tab = t; if(t === 'audit') loadAudit(); if(t === 'flow') loadLedger(); render(); root.scrollTop = 0; }
 
   /* ---------- Modal ---------- */
   function modal(html){
@@ -2628,6 +2655,9 @@ h2{font-size:1.05rem;font-weight:700}
       toast(a === 'ok' ? L('Pengajuan disetujui', 'Request approved') : L('Pengajuan ditolak', 'Request declined')); return loadAll();
     }
     if(a === 'income') return askNumber(L('Pemasukan harian', 'Daily income'), L('Jumlah uang yang masuk ke Kas Bank setiap hari.', 'Amount added to the bank funds every day.'), S.ov.daily_income, v => rpc('admin_set_daily_income', {p_amount: v}));
+    if(a === 'ann-post'){ const v = document.getElementById('ad-ann').value.trim(); if(!v) return; return rpc('admin_post_announcement', {p_message:v}).then(r => { if(r.error) return toast(errText(r.error)); toast(L('Pengumuman terkirim', 'Announcement posted')); return loadAll(); }); }
+    if(a === 'ann-clear') return rpc('admin_clear_announcements').then(r => { if(r.error) return toast(errText(r.error)); toast(L('Pengumuman dihapus', 'Announcements cleared')); return loadAll(); });
+    if(a === 'fz'){ const u = document.getElementById('ad-fz-u').value.trim(), fz = b.dataset.f === '1'; if(!u) return; return rpc('admin_set_frozen', {p_username:u, p_frozen:fz}).then(r => { if(r.error) return toast(errText(r.error)); toast(u + (fz ? L(' dibekukan', ' frozen') : L(' dibuka', ' unfrozen'))); }); }
     if(a === 'rule'){ const t = b.dataset.t, f = b.dataset.f, r = ruleOf(t), nm = {min_balance:['Saldo minimum','Minimum balance'], min_tx:['Jumlah transaksi','Transactions'], min_days:['Umur akun (hari)','Account age (days)']}[f];
       return askNumber(TIERS[t][0] + ' \u2022 ' + L(nm[0], nm[1]), L('Isi 0 untuk menonaktifkan syarat ini.', 'Enter 0 to disable this requirement.'), r[f],
         v => rpc('admin_set_requirement', {p_tier: t, p_balance: f === 'min_balance' ? v : r.min_balance, p_tx: f === 'min_tx' ? v : r.min_tx, p_days: f === 'min_days' ? v : r.min_days})); }
