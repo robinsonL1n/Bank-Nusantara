@@ -804,9 +804,6 @@ h2{font-size:1.05rem;font-weight:700}
 .au-submit:active{transform:scale(.98)}
 .au-submit:disabled,.au-go:disabled{opacity:.6;cursor:wait}
 @media (max-width:380px){.au-card{padding:38px 22px 28px;border-radius:36px}#auth h1{font-size:1.45rem}.au-brand b{font-size:1.9rem}}
-.au-pv{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.4rem;color:#9fb0e6;
-  background:linear-gradient(135deg,rgba(42,48,82,.9),rgba(12,16,40,.95)) center/cover no-repeat;border:2px solid rgba(170,180,220,.4);box-shadow:0 0 18px rgba(43,180,255,.25);transition:box-shadow .3s}
-.au-pv.ok{color:transparent;box-shadow:0 0 22px 3px rgba(43,180,255,.55)}
 .bn-adm{display:none;margin-left:auto;margin-right:8px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.78rem;color:#fff;cursor:pointer;
   background:linear-gradient(180deg,rgba(127,155,255,.45),rgba(74,99,224,.6));border:1.5px solid rgba(160,180,255,.7);box-shadow:0 0 14px rgba(110,140,255,.45)}
 .bn-adm.on{display:inline-flex;align-items:center;gap:6px}
@@ -821,7 +818,6 @@ h2{font-size:1.05rem;font-weight:700}
     <section class="au-view" id="au-login" aria-labelledby="au-t1">
       <h1 id="au-t1">Welcome Back</h1>
       <p class="au-sub">Sign in to your account</p>
-      <div class="au-pv" id="au-lPv">?</div>
       <form id="au-loginForm" novalidate>
         <div class="au-field"><div class="au-in">
           <label for="au-lUser">Roblox Username:</label>
@@ -844,7 +840,6 @@ h2{font-size:1.05rem;font-weight:700}
     <section class="au-view on" id="au-register" aria-labelledby="au-t2">
       <h1 id="au-t2">Create Account</h1>
       <p class="au-sub">Register with your Roblox account</p>
-      <div class="au-pv" id="au-rPv">?</div>
       <form id="au-regForm" novalidate>
         <div class="au-field"><div class="au-in">
           <label for="au-rUser">Roblox Username:</label>
@@ -1937,23 +1932,6 @@ h2{font-size:1.05rem;font-weight:700}
     enter(name, rid, false, /^\d+$/.test(rid) ? '' : (md.avatar_url || md.picture || ''));
   }
 
-  /* Preview avatar Roblox saat mengetik User ID */
-  function bindPreview(idInput, pv){
-    let tm, seq = 0;
-    const reset = () => { pv.classList.remove('ok'); pv.style.backgroundImage = ''; pv.textContent = '?'; };
-    idInput.addEventListener('input', () => {
-      clearTimeout(tm); const v = idInput.value.trim(), n = ++seq;
-      if(!/^\d{1,15}$/.test(v)) return reset();
-      tm = setTimeout(async () => {
-        const good = await loadImg([await robloxThumb(v), robloxHead(v)]);
-        if(n !== seq) return;
-        if(!good) return reset();
-        pv.style.backgroundImage = 'url("' + good + '")'; pv.classList.add('ok');
-      }, 450);
-    });
-  }
-  bindPreview(A('au-lId'), A('au-lPv')); bindPreview(A('au-rId'), A('au-rPv'));
-
   /* LOGIN */
   A('au-loginForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -2054,6 +2032,16 @@ h2{font-size:1.05rem;font-weight:700}
   const state = {bal: CARDS.map(() => 0), txs: [], on: false, tier: 'silver', req: null, founder: false, fees: {}};
   let lastTouch = 0;
   const ORDER = ['silver','gold','titanium','platinum','black'];
+  const DEF_RULES = {gold:{min_balance:50000,min_tx:3,min_days:1}, titanium:{min_balance:250000,min_tx:10,min_days:3}, platinum:{min_balance:1000000,min_tx:25,min_days:7}};
+  const ruleOf = k => Object.assign({}, DEF_RULES[k] || {}, (state.rules || {})[k] || {});
+  function unmet(k){
+    const r = ruleOf(k), bal = state.bal.reduce((a, b) => a + b, 0), days = state.created ? Math.floor((Date.now() - new Date(state.created)) / 864e5) : 0, m = [];
+    if(r.min_balance && bal < r.min_balance) m.push(L('saldo min. ', 'min. balance ') + fmtRp(r.min_balance));
+    if(r.min_tx && state.txs.length < r.min_tx) m.push(r.min_tx + L(' transaksi', ' transactions'));
+    if(r.min_days && days < r.min_days) m.push(L('akun ', 'account ') + r.min_days + L(' hari', ' days old'));
+    return m;
+  }
+  const reqTxt = k => { const r = ruleOf(k); if(!r.min_balance && !r.min_tx && !r.min_days) return ''; return L('Syarat: ', 'Requirements: ') + [r.min_balance ? L('saldo ', 'balance ') + fmtRp(r.min_balance) : '', r.min_tx ? r.min_tx + L(' transaksi', ' transactions') : '', r.min_days ? L('akun ', 'account ') + r.min_days + L(' hari', ' days') : ''].filter(Boolean).join(' \u2022 '); };
   let timer = null;
 
   /* ---------- Toast ---------- */
@@ -2102,13 +2090,14 @@ h2{font-size:1.05rem;font-weight:700}
     if(!sb){ applyTier('silver'); setBalances(CARDS.map(() => 0)); state.txs = []; renderTx(); return; }
     try{
       if(Date.now() - lastTouch > 300000){ lastTouch = Date.now(); try{ await sb.rpc('bank_touch'); }catch(_){} }
-      const [c, t, p, q, f, fp] = await Promise.all([
+      const [c, t, p, q, f, fp, rl] = await Promise.all([
         sb.from('cards').select('slot,balance').order('slot'),
         sb.from('transactions').select('kind,title,detail,amount,created_at').order('created_at', {ascending:false}).limit(50),
-        sb.from('profiles').select('card_tier').maybeSingle(),
+        sb.from('profiles').select('card_tier,created_at').maybeSingle(),
         sb.from('card_upgrade_requests').select('id,status,created_at').order('created_at', {ascending:false}).limit(1),
         sb.rpc('is_founder'),
-        sb.from('card_fee_plans').select('tier,monthly_fee')
+        sb.from('card_fee_plans').select('tier,monthly_fee'),
+        sb.from('card_requirements').select('tier,min_balance,min_tx,min_days')
       ]);
       if(c.error) throw c.error; if(t.error) throw t.error;
       const bal = CARDS.map(() => 0);
@@ -2118,6 +2107,8 @@ h2{font-size:1.05rem;font-weight:700}
       state.founder = !!(f && f.data === true);
       const ab = $q('#bn-adm'); if(ab){ ab.classList.toggle('on', state.founder); ab.onclick = () => { if(window.bnOpenAdmin) window.bnOpenAdmin(); }; }
       if(fp && fp.data){ state.fees = {}; fp.data.forEach(x => { state.fees[x.tier] = Number(x.monthly_fee); }); }
+      state.rules = {}; if(rl && rl.data) rl.data.forEach(x => { state.rules[x.tier] = {min_balance:Number(x.min_balance), min_tx:Number(x.min_tx), min_days:Number(x.min_days)}; });
+      state.created = p && p.data && p.data.created_at;
       state.req = (q && q.data && q.data[0]) || null;
       const tier = (p && p.data && p.data.card_tier) || 'silver', prev = state.tier;
       state.tier = tier;
@@ -2347,7 +2338,8 @@ h2{font-size:1.05rem;font-weight:700}
         if(pend){ dis = true; note = L('Menunggu persetujuan Founder', 'Waiting for Founder approval'); }
         else note = rej ? L('Pengajuan sebelumnya ditolak \u2014 bisa diajukan lagi', 'Previous request was declined \u2014 you can apply again') : L('Perlu persetujuan Founder', 'Requires Founder approval');
       }
-      return '<button class="bk-row" data-up="' + k + '"' + (dis ? ' disabled' : '') + '><span class="bk-sw t' + d.t + '"></span><span class="bt"><b>' + d.label + '</b><small>' + TIER_DESC[k]() + '</small>' + (feeTxt(k) ? '<small>' + feeTxt(k) + '</small>' : '') + (note ? '<small class="bk-note">' + note + '</small>' : '') + '</span>' + (dis ? '' : chev) + '</button>';
+      if(k !== 'black' && idx > ci){ const mu = unmet(k); if(mu.length){ dis = true; note = L('Belum memenuhi: ', 'Not met: ') + mu.join(', '); } }
+      return '<button class="bk-row" data-up="' + k + '"' + (dis ? ' disabled' : '') + '><span class="bk-sw t' + d.t + '"></span><span class="bt"><b>' + d.label + '</b><small>' + TIER_DESC[k]() + '</small>' + (feeTxt(k) ? '<small>' + feeTxt(k) + '</small>' : '') + (k !== 'black' && reqTxt(k) ? '<small>' + reqTxt(k) + '</small>' : '') + (note ? '<small class="bk-note">' + note + '</small>' : '') + '</span>' + (dis ? '' : chev) + '</button>';
     }).join('');
     open(L('Upgrade Kartu', 'Upgrade Card'),
       '<div class="bk-center"><p style="margin-bottom:14px">' + L('Kartu saat ini: ', 'Current card: ') + '<b>' + TIER_DEFS[cur].label + '</b>' + (state.fees[cur] != null ? '<br><small>' + feeTxt(cur) + '</small>' : '') + '</p></div>' +
@@ -2447,8 +2439,8 @@ h2{font-size:1.05rem;font-weight:700}
     set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'
   };
   const ic = n => '<svg class="ai" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>';
-  const TABS = [['dash','Dashboard','Dashboard'],['flow','Arus Kas','Cash Flow'],['users','Pengguna','Users'],['ok','Persetujuan','Approvals'],['vault','Kas Bank','Bank Funds'],['send','Transfer','Transfer'],['fee','Biaya Bulanan','Monthly Fees'],['set','Pengaturan','Settings']];
-  const S = {temp:false, tab:'dash', ov:null, users:[], reqs:[], fees:[], ledger:[], q:'', to:'', timer:null, err:null};
+  const TABS = [['dash','Dashboard','Dashboard'],['flow','Arus Kas','Cash Flow'],['users','Pengguna','Users'],['ok','Persetujuan','Approvals'],['vault','Kas Bank','Bank Funds'],['send','Transfer','Transfer'],['fee','Biaya Bulanan','Monthly Fees'],['req','Syarat Kartu','Card Rules'],['set','Pengaturan','Settings']];
+  const S = {rules:[], temp:false, tab:'dash', ov:null, users:[], reqs:[], fees:[], ledger:[], q:'', to:'', timer:null, err:null};
 
   const rpc = async (n, a) => {
     let r; try{ r = await sb.rpc(n, a || {}); }catch(e){ r = {error:e}; }
@@ -2476,6 +2468,7 @@ h2{font-size:1.05rem;font-weight:700}
   /* ---------- Muat data ---------- */
   async function loadAll(){
     const [ov, us, rq, fe] = await Promise.all([rpc('admin_overview'), rpc('admin_list_users', {p_search:'', p_limit:300}), rpc('list_black_requests'), sb.from('card_fee_plans').select('tier,monthly_fee,bca_reference')]);
+    try{ const rr = await sb.from('card_requirements').select('tier,min_balance,min_tx,min_days'); S.rules = rr.data || []; }catch(_){}
     if(ov.error){ if(/admin_locked/.test(String(ov.error.message || ov.error))) return; S.err = errText(ov.error); S.ov = null; return render(); }
     S.err = null; S.ov = ov.data; S.users = us.data || []; S.reqs = rq.data || [];
     S.fees = (fe.data || []).sort((a, b) => ORDER.indexOf(a.tier) - ORDER.indexOf(b.tier));
@@ -2510,7 +2503,8 @@ h2{font-size:1.05rem;font-weight:700}
   V.dash = () => { const o = S.ov, n = S.reqs.length, tot = Math.max(1, o.users);
     const tiers = ORDER.map(t => donut((o.tiers[t] || 0) / tot * 100, TIERS[t][1], TIERS[t][0], (o.tiers[t] || 0) + ' ' + L('pengguna', 'users'))).join('') +
       donut(o.users ? n / tot * 100 : 0, '#FF9A62', L('Menunggu', 'Pending'), n + ' ' + L('pengajuan Black', 'Black requests'));
-    return '<div class="ad-dash"><div class="ad-col">' +
+    const kpi = '<div class="ad-grid3" style="margin-bottom:14px">' + [[L('Total Pengguna','Total Users'), o.users], [L('Total Uang Beredar','Total Money'), 'Rp ' + short(o.treasury + o.players_money)], [L('Menunggu Persetujuan','Pending'), n]].map(x => '<section class="gl ad-card"><small class="ad-sub">' + x[0] + '</small><div class="ad-big">' + x[1] + '</div></section>').join('') + '</div>';
+    return kpi + '<div class="ad-dash"><div class="ad-col">' +
       '<section class="gl ad-hello"><div><h2>' + L('Halo, ', 'Hello, ') + esc(user.name) + '!</h2><p>' + (n ? L('Ada ' + n + ' pengajuan Black Card yang menunggu persetujuanmu.', n + ' Black Card request(s) are waiting for your approval.') : L('Tidak ada pengajuan baru. Semua beres, ayo cek arus kas hari ini!', 'No new requests. All clear, check today\u2019s cash flow!')) + '</p><a class="ad-link" href="#" data-act="tab" data-t="' + (n ? 'ok' : 'flow') + '">' + (n ? L('tinjau sekarang', 'review now') : L('lihat arus kas', 'view cash flow')) + '</a></div>' + ILL + '</section>' +
       '<div class="ad-two"><section class="gl ad-card"><div class="ad-h"><h3>' + L('Arus Kas', 'Cash Flow') + '</h3><span class="ad-pill">' + L('14 hari', '14 days') + '</span></div>' +
         '<div class="ad-big">' + fmt(o.treasury + o.players_money) + '</div><div class="ad-sub">' + L('Total uang di Bank Nusantara', 'Total money in Bank Nusantara') + '</div>' +
@@ -2538,6 +2532,13 @@ h2{font-size:1.05rem;font-weight:700}
 
   V.ok = () => '<div class="ad-page-h"><div><h2>' + L('Persetujuan Black Card', 'Black Card Approvals') + '</h2><p>' + L('Hanya Founder yang bisa menyetujui kartu Black.', 'Only the Founder can approve Black cards.') + '</p></div></div><section class="gl ad-card"><div class="ad-list">' +
     (S.reqs.length ? S.reqs.map(reqRow).join('') : '<div class="ad-empty">' + L('Tidak ada pengajuan yang menunggu.', 'No requests waiting.') + '</div>') + '</div></section>';
+
+  const ruleOf = t => Object.assign({min_balance:0, min_tx:0, min_days:0}, S.rules.find(x => x.tier === t) || {});
+  V.req = () => '<div class="ad-page-h"><div><h2>' + L('Syarat Kartu', 'Card Requirements') + '</h2><p>' + L('Atur syarat upgrade Gold sampai Platinum. Perubahan langsung berlaku untuk semua pemain.', 'Set upgrade requirements for Gold to Platinum. Changes apply to all players instantly.') + '</p></div></div>' +
+    '<div class="ad-grid3">' + ['gold','titanium','platinum'].map(t => { const r = ruleOf(t), b = (f, lbl, v) => '<div class="ad-row"><div class="nm"><b>' + lbl + '</b><small>' + v + '</small></div><button class="ad-btn sm ghost" data-act="rule" data-t="' + t + '" data-f="' + f + '">' + L('Ubah', 'Edit') + '</button></div>';
+      return '<section class="gl ad-card"><div class="ad-h"><h3>' + TIERS[t][0] + ' Card</h3>' + tag(t) + '</div><div class="ad-list">' +
+        b('min_balance', L('Saldo minimum', 'Minimum balance'), fmt(r.min_balance)) + b('min_tx', L('Jumlah transaksi', 'Transactions'), r.min_tx + 'x') + b('min_days', L('Umur akun (hari)', 'Account age (days)'), r.min_days + ' ' + L('hari', 'days')) + '</div></section>'; }).join('') + '</div>' +
+    '<p class="ad-sub" style="margin-top:14px">' + L('Black Card tetap lewat persetujuan Founder. Isi 0 untuk menonaktifkan sebuah syarat.', 'Black Card still needs Founder approval. Enter 0 to disable a requirement.') + '</p>';
 
   V.vault = () => { const o = S.ov;
     return '<div class="ad-page-h"><div><h2>' + L('Kas Bank', 'Bank Funds') + '</h2><p>' + L('Uang milik Bank Nusantara dan uang yang beredar di player.', 'Bank Nusantara funds and money held by players.') + '</p></div></div>' +
@@ -2578,7 +2579,7 @@ h2{font-size:1.05rem;font-weight:700}
   function chrome(){
     const nav = TABS.map(t => '<button type="button" data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + L(t[1], t[2]) + '</button>').join('');
     document.getElementById('ad-nav').innerHTML = nav + '<button type="button" class="ad-exit" data-act="exit">' + ic('out') + L('Keluar', 'Exit') + '</button>';
-    document.getElementById('ad-rail').innerHTML = TABS.map(t => '<button type="button" data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '" aria-label="' + L(t[1], t[2]) + '">' + ic(t[0]) + '</button>').join('');
+    document.getElementById('ad-rail').innerHTML = TABS.map(t => '<button type="button" data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '" aria-label="' + L(t[1], t[2]) + '">' + ic(t[0] === 'req' ? 'ok' : t[0]) + '</button>').join('');
     document.getElementById('ad-tabs').innerHTML = nav + '<button type="button" data-act="exit">' + L('Keluar', 'Exit') + '</button>';
     const n = S.reqs.length, dot = document.getElementById('ad-dot'); dot.hidden = !n; dot.textContent = n;
     document.getElementById('ad-me-n').textContent = user.name; document.getElementById('ad-me').innerHTML = (user.avatar ? '<img src="' + esc(user.avatar) + '" alt="" onerror="this.remove()">' : '') + esc((user.name || '?')[0].toUpperCase());
@@ -2627,6 +2628,9 @@ h2{font-size:1.05rem;font-weight:700}
       toast(a === 'ok' ? L('Pengajuan disetujui', 'Request approved') : L('Pengajuan ditolak', 'Request declined')); return loadAll();
     }
     if(a === 'income') return askNumber(L('Pemasukan harian', 'Daily income'), L('Jumlah uang yang masuk ke Kas Bank setiap hari.', 'Amount added to the bank funds every day.'), S.ov.daily_income, v => rpc('admin_set_daily_income', {p_amount: v}));
+    if(a === 'rule'){ const t = b.dataset.t, f = b.dataset.f, r = ruleOf(t), nm = {min_balance:['Saldo minimum','Minimum balance'], min_tx:['Jumlah transaksi','Transactions'], min_days:['Umur akun (hari)','Account age (days)']}[f];
+      return askNumber(TIERS[t][0] + ' \u2022 ' + L(nm[0], nm[1]), L('Isi 0 untuk menonaktifkan syarat ini.', 'Enter 0 to disable this requirement.'), r[f],
+        v => rpc('admin_set_requirement', {p_tier: t, p_balance: f === 'min_balance' ? v : r.min_balance, p_tx: f === 'min_tx' ? v : r.min_tx, p_days: f === 'min_days' ? v : r.min_days})); }
     if(a === 'fee'){ const t = b.dataset.t, f = S.fees.find(x => x.tier === t); return askNumber(TIERS[t][0] + ' Card', L('Biaya bulanan kartu (Rp).', 'Monthly card fee (Rp).'), f.monthly_fee, v => rpc('admin_set_fee', {p_tier: t, p_amount: v})); }
   });
   root.addEventListener('submit', e => {
