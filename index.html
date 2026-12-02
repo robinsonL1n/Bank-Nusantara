@@ -848,24 +848,22 @@ h2{font-size:1.05rem;font-weight:700}
 .gl::before{background:radial-gradient(120% 70% at 0% 0%,rgba(140,140,255,.16),transparent 55%)}
 .ad-grid3 .ad-card:first-child{background:linear-gradient(135deg,rgba(67,56,202,.95),rgba(91,91,240,.8))}
 .ad-tabs button.on,.ad-pill{background:rgba(91,91,240,.45);border-color:rgba(160,160,255,.45)}
-/* ---- Tab/menu baru dibuka sebagai HALAMAN, bukan pop up ---- */
-@keyframes pgUp{from{opacity:0;transform:translateY(16px)}}
-#bksheet,#asheet{display:block;z-index:60;background:linear-gradient(180deg,#0d2160,#050d2e 75%);opacity:0;transform:translateX(32px);
-  transition:opacity .3s var(--ease),transform .5s var(--ease),visibility 0s .5s}
-#bksheet.open,#asheet.open{opacity:1;transform:none;transition:opacity .3s var(--ease),transform .5s var(--ease)}
-#bksheet .as-bg,#asheet .as-bg{display:none}
-#bksheet .as-panel,#asheet .as-panel{position:absolute;inset:0;width:auto;max-width:none;max-height:none;border-radius:0;border:0;box-shadow:none;background:none;opacity:1;transform:none;
-  padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px))}
-#bksheet .as-panel>*,#asheet .as-panel>*{max-width:760px;margin-left:auto;margin-right:auto}
-#bksheet .grab,#asheet .grab{display:none}
-#bksheet .as-head,#asheet .as-head{flex-direction:row-reverse;justify-content:flex-end;gap:14px;margin-bottom:20px}
-#bksheet .as-head h2,#asheet .as-head h2{font-size:1.5rem}
-#bksheet .as-x svg,#asheet .as-x svg{transform:rotate(180deg)}
-#bk-body>*,#asheet .as-panel>*:not(.as-head){animation:pgUp .55s var(--ease) both}
-#bk-body>*:nth-child(2),#asheet .as-panel>*:nth-child(4){animation-delay:.05s}#bk-body>*:nth-child(3),#asheet .as-panel>*:nth-child(5){animation-delay:.1s}
-#bk-body>*:nth-child(4),#asheet .as-panel>*:nth-child(6){animation-delay:.15s}#bk-body>*:nth-child(n+5),#asheet .as-panel>*:nth-child(n+7){animation-delay:.2s}
-@media (min-width:1000px){#bksheet,#asheet{z-index:30;left:112px}}
-@media (prefers-reduced-motion:reduce){#bksheet,#asheet,#bk-body>*,#asheet .as-panel>*{animation:none!important;transition:none!important}}
+/* ---- Layar sub (Transfer, dll): menggantikan seluruh canvas Home ---- */
+.pg-head{display:flex;align-items:center;gap:14px;margin:4px 0 20px}.pg-head h2{font-size:1.5rem}
+.pg-back{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:transform .4s var(--spring)}
+.pg-back svg{transform:rotate(180deg)}.pg-back:active{transform:scale(.88)}
+.cp{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}.cp::-webkit-scrollbar{display:none}
+.cp-c{position:relative;flex:0 0 min(78%,270px);height:140px;scroll-snap-align:start;border-radius:22px;padding:16px;color:#fff;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  border:2px solid transparent;opacity:.62;transform:scale(.97);transition:transform .45s var(--spring),opacity .3s,border-color .3s,box-shadow .3s}
+.cp-c.l{color:#0a1642}.cp-c .cp-bg{position:absolute;inset:0;width:auto;height:auto;flex:none;border:0;border-radius:0}
+.cp-c>span{position:relative}.cp-top{display:flex;justify-content:space-between;align-items:center}.cp-bot{display:flex;justify-content:space-between;align-items:flex-end}.cp-bot b{font-size:1.15rem}.cp-bot small{opacity:.8}
+.cp-ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;background:rgba(255,255,255,.9);color:#0a1642;opacity:0;transform:scale(.4);transition:opacity .25s,transform .4s var(--spring)}
+.cp-c.on{opacity:1;transform:none;border-color:#fff;box-shadow:0 14px 34px rgba(2,8,40,.5),0 0 0 4px rgba(255,255,255,.14)}.cp-c.on .cp-ck{opacity:1;transform:none}
+@media (min-width:1000px){
+  .screens.sub-on>.screen:not(.on){display:none!important}
+  .screens.sub-on>.screen.on{grid-column:1/-1;width:100%;max-width:620px;margin:0 auto}
+  #activity:not(.on),#reports:not(.on),#page:not(.on){display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1018,7 +1016,7 @@ h2{font-size:1.05rem;font-weight:700}
     <div class="as-bg" id="asbg"></div>
     <div class="as-panel" role="dialog" aria-label="Akun">
       <div class="grab"></div>
-      <div class="as-head"><h2>Akun</h2><button class="as-x" id="asx" aria-label="Kembali"><svg class="i"><use href="#chev"/></svg></button></div>
+      <div class="as-head"><h2>Akun</h2><button class="as-x" id="asx" aria-label="Tutup"><svg class="i"><use href="#close"/></svg></button></div>
       <div class="as-me"><div class="as-av" id="asav">VM</div><div class="as-who"><b id="asname"></b><small id="asmail"></small></div></div>
       <div class="as-sec">Edit profil</div>
       <label class="fld"><span>Nama lengkap</span><input id="aname" autocomplete="name"></label>
@@ -1135,6 +1133,7 @@ h2{font-size:1.05rem;font-weight:700}
 
     <section class="screen" id="activity"><div id="activity-body"></div></section>
     <section class="screen" id="reports"><div id="reports-body"></div></section>
+    <section class="screen" id="page"><div class="pg-head"><button class="pg-back" id="pg-back" type="button" aria-label="Kembali"><svg class="i"><use href="#chev"/></svg></button><h2 id="bk-title"></h2></div><div id="bk-body"></div></section>
   </main>
 </div>
 
@@ -1269,6 +1268,7 @@ h2{font-size:1.05rem;font-weight:700}
 
   function goto(id, tab){
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    const scs = document.querySelector('.screens'); if(scs) scs.classList.toggle('sub-on', id === 'page' || id === 'activity' || id === 'reports');
     document.querySelectorAll('.nav button[data-go]').forEach(x => x.classList.toggle('on', x.dataset.tab === id));
     document.querySelectorAll('.screen:not(.on)').forEach(s => s.classList.remove('norise'));
     window.scrollTo({top:0});
@@ -1833,14 +1833,6 @@ h2{font-size:1.05rem;font-weight:700}
 </script>
 
 
-<div class="asheet" id="bksheet" aria-hidden="true">
-  <div class="as-bg"></div>
-  <div class="as-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
-    <div class="grab"></div>
-    <div class="as-head"><h2 id="bk-title"></h2><button class="as-x" type="button" aria-label="Back"><svg class="i"><use href="#chev"/></svg></button></div>
-    <div id="bk-body"></div>
-  </div>
-</div>
 <div class="bk-toast" id="bk-toast" role="status" aria-live="polite"></div>
 
 <div class="ad" id="admin" aria-hidden="true" role="dialog" aria-label="Panel Admin Bank Nusantara">
@@ -2197,23 +2189,18 @@ h2{font-size:1.05rem;font-weight:700}
   }
 
   /* ---------- Sheet ---------- */
-  const sheet = $q('#bksheet'), body = $q('#bk-body'), ttl = $q('#bk-title');
+  const sheet = $q('#page'), body = $q('#bk-body'), ttl = $q('#bk-title'); let prevScr = {id:'home', tab:'home'};
   function open(title, html){
     ttl.textContent = title; body.innerHTML = html;
-    sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden'; $q('.as-panel', sheet).scrollTop = 0;
+    if(!sheet.classList.contains('on')){ const cur = document.querySelector('.screen.on'); prevScr = {id: cur ? cur.id : 'home', tab: window.curTab || (cur ? cur.id : 'home')}; swapTo('page', prevScr.tab); }
+    else window.scrollTo({top:0});
   }
   function close(){
-    sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    if(!sheet.classList.contains('on')) return;
+    swapTo(prevScr.id, prevScr.tab);
   }
-  sheet.addEventListener('click', e => { if(e.target.closest('.as-x') || e.target.classList.contains('as-bg')) close(); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && sheet.classList.contains('open')) close(); });
-  document.addEventListener('click', e => {   // buka Pengaturan -> tutup halaman fitur, dan sebaliknya
-    const t = e.target;
-    if(t.closest('[data-acc]')){ if(sheet.classList.contains('open')) sheet.querySelector('.as-x').click(); }
-    else if(t.closest('[data-bk]') && !t.closest('#bksheet')){ const a = document.getElementById('asheet'); if(a && a.classList.contains('open')) document.getElementById('asx').click(); }
-  }, true);
+  $q('#pg-back').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && sheet.classList.contains('on')) close(); });
 
   /* ---------- Helper form ---------- */
   const f = id => $q('#' + id, body);
@@ -2222,6 +2209,8 @@ h2{font-size:1.05rem;font-weight:700}
     const d = inp.value.replace(/\D/g, '').slice(0, 13); inp.value = d ? Number(d).toLocaleString('id-ID') : '';
   });
   const money = inp => Number(inp.value.replace(/\D/g, '')) || 0;
+  const cardPick = sel => '<div class="fld"><span>' + L('Pilih kartu', 'Choose card') + '</span><div class="cp">' + CARDS.map((c, i) => '<button type="button" class="cp-c' + (i === sel ? ' on' : '') + (c.t === 2 || c.t === 4 ? ' l' : '') + '" data-i="' + i + '"><span class="bk-sw t' + c.t + ' cp-bg"></span><span class="cp-top"><b>' + esc(c.label) + '</b><i class="cp-ck">\u2713</i></span><span class="cp-bot"><small>\u2022\u2022\u2022\u2022 ' + c.last + '</small><b>' + fmtRp(state.bal[i]) + '</b></span></button>').join('') + '</div><input type="hidden" id="bk-from" value="' + sel + '"></div>';
+  body.addEventListener('click', e => { const c = e.target.closest('.cp-c'); if(!c) return; body.querySelectorAll('.cp-c').forEach(x => x.classList.toggle('on', x === c)); const h = body.querySelector('#bk-from'); if(h) h.value = c.dataset.i; });
   const cardOpts = sel => CARDS.map((c, i) => '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + esc(c.label) + ' \u2022\u2022' + c.last + ' \u2014 ' + fmtRp(state.bal[i]) + '</option>').join('');
   const sum = rows => '<div class="bk-sum">' + rows.map(r => '<div' + (r[2] ? ' class="tot"' : '') + '><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>';
   const okView = (title, sub, rows) => '<div class="bk-center"><div class="bk-ok"><svg class="i" viewBox="0 0 24 24"><use href="#check"/></svg></div><h3>' + esc(title) + '</h3><p>' + esc(sub) + '</p></div>' + sum(rows) +
@@ -2280,7 +2269,7 @@ h2{font-size:1.05rem;font-weight:700}
     if(state.frozen) return open(L('Akun Dibekukan', 'Account Frozen'), '<div class="bk-empty">' + L('Akunmu sedang dibekukan oleh Founder. Hubungi admin.', 'Your account is frozen by the Founder. Contact the admin.') + '</div>');
     p = p || {};
     open(L('Transfer', 'Transfer'),
-      '<label class="fld"><span>' + L('Dari kartu', 'From card') + '</span><select id="bk-from">' + cardOpts(p.slot || 0) + '</select></label>' +
+      cardPick(p.slot || 0) +
       '<label class="fld"><span>' + L('Username Roblox penerima', 'Recipient Roblox username') + '</span><input id="bk-to" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" value="' + esc(p.to || '') + '" placeholder="Username"></label>' +
       '<div class="bn-chips" id="bk-favs" style="margin:-4px 0 8px"></div><button type="button" class="bn-chip" id="bk-favadd" hidden style="margin:-4px 0 10px">\u2606 ' + L('Simpan penerima ini', 'Save this recipient') + '</button>' +
       '<label class="fld"><span>' + L('Jumlah (Rp)', 'Amount (Rp)') + '</span><input id="bk-amt" inputmode="numeric" autocomplete="off" value="' + (p.amt ? p.amt.toLocaleString('id-ID') : '') + '" placeholder="0"></label>' +
@@ -2393,7 +2382,7 @@ h2{font-size:1.05rem;font-weight:700}
       '<div class="bk-center" style="margin-bottom:14px"><p style="margin:0">' + esc(t[2]) + '</p></div>' +
       '<label class="fld"><span>' + it[0]() + '</span><input id="bk-id" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value="' + esc(p.id || '') + '"></label>' +
       '<label class="fld"><span>' + L('Jumlah pajak (Rp)', 'Tax amount (Rp)') + '</span><input id="bk-amt" inputmode="numeric" autocomplete="off" value="' + (p.amt ? p.amt.toLocaleString('id-ID') : '') + '" placeholder="0"></label>' +
-      '<label class="fld"><span>' + L('Bayar dari kartu', 'Pay from card') + '</span><select id="bk-from">' + cardOpts(p.slot || 0) + '</select></label>' +
+      cardPick(p.slot || 0) +
       '<p class="bk-msg" id="bk-msg" role="alert"></p><div class="bk-btns"><button class="bk-btn" id="bk-go">' + L('Lanjut', 'Continue') + '</button><button class="bk-btn ghost" id="bk-back">' + L('Pilih pajak lain', 'Choose another tax') + '</button></div>');
     wireMoney(f('bk-amt'));
     f('bk-back').onclick = openTaxList;
