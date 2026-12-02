@@ -848,6 +848,24 @@ h2{font-size:1.05rem;font-weight:700}
 .gl::before{background:radial-gradient(120% 70% at 0% 0%,rgba(140,140,255,.16),transparent 55%)}
 .ad-grid3 .ad-card:first-child{background:linear-gradient(135deg,rgba(67,56,202,.95),rgba(91,91,240,.8))}
 .ad-tabs button.on,.ad-pill{background:rgba(91,91,240,.45);border-color:rgba(160,160,255,.45)}
+/* ---- Tab/menu baru dibuka sebagai HALAMAN, bukan pop up ---- */
+@keyframes pgUp{from{opacity:0;transform:translateY(16px)}}
+#bksheet,#asheet{display:block;z-index:60;background:linear-gradient(180deg,#0d2160,#050d2e 75%);opacity:0;transform:translateX(32px);
+  transition:opacity .3s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+#bksheet.open,#asheet.open{opacity:1;transform:none;transition:opacity .3s var(--ease),transform .5s var(--ease)}
+#bksheet .as-bg,#asheet .as-bg{display:none}
+#bksheet .as-panel,#asheet .as-panel{position:absolute;inset:0;width:auto;max-width:none;max-height:none;border-radius:0;border:0;box-shadow:none;background:none;opacity:1;transform:none;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px))}
+#bksheet .as-panel>*,#asheet .as-panel>*{max-width:760px;margin-left:auto;margin-right:auto}
+#bksheet .grab,#asheet .grab{display:none}
+#bksheet .as-head,#asheet .as-head{flex-direction:row-reverse;justify-content:flex-end;gap:14px;margin-bottom:20px}
+#bksheet .as-head h2,#asheet .as-head h2{font-size:1.5rem}
+#bksheet .as-x svg,#asheet .as-x svg{transform:rotate(180deg)}
+#bk-body>*,#asheet .as-panel>*:not(.as-head){animation:pgUp .55s var(--ease) both}
+#bk-body>*:nth-child(2),#asheet .as-panel>*:nth-child(4){animation-delay:.05s}#bk-body>*:nth-child(3),#asheet .as-panel>*:nth-child(5){animation-delay:.1s}
+#bk-body>*:nth-child(4),#asheet .as-panel>*:nth-child(6){animation-delay:.15s}#bk-body>*:nth-child(n+5),#asheet .as-panel>*:nth-child(n+7){animation-delay:.2s}
+@media (min-width:1000px){#bksheet,#asheet{z-index:30;left:112px}}
+@media (prefers-reduced-motion:reduce){#bksheet,#asheet,#bk-body>*,#asheet .as-panel>*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1000,7 +1018,7 @@ h2{font-size:1.05rem;font-weight:700}
     <div class="as-bg" id="asbg"></div>
     <div class="as-panel" role="dialog" aria-label="Akun">
       <div class="grab"></div>
-      <div class="as-head"><h2>Akun</h2><button class="as-x" id="asx" aria-label="Tutup"><svg class="i"><use href="#close"/></svg></button></div>
+      <div class="as-head"><h2>Akun</h2><button class="as-x" id="asx" aria-label="Kembali"><svg class="i"><use href="#chev"/></svg></button></div>
       <div class="as-me"><div class="as-av" id="asav">VM</div><div class="as-who"><b id="asname"></b><small id="asmail"></small></div></div>
       <div class="as-sec">Edit profil</div>
       <label class="fld"><span>Nama lengkap</span><input id="aname" autocomplete="name"></label>
@@ -1819,7 +1837,7 @@ h2{font-size:1.05rem;font-weight:700}
   <div class="as-bg"></div>
   <div class="as-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
     <div class="grab"></div>
-    <div class="as-head"><h2 id="bk-title"></h2><button class="as-x" type="button" aria-label="Close"><svg class="i"><use href="#close"/></svg></button></div>
+    <div class="as-head"><h2 id="bk-title"></h2><button class="as-x" type="button" aria-label="Back"><svg class="i"><use href="#chev"/></svg></button></div>
     <div id="bk-body"></div>
   </div>
 </div>
@@ -2191,6 +2209,11 @@ h2{font-size:1.05rem;font-weight:700}
   }
   sheet.addEventListener('click', e => { if(e.target.closest('.as-x') || e.target.classList.contains('as-bg')) close(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && sheet.classList.contains('open')) close(); });
+  document.addEventListener('click', e => {   // buka Pengaturan -> tutup halaman fitur, dan sebaliknya
+    const t = e.target;
+    if(t.closest('[data-acc]')){ if(sheet.classList.contains('open')) sheet.querySelector('.as-x').click(); }
+    else if(t.closest('[data-bk]') && !t.closest('#bksheet')){ const a = document.getElementById('asheet'); if(a && a.classList.contains('open')) document.getElementById('asx').click(); }
+  }, true);
 
   /* ---------- Helper form ---------- */
   const f = id => $q('#' + id, body);
